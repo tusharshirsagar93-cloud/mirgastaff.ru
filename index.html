@@ -3638,7 +3638,7 @@ import{initializeApp as vt}from"https://www.gstatic.com/firebasejs/11.6.0/fireba
           <h2>${a(i)}</h2>
           <div class="handle">@${a(t.username||"user")} \xB7 ${t.verified?a(n("lbl_verified")):a(n("lbl_pending"))}</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;width:100%;flex-basis:100%;margin-top:8px">
           <button type="button" id="dirVerifyToggleBtn" class="btn-light">${t.verified?a(n("dir_mark_pending")):a(n("dir_mark_ver"))}</button>
           <button type="button" id="dirBanToggleBtn" class="btn-light" style="background:${t.banned?'#dcfce7':'#fef3c7'};color:${t.banned?'#166534':'#92400e'}">${t.banned?(x()==="ru"?"✅ Разблокировать":"✅ Unban"):(x()==="ru"?"🚫 Заблокировать":"🚫 Ban")}</button>
           <button type="button" id="dirDeleteCandBtn" class="btn-light" style="background:#fee2e2;color:#991b1b">${x()==="ru"?"🗑️ Удалить":"🗑️ Delete"}</button>
