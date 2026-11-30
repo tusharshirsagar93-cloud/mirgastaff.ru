@@ -642,6 +642,33 @@ footer ul a:hover .fic{color:#60a5fa}
       <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hero_eyebrow">Cross-Border Employment Platform</span></span>
       <h1 data-i18n-html="hero_title">Global talent, <span class="grad">Russian jobs</span>.<br/>Find your next worker — anywhere.</h1>
 <div id="promo3m" style="margin:14px auto 0;max-width:760px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.92);color:#0f172a;border:1.5px solid #0ea5e9;box-shadow:0 4px 16px rgba(15,23,42,0.08);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13.5px;line-height:1.45"><span data-i18n="hero_promo">🎁 3 Months Free — Registration &amp; usage are free with no obligations. A real chance to find a worker or employer!</span><a href="#register" onclick="var b=document.getElementById('hm_reg')||document.querySelector('[onclick*=register]');if(b){b.click();return false;}" data-i18n="hero_promo_btn" style="background:#0ea5e9;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;text-decoration:none;white-space:nowrap">Register Free →</a></div>
+
+<div id="candidateWelcomeNote" style="max-width:760px;margin:14px auto 18px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.96);border-left:5px solid #f59e0b;box-shadow:0 6px 20px rgba(15,23,42,0.12);text-align:left;color:#0f172a;">
+  <div id="cwnTitle" style="font-weight:700;font-size:14.5px;color:#1e3a8a;margin-bottom:4px;">📌 Quick 2-Minute Step for Faster Hiring</div>
+  <div id="cwnBody" style="font-size:13.5px;line-height:1.5;color:#334155;">Want Russian employers to reply faster? Please <b>create your free profile first</b> with your skills and work photos. Without a profile, employers cannot review your experience — with a complete profile, you unlock <b>direct EN ⇄ RU chat with the Director</b>, full privacy, and <b>zero agency fees</b>.</div>
+  <a id="cwnBtn" href="#register" style="display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#dc2626;text-decoration:none;">Create My Free Profile →</a>
+</div>
+<script>
+(function(){
+  const syncNote = () => {
+    const ru = (localStorage.getItem('ms_lang') || document.documentElement.lang || 'en').toLowerCase().startsWith('ru');
+    const t = document.getElementById('cwnTitle'), b = document.getElementById('cwnBody'), a = document.getElementById('cwnBtn');
+    if(!t||!b||!a) return;
+    if(ru){
+      t.textContent = '📌 Простой шаг за 2 минуты для быстрого отклика';
+      b.innerHTML = 'Хотите, чтобы работодатели в России ответили быстрее? Пожалуйста, <b>сначала создайте бесплатный профиль</b> с навыками и фото ваших работ. Без анкеты работодатель не видит ваш опыт — а с готовым профилем вы получаете <b>прямой чат EN ⇄ RU с Директором</b>, защиту данных и работу <b>без посредников</b>.';
+      a.textContent = 'Создать бесплатный профиль →';
+    } else {
+      t.textContent = '📌 Quick 2-Minute Step for Faster Hiring';
+      b.innerHTML = 'Want Russian employers to reply faster? Please <b>create your free profile first</b> with your skills and work photos. Without a profile, employers cannot review your experience — with a complete profile, you unlock <b>direct EN ⇄ RU chat with the Director</b>, full privacy, and <b>zero agency fees</b>.';
+      a.textContent = 'Create My Free Profile →';
+    }
+  };
+  syncNote();
+  document.addEventListener('click', () => setTimeout(syncNote, 60));
+})();
+</script>
+
       <p class="sub" data-i18n="hero_sub">Verified workers from 40+ countries post resumes &amp; work photos. Employers in Russia search, filter, and hire directly.</p>
       <div class="searchbar">
         <div class="field"><span class="field-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input id="heroSearch" type="text" placeholder="Profession, e.g. Welder, Cook, Driver" data-i18n-ph="hero_search_ph" /></div>
