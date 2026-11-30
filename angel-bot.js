@@ -22,8 +22,8 @@
       r1: "Great choice! Please fill out your <b>Surname, Name, Email, Skills & Work Photos</b> in the Worker Registration form. Once submitted, Russian employers can view your profile and message you directly!",
       r2: "You can explore live vacancies on our Job Listings page. <b>Tip:</b> Create your free profile first so the Director and employers can review your application right away.",
       r3: "Welcome! You can register your company for free, browse verified workers, and post vacancies directly in the <b>Employer Portal</b>.",
-      r4: "Our reception handles all job applications directly through your <b>WorkMigraPro Profile</b> (no phone/WhatsApp applications). Once registered, you unlock private EN ⇄ RU chat with the Director.<br><br>For technical issues only: <b>migrapro@imap.mail.ru</b>",
-      phoneReply: "For fast & secure processing, we do not take job applications by phone or WhatsApp. Please <b>create your free profile first</b> on WorkMigraPro — you'll get direct EN ⇄ RU chat with the Director! Technical help: <b>migrapro@imap.mail.ru</b>",
+      r4: "I'm right here to help you! 😊 The fastest way to get noticed by Russian employers is through your <b>WorkMigraPro Profile</b> — once you create it (takes 2 minutes, 100% free), you unlock <b>direct EN ⇄ RU chat with the Director</b>. You can also write to us anytime at <b>migrapro@imap.mail.ru</b>.",
+      phoneReply: "I'd love to help you connect quickly! 😊 To keep your passport safe and get faster replies, our reception handles everything inside your <b>WorkMigraPro Profile</b> with <b>direct EN ⇄ RU chat with the Director</b>. Please create your free profile first, or email us anytime at <b>migrapro@imap.mail.ru</b>.",
       fallback: "Thank you for messaging! To get started, please <b>create your free profile first</b> so our team and employers can review your details. Need technical help? Email <b>migrapro@imap.mail.ru</b>."
     },
     ru: {
@@ -43,8 +43,8 @@
       r1: 'Отличный выбор! Заполните <b>Фамилию, Имя, Email, навыки и фото работ</b> в анкете соискателя. После этого работодатели смогут находить вас и писать напрямую!',
       r2: 'Вы можете посмотреть актуальные вакансии на странице объявлений. <b>Совет:</b> сначала создайте профиль, чтобы Директор и работодатели сразу увидели вашу анкету.',
       r3: 'Добро пожаловать! Зарегистрируйте компанию бесплатно, ищите проверенных работников и публикуйте вакансии в <b>Кабинете работодателя</b>.',
-      r4: 'Наш ресепшен принимает все заявки только через ваш <b>профиль WorkMigraPro</b> (без звонков и WhatsApp). После регистрации откроется личный чат EN ⇄ RU с Директором.<br><br>По тех. вопросам: <b>migrapro@imap.mail.ru</b>',
-      phoneReply: 'Для быстрой и безопасной работы заявки по телефону и WhatsApp не принимаются. Пожалуйста, <b>сначала создайте бесплатный профиль</b> на WorkMigraPro — откроется чат EN ⇄ RU с Директором! Техподдержка: <b>migrapro@imap.mail.ru</b>',
+      r4: 'Я всегда рада вам помочь! 😊 Самый быстрый способ получить отклик от работодателей в России — создать <b>профиль WorkMigraPro</b> (это занимает 2 минуты и бесплатно), и у вас сразу откроется <b>прямой чат EN ⇄ RU с Директором</b>. Также вы всегда можете написать нам на <b>migrapro@imap.mail.ru</b>.',
+      phoneReply: 'С радостью помогу! 😊 Для вашей безопасности и быстрого ответа наш ресепшен ведёт всё общение через <b>профиль WorkMigraPro</b> с <b>прямым чатом EN ⇄ RU с Директором</b>. Пожалуйста, сначала создайте бесплатный профиль или напишите нам на <b>migrapro@imap.mail.ru</b>.',
       fallback: 'Спасибо за обращение! Чтобы начать, пожалуйста, <b>сначала создайте бесплатный профиль</b>. По техническим вопросам пишите на <b>migrapro@imap.mail.ru</b>.'
     }
   };
