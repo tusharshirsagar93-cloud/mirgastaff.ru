@@ -49,7 +49,7 @@
     if(!pubEl) return;
     let dir = pubEl.parentElement, cards = [];
     while(dir && dir !== document.body){
-      cards = Array.from(dir.children).filter(el => el.tagName === 'DIV' && el.textContent.trim().length > 20);
+      cards = Array.from(dir.children).filter(el => el.tagName === 'DIV' && el.id !== 'dirTabBar' && el.textContent.trim().length > 20);
       if(cards.length >= 5 && /Candidate Applications|Заявки кандидатов/i.test(dir.textContent)) break;
       dir = dir.parentElement;
     }
