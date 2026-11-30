@@ -45,10 +45,15 @@
   }
 
   function setupDirectorTabs(){
-    const dir = document.getElementById('director') || Array.from(document.querySelectorAll('section,div')).find(el => el.textContent.includes('Director Control Panel') && el.querySelectorAll('table').length >= 3);
-    if(!dir) return;
-    const cards = Array.from(dir.children).filter(el => el.tagName === 'DIV' && el.textContent.trim().length > 20);
-    if(cards.length < 5) return;
+    const pubEl = Array.from(document.querySelectorAll('h1,h2,h3,h4,div,b,strong')).find(el => el.children.length === 0 && /Published Jobs|Опубликованные вакансии/i.test(el.textContent));
+    if(!pubEl) return;
+    let dir = pubEl.parentElement, cards = [];
+    while(dir && dir !== document.body){
+      cards = Array.from(dir.children).filter(el => el.tagName === 'DIV' && el.textContent.trim().length > 20);
+      if(cards.length >= 5 && /Candidate Applications|Заявки кандидатов/i.test(dir.textContent)) break;
+      dir = dir.parentElement;
+    }
+    if(!dir || cards.length < 5) return;
 
     const groups = {
       jobs:  cards.filter(c => /Post New Job|Published Jobs|Разместить вакансию|Опубликованные вакансии/i.test(c.textContent)),
