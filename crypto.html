@@ -991,8 +991,165 @@
     <div class="fbottom">
       <span data-i18n="ft_copy">© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA</span>
       <button type="button" class="fbottom-lang" onclick="applyLang(curLang==='en'?'ru':'en')" aria-label="Switch language">
-        <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><li><b>Employers:</b> Filter verified workers by profession and citizenship, unlock contacts, or settle corporate invoices via Crypto Pay.</li></ul>' },
-    ru: { t: 'Центр помощи MigraStaff', b: '<p>Нужна помощь с регистрацией работника, проверкой документов, доступом работодателя или расчётами? Наша команда поддерживает кандидатов и работодателей РФ ежедневно.</p><ul><li><b>Кандидатам:</b> Бесплатная регистрация, закрытый профиль и чат с директором с автопереводом EN ⇄ RU.</li><li><b>Работодателям:</b> Поиск проверенных специалистов, открытие контактов и оплата счетов через криптоэквайринг.</li></ul>' }
+        <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>EN · RU</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let rubPerUsd = 92.5;
+try {
+  const fxCached = JSON.parse(localStorage.getItem('migrastaff_fx_cache') || 'null');
+  if (fxCached && fxCached.rates && typeof fxCached.rates.USD === 'number' && fxCached.rates.USD > 0) {
+    rubPerUsd = 1 / fxCached.rates.USD;
+  }
+} catch (e) {}
+
+const PLANS = {
+  pro: { rub: 499, en: 'Worker — Pro', ru: 'Рабочий — Про' },
+  business: { rub: 2490, en: 'Employer — Business', ru: 'Работодатель — Бизнес' },
+  unlock: { rub: 1500, en: 'Contact Pack (10x)', ru: 'Пакет контактов (10 шт.)' },
+  custom: { rub: 5000, en: 'Custom Invoice', ru: 'Произвольный счёт' }
+};
+const COINS = {
+  USDT_TRC20: { sym: 'USDT', net: 'TRC-20', netRu: 'Трон TRC-20', netFull: 'TRC-20 (Tron)', netFullRu: 'TRC-20 (Трон)', usdRate: 1, decimals: 2, etaEn: '~1–2 min', etaRu: '~1–2 мин', addr: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE' },
+  USDT_ERC20: { sym: 'USDT', net: 'ERC-20', netRu: 'Эфириум ERC-20', netFull: 'ERC-20 (Ethereum)', netFullRu: 'ERC-20 (Эфириум)', usdRate: 1, decimals: 2, etaEn: '~2–4 min', etaRu: '~2–4 мин', addr: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' },
+  TON: { sym: 'TON', net: 'TON', netRu: 'Сеть Тон', netFull: 'TON Network', netFullRu: 'Сеть Тон (Open Network)', usdRate: 5.45, decimals: 2, etaEn: '~15 sec', etaRu: '~15 сек', addr: 'UQCD39VS5jcptHL8vMjEXrzGaRcCVYto7HUn4bpAOg8xqEBI' },
+  BTC: { sym: 'BTC', net: 'Bitcoin', netRu: 'Биткоин', netFull: 'Bitcoin (SegWit)', netFullRu: 'Биткоин (SegWit)', usdRate: 89500, decimals: 6, etaEn: '~10–20 min', etaRu: '~10–20 мин', addr: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh' },
+  ETH: { sym: 'ETH', net: 'ERC-20', netRu: 'Эфириум', netFull: 'Ethereum Mainnet', netFullRu: 'Основная сеть Эфириум', usdRate: 3150, decimals: 5, etaEn: '~2–4 min', etaRu: '~2–4 мин', addr: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' }
+};
+
+const CRYPTO_I18N = {
+  en: {
+    page_title: 'Crypto Payments — MigraStaff',
+    hm_1:"🏢 Employers & Help",hm_2:"🧳 Jobseekers & Checklist",hm_3:"👥 Candidates (Employers)",hm_4:"🌍 Countries",hm_5:"✈️ Hiring Routes",hm_6:"📘 Visa & Patent Guides",hm_7:"📰 Blog & Articles",hm_8:"ℹ️ About MigraStaff",hm_9:"❓ FAQ",hm_10:"📍 Contacts & Map",hm_11:"⚖️ Legal & Privacy",nav_home: 'Find Workers',
+    nav_browse: 'Browse Talent',
+    nav_reg: 'Register',
+    nav_emp: 'For Employers',
+    nav_price: 'Pricing',
+    nav_team: 'Our Team',
+    nav_crypto: 'Crypto Payments',
+    nav_crypto_hdr: 'Crypto Pay',
+    nav_profile_login: 'Profile Login',
+    nav_director_login: 'Director Login',
+    eyebrow: 'Cross-Border Crypto Settlement',
+    heading: 'Pay &amp; Settle Globally with <span class="grad">Crypto</span>',
+    sub: 'Fast, borderless payments in USDT, TON, BTC, and ETH for MigraStaff plans, contact unlocks, and corporate invoices.',
+    step1: 'Select Payment Purpose',
+    step2: 'Choose Coin & Network',
+    step3: 'Confirm Your Transaction',
+    pl_pro_n: 'Worker — Pro', pl_pro_d: 'Monthly priority profile',
+    pl_biz_n: 'Employer — Business', pl_biz_d: 'Unlimited unlocks & 10 jobs',
+    pl_unl_n: 'Contact Pack (10x)', pl_unl_d: '10 verified worker contacts',
+    pl_cus_n: 'Custom Invoice', pl_cus_p: 'Any amount', pl_cus_d: 'Agency & legal clearance',
+    cus_lbl: 'Enter Invoice Amount', curr_rub: 'RUB (₽)', curr_usd: 'USD ($)',
+    coin_trc: 'USDT (TRC-20)', coin_erc: 'USDT (ERC-20)', coin_ton: 'TON', coin_btc: 'Bitcoin (BTC)', coin_eth: 'Ethereum (ETH)',
+    net_trc: 'Tron · Lowest fee', net_erc: 'Ethereum Network', net_ton: 'The Open Network', net_btc: 'Bitcoin SegWit', net_eth: 'Ethereum Mainnet',
+    sum_item: 'Selected item', sum_fiat: 'Fiat value', sum_rate: 'Reference rate', sum_eta: 'Confirmation time', sum_due: 'Total crypto due',
+    term_due: 'Exact Amount to Send', copy_amt: 'Copy Amount', addr_lbl: 'Official Deposit Address', copy_addr: 'Copy Wallet Address',
+    warn_tpl: 'Send only <b>{sym}</b> via <b>{net}</b> network. Sending via another network may delay settlement.',
+    f_contact: 'Your Email or WhatsApp / Telegram', f_contact_ph: 'name@company.com or +7...',
+    f_tx: 'Transaction Hash (TXID)', f_tx_ph: 'Paste blockchain TXID / hash...',
+    f_submit: 'Submit for Instant Verification →',
+    tr1_t: '1–3 Min Cross-Border Settlement', tr1_d: 'Instant crypto payments from 40+ countries with zero SWIFT delays or international card blocks.',
+    tr2_t: 'Official Corporate Invoices', tr2_d: 'Every verified payment receives a MigraStaff reference receipt and corporate accounting support.',
+    tr3_t: 'Dedicated Desk Support', tr3_d: 'Need a large corporate settlement or escrow? Contact our finance desk directly via WhatsApp or Email.',
+    back: 'Back to Main Platform',
+    ft_desc: 'Migration & Foreign Workforce Legal Clearance Partner',
+    ft_addr: '<b>Official Address:</b> Moscow, Pererva Street, House 16, Room 16P',
+    ft_touch: 'Get In Touch',
+    ft_wa: 'WhatsApp: migrapro@imap.mail.ru',
+    ft_plat: 'Platform',
+    ft_browse: 'Browse Workers',
+    ft_reg: 'Register as Worker',
+    ft_sup: 'Support',
+    ft_help: 'Help Center',
+    ft_ver: 'Verification',
+    ft_mig: 'Migration Guide',
+    ft_contact: 'Contact Us',
+    ft_legal: 'Legal',
+    ft_priv: 'Privacy Policy',
+    ft_terms: 'Terms of Service',
+    ft_copy: '© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA',
+    copied_addr: 'Wallet address copied',
+    copied_amt: 'Exact amount copied',
+    rc_title: 'Payment Submitted for Verification',
+    rc_ref: 'Reference ID',
+    rc_msg: 'Our finance desk will verify the transaction hash on-chain and activate your service within minutes.'
+  },
+  ru: {
+    page_title: 'Криптооплата — MigraStaff',
+    hm_1:"🏢 Работодателям и помощь",hm_2:"🧳 Соискателям и чек-лист",hm_3:"👥 Кандидаты",hm_4:"🌍 Страны",hm_5:"✈️ Направления",hm_6:"📘 Гайды по визе",hm_7:"📰 Блог и статьи",hm_8:"ℹ️ О компании",hm_9:"❓ Частые вопросы",hm_10:"📍 Контакты и карта",hm_11:"⚖️ Правовая информация",nav_home: 'Найти работников',
+    nav_browse: 'Каталог талантов',
+    nav_reg: 'Регистрация',
+    nav_emp: 'Работодателям',
+    nav_price: 'Тарифы',
+    nav_team: 'Наша команда',
+    nav_crypto: 'Криптооплата',
+    nav_crypto_hdr: 'Криптооплата',
+    nav_profile_login: 'Вход в профиль',
+    nav_director_login: 'Вход для директора',
+    eyebrow: 'Международные криптоплатежи',
+    heading: 'Быстрая оплата услуг <span class="grad">криптовалютой</span>',
+    sub: 'Моментальные международные переводы в USDT, TON, BTC и ETH для тарифов MigraStaff, открытия контактов и счетов.',
+    step1: 'Выберите назначение платежа',
+    step2: 'Выберите валюту и сеть',
+    step3: 'Подтвердите транзакцию',
+    pl_pro_n: 'Рабочий — Про', pl_pro_d: 'Приоритетный профиль на месяц',
+    pl_biz_n: 'Работодатель — Бизнес', pl_biz_d: 'Безлимит контактов и 10 вакансий',
+    pl_unl_n: 'Пакет контактов (10 шт.)', pl_unl_d: '10 проверенных контактов рабочих',
+    pl_cus_n: 'Произвольный счёт', pl_cus_p: 'Любая сумма', pl_cus_d: 'Миграционное оформление',
+    cus_lbl: 'Введите сумму счёта', curr_rub: 'РУБ (₽)', curr_usd: 'ДОЛЛ ($)',
+    coin_trc: 'Тезер USDT (TRC-20)', coin_erc: 'Тезер USDT (ERC-20)', coin_ton: 'Тонкоин (TON)', coin_btc: 'Биткоин (BTC)', coin_eth: 'Эфириум (ETH)',
+    net_trc: 'Сеть Трон · Мин. комиссия', net_erc: 'Сеть Эфириум', net_ton: 'Открытая сеть Тон', net_btc: 'Сеть Биткоин (SegWit)', net_eth: 'Основная сеть Эфириум',
+    sum_item: 'Назначение', sum_fiat: 'Сумма в валюте', sum_rate: 'Ориентировочный курс', sum_eta: 'Время зачисления', sum_due: 'Итого к оплате',
+    term_due: 'Точная сумма перевода', copy_amt: 'Копировать сумму', addr_lbl: 'Официальный адрес кошелька', copy_addr: 'Копировать адрес',
+    warn_tpl: 'Отправляйте только <b>{sym}</b> в сети <b>{net}</b>. Отправка через другую сеть может задержать зачисление.',
+    f_contact: 'Ваш Email или WhatsApp / Telegram', f_contact_ph: 'name@company.com или +7...',
+    f_tx: 'Хэш транзакции (TXID)', f_tx_ph: 'Вставьте TXID / хэш из блокчейна...',
+    f_submit: 'Отправить на проверку →',
+    tr1_t: 'Зачисление за 1–3 минуты', tr1_d: 'Мгновенные платежи из 40+ стран без задержек SWIFT и ограничений по банковским картам.',
+    tr2_t: 'Официальные закрывающие документы', tr2_d: 'Каждый платёж сопровождается квитанцией и документальной поддержкой ООО «МИГРАСТАФФ».',
+    tr3_t: 'Персональная поддержка', tr3_d: 'Нужен крупный корпоративный расчёт? Свяжитесь с финансовым отделом в WhatsApp или по Email.',
+    back: 'Вернуться на главную',
+    ft_desc: 'Партнёр по миграционному и юридическому оформлению иностранных работников',
+    ft_addr: '<b>Официальный адрес:</b> Москва, ул. Перерва, д. 16, пом. 16П',
+    ft_touch: 'Связаться с нами',
+    ft_wa: 'WhatsApp: migrapro@imap.mail.ru',
+    ft_plat: 'Платформа',
+    ft_browse: 'Найти рабочих',
+    ft_reg: 'Регистрация рабочего',
+    ft_sup: 'Поддержка',
+    ft_help: 'Центр помощи',
+    ft_ver: 'Верификация',
+    ft_mig: 'Миграционный гид',
+    ft_contact: 'Связаться с нами',
+    ft_legal: 'Правовая информация',
+    ft_priv: 'Политика конфиденциальности',
+    ft_terms: 'Условия использования',
+    ft_copy: '© 2026 ООО «МИГРАСТАФФ» | ИНН: 1800020150 | КПП: 772345001 | Все права защищены | ИДЕЯ ДИЗАЙНА: АЛЬБЕРТ ГАРИПОВА',
+    copied_addr: 'Адрес кошелька скопирован',
+    copied_amt: 'Сумма скопирована',
+    rc_title: 'Транзакция отправлена на проверку',
+    rc_ref: 'Номер заявки',
+    rc_msg: 'Финансовый отдел проверит транзакцию в блокчейне и активирует услугу в течение нескольких минут.'
+  }
+};
+
+let curLang = 'en';
+let selectedPlan = 'pro';
+let selectedCoin = 'USDT_TRC20';
+let lastCryptoValue = '';
+let activeInfoKey = null;
+
+const INFO_PAGES = {
+  help: {
+    en: { t: 'MigraStaff Help Center', b: '<p>Need assistance with worker registration, document verification, employer access, or salary payments? Our multilingual team supports candidates and Russian employers 7 days a week.</p><ul><li><b>Candidates:</b> Register free, lock your private profile, and message the Director directly with automatic EN ⇄ RU translation.</li><li><b>Employers:</b> Filter verified workers by profession and citizenship, unlock contacts, or settle corporate invoices via Crypto Pay.</li><li><b>Support Desk:</b> Email <a href="mailto:migrapro@imap.mail.ru" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a> or WhatsApp <a href="mailto:migrapro@imap.mail.ru" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a>.</li></ul>' },
+    ru: { t: 'Центр помощи MigraStaff', b: '<p>Нужна помощь с регистрацией работника, проверкой документов, доступом работодателя или расчётами? Наша команда поддерживает кандидатов и работодателей РФ ежедневно.</p><ul><li><b>Кандидатам:</b> Бесплатная регистрация, закрытый профиль и чат с директором с автопереводом EN ⇄ RU.</li><li><b>Работодателям:</b> Поиск проверенных специалистов, открытие контактов и оплата счетов через криптоэквайринг.</li><li><b>Поддержка:</b> Почта <a href="mailto:migrapro@imap.mail.ru" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a> или WhatsApp <a href="mailto:migrapro@imap.mail.ru" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a>.</li></ul>' }
   },
   verify: {
     en: { t: 'Candidate & Document Verification', b: '<p>MigraStaff applies multi-step screening before awarding a Verified status:</p><ul><li><b>Identity Check:</b> Passport / national ID scan reviewed against registration details.</li><li><b>Work Portfolio:</b> Real job-site photos, trade certificates, and prior experience review.</li><li><b>Employer Clearance:</b> Legal readiness check for Russian work visas, patents, and quota allocation.</li></ul>' },
@@ -1019,7 +1176,7 @@ function openInfoModal(key) {
   const copy = item[curLang] || item.en;
   const body = document.getElementById('infoModalBody');
   if (!body) return;
-  body.innerHTML = `<h3>${copy.t}</h3>${copy.b}<div class="info-modal-foot"><span style="font-size:12px;color:var(--muted)">${curLang === 'ru' ? 'ООО «МИГРАСТАФФ» · Москва' : 'ООО «МИГРАСТАФФ» · Moscow'}</span></div>`;
+  body.innerHTML = `<h3>${copy.t}</h3>${copy.b}<div class="info-modal-foot"><span style="font-size:12px;color:var(--muted)">${curLang === 'ru' ? 'ООО «МИГРАСТАФФ» · Москва' : 'ООО «МИГРАСТАФФ» · Moscow'}</span><a href="mailto:migrapro@imap.mail.ru" target="_blank" rel="noopener" class="btn btn-p" style="padding:9px 16px;font-size:13px">${curLang === 'ru' ? 'Написать в WhatsApp' : 'WhatsApp Support'}</a></div>`;
   document.getElementById('infoModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }

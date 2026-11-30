@@ -642,33 +642,6 @@ footer ul a:hover .fic{color:#60a5fa}
       <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hero_eyebrow">Cross-Border Employment Platform</span></span>
       <h1 data-i18n-html="hero_title">Global talent, <span class="grad">Russian jobs</span>.<br/>Find your next worker — anywhere.</h1>
 <div id="promo3m" style="margin:14px auto 0;max-width:760px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.92);color:#0f172a;border:1.5px solid #0ea5e9;box-shadow:0 4px 16px rgba(15,23,42,0.08);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13.5px;line-height:1.45"><span data-i18n="hero_promo">🎁 3 Months Free — Registration &amp; usage are free with no obligations. A real chance to find a worker or employer!</span><a href="#register" onclick="var b=document.getElementById('hm_reg')||document.querySelector('[onclick*=register]');if(b){b.click();return false;}" data-i18n="hero_promo_btn" style="background:#0ea5e9;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;text-decoration:none;white-space:nowrap">Register Free →</a></div>
-
-<div id="candidateWelcomeNote" style="max-width:760px;margin:14px auto 18px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.96);border-left:5px solid #f59e0b;box-shadow:0 6px 20px rgba(15,23,42,0.12);text-align:left;color:#0f172a;">
-  <div id="cwnTitle" style="font-weight:700;font-size:14.5px;color:#1e3a8a;margin-bottom:4px;">📌 Quick 2-Minute Step for Faster Hiring</div>
-  <div id="cwnBody" style="font-size:13.5px;line-height:1.5;color:#334155;">Want Russian employers to reply faster? Please <b>create your free profile first</b> with your skills and work photos. Without a profile, employers cannot review your experience — with a complete profile, you unlock <b>direct EN ⇄ RU chat with the Director</b>, full privacy, and <b>zero agency fees</b>.</div>
-  <a id="cwnBtn" href="#register" style="display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#dc2626;text-decoration:none;">Create My Free Profile →</a>
-</div>
-<script>
-(function(){
-  const syncNote = () => {
-    const ru = (localStorage.getItem('ms_lang') || document.documentElement.lang || 'en').toLowerCase().startsWith('ru');
-    const t = document.getElementById('cwnTitle'), b = document.getElementById('cwnBody'), a = document.getElementById('cwnBtn');
-    if(!t||!b||!a) return;
-    if(ru){
-      t.textContent = '📌 Простой шаг за 2 минуты для быстрого отклика';
-      b.innerHTML = 'Хотите, чтобы работодатели в России ответили быстрее? Пожалуйста, <b>сначала создайте бесплатный профиль</b> с навыками и фото ваших работ. Без анкеты работодатель не видит ваш опыт — а с готовым профилем вы получаете <b>прямой чат EN ⇄ RU с Директором</b>, защиту данных и работу <b>без посредников</b>.';
-      a.textContent = 'Создать бесплатный профиль →';
-    } else {
-      t.textContent = '📌 Quick 2-Minute Step for Faster Hiring';
-      b.innerHTML = 'Want Russian employers to reply faster? Please <b>create your free profile first</b> with your skills and work photos. Without a profile, employers cannot review your experience — with a complete profile, you unlock <b>direct EN ⇄ RU chat with the Director</b>, full privacy, and <b>zero agency fees</b>.';
-      a.textContent = 'Create My Free Profile →';
-    }
-  };
-  syncNote();
-  document.addEventListener('click', () => setTimeout(syncNote, 60));
-})();
-</script>
-
       <p class="sub" data-i18n="hero_sub">Verified workers from 40+ countries post resumes &amp; work photos. Employers in Russia search, filter, and hire directly.</p>
       <div class="searchbar">
         <div class="field"><span class="field-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input id="heroSearch" type="text" placeholder="Profession, e.g. Welder, Cook, Driver" data-i18n-ph="hero_search_ph" /></div>
@@ -1415,14 +1388,1607 @@ footer ul a:hover .fic{color:#60a5fa}
         <h5 data-i18n="ft_touch">Get In Touch</h5>
         <ul>
           <li><a href="mailto:migrapro@imap.mail.ru"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>migrapro@imap.mail.ru</span></a></li>
-          </ul>
+          <li><a href="tel:+79128500333"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+7 912 850-03-33</span></a></li>
+          <li><a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="ft_wa">Tech Support: +7 912 850-03-33</span></a></li>
+        </ul>
       </div>
       <div><h5 data-i18n="ft_plat">Platform</h5><ul><li><a href="javascript:void(0)" onclick="go('browse')" data-i18n="ft_browse">Browse Workers</a></li><li><a href="javascript:void(0)" onclick="go('register')" data-i18n="ft_reg">Register as Worker</a></li><li><a href="javascript:void(0)" onclick="go('employers')" data-i18n="nav_emp">For Employers</a></li><li><a href="javascript:void(0)" onclick="go('pricing')" data-i18n="nav_price">Pricing</a></li><li><a href="team.html" data-i18n="nav_team">Our Team</a></li><li><a href="crypto.html" data-i18n="nav_crypto">Crypto Payments</a></li><li><a href="jobs.html" data-i18n="nav_jobs">Job Listings</a></li></ul></div>
       <div><h5 data-i18n="ft_sup">Support</h5><ul><li><a href="javascript:void(0)" href="/faq" data-i18n="ft_help">Help Center</a></li><li><a href="javascript:void(0)" onclick="openInfoModal('verify')" data-i18n="ft_ver">Verification</a></li><li><a href="javascript:void(0)" href="/guides" data-i18n="ft_mig">Migration Guide</a></li><li><a href="/contacts" data-i18n="ft_contact">Contact Us</a></li></ul></div>
       <div><h5 data-i18n="ft_legal">Legal</h5><ul><li><a href="javascript:void(0)" onclick="openInfoModal('privacy')" data-i18n="ft_priv">Privacy Policy</a></li><li><a href="javascript:void(0)" onclick="openInfoModal('terms')" data-i18n="ft_terms">Terms of Service</a></li></ul></div>
     </div>
-    <div class="fbottom"><span data-i18n="ft_copy">© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA</span><button type="button" class="fbottom-lang" onclick="setLang(curLang==='en'?'ru':'en')" aria-label="Switch language"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><li><b>Employers:</b> Filter verified workers by profession and citizenship, unlock contacts, or settle corporate invoices via Crypto Pay.</li></ul>'},
-    ru:{t:'Центр помощи MigraStaff',b:'<p>Нужна помощь с регистрацией работника, проверкой документов, доступом работодателя или расчётами? Наша команда поддерживает кандидатов и работодателей РФ ежедневно.</p><ul><li><b>Кандидатам:</b> Бесплатная регистрация, закрытый профиль и чат с директором с автопереводом EN ⇄ RU.</li><li><b>Работодателям:</b> Поиск проверенных специалистов, открытие контактов и оплата счетов через криптоэквайринг.</li></ul>'}
+    <div class="fbottom"><span data-i18n="ft_copy">© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA</span><button type="button" class="fbottom-lang" onclick="setLang(curLang==='en'?'ru':'en')" aria-label="Switch language"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>EN · RU</span></button></div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA ================= */
+const COUNTRIES = [
+  {code:'IN',name:'India',ru:'Индия',flag:'🇮🇳'},{code:'BD',name:'Bangladesh',ru:'Бангладеш',flag:'🇧🇩'},{code:'PK',name:'Pakistan',ru:'Пакистан',flag:'🇵🇰'},
+  {code:'UZ',name:'Uzbekistan',ru:'Узбекистан',flag:'🇺🇿'},{code:'TJ',name:'Tajikistan',ru:'Таджикистан',flag:'🇹🇯'},
+  {code:'KG',name:'Kyrgyzstan',ru:'Кыргызстан',flag:'🇰🇬'},{code:'VN',name:'Vietnam',ru:'Вьетнам',flag:'🇻🇳'},{code:'PH',name:'Philippines',ru:'Филиппины',flag:'🇵🇭'},
+  {code:'KZ',name:'Kazakhstan',ru:'Казахстан',flag:'🇰🇿'},{code:'AM',name:'Armenia',ru:'Армения',flag:'🇦🇲'},{code:'RS',name:'Serbia',ru:'Сербия',flag:'🇷🇸'},
+  {code:'NP',name:'Nepal',ru:'Непал',flag:'🇳🇵'},{code:'TR',name:'Turkey',ru:'Турция',flag:'🇹🇷'},{code:'CN',name:'China',ru:'Китай',flag:'🇨🇳'},
+  // Asian countries
+  {code:'AF',name:'Afghanistan',ru:'Афганистан',flag:'🇦🇫'},{code:'AZ',name:'Azerbaijan',ru:'Азербайджан',flag:'🇦🇿'},{code:'GE',name:'Georgia',ru:'Грузия',flag:'🇬🇪'},
+  {code:'TM',name:'Turkmenistan',ru:'Туркменистан',flag:'🇹🇲'},{code:'LK',name:'Sri Lanka',ru:'Шри-Ланка',flag:'🇱🇰'},{code:'ID',name:'Indonesia',ru:'Индонезия',flag:'🇮🇩'},
+  {code:'MY',name:'Malaysia',ru:'Малайзия',flag:'🇲🇾'},{code:'TH',name:'Thailand',ru:'Таиланд',flag:'🇹🇭'},{code:'MM',name:'Myanmar',ru:'Мьянма',flag:'🇲🇲'},
+  {code:'KH',name:'Cambodia',ru:'Камбоджа',flag:'🇰🇭'},{code:'LA',name:'Laos',ru:'Лаос',flag:'🇱🇦'},{code:'SG',name:'Singapore',ru:'Сингапур',flag:'🇸🇬'},
+  {code:'JP',name:'Japan',ru:'Япония',flag:'🇯🇵'},{code:'KR',name:'South Korea',ru:'Южная Корея',flag:'🇰🇷'},{code:'MN',name:'Mongolia',ru:'Монголия',flag:'🇲🇳'},
+  {code:'BT',name:'Bhutan',ru:'Бутан',flag:'🇧🇹'},{code:'MV',name:'Maldives',ru:'Мальдивы',flag:'🇲🇻'},{code:'BN',name:'Brunei',ru:'Бруней',flag:'🇧🇳'},
+  {code:'HK',name:'Hong Kong',ru:'Гонконг',flag:'🇭🇰'},{code:'TW',name:'Taiwan',ru:'Тайвань',flag:'🇹🇼'},
+  // Gulf & Middle East countries
+  {code:'AE',name:'United Arab Emirates',ru:'ОАЭ',flag:'🇦🇪'},{code:'SA',name:'Saudi Arabia',ru:'Саудовская Аравия',flag:'🇸🇦'},{code:'QA',name:'Qatar',ru:'Катар',flag:'🇶🇦'},
+  {code:'KW',name:'Kuwait',ru:'Кувейт',flag:'🇰🇼'},{code:'OM',name:'Oman',ru:'Оман',flag:'🇴🇲'},{code:'BH',name:'Bahrain',ru:'Бахрейн',flag:'🇧🇭'},
+  {code:'IQ',name:'Iraq',ru:'Ирак',flag:'🇮🇶'},{code:'IR',name:'Iran',ru:'Иран',flag:'🇮🇷'},{code:'JO',name:'Jordan',ru:'Иордания',flag:'🇯🇴'},
+  {code:'LB',name:'Lebanon',ru:'Ливан',flag:'🇱🇧'},{code:'YE',name:'Yemen',ru:'Йемен',flag:'🇾🇪'},{code:'SY',name:'Syria',ru:'Сирия',flag:'🇸🇾'},
+  // African countries
+  {code:'EG',name:'Egypt',ru:'Египет',flag:'🇪🇬'},{code:'NG',name:'Nigeria',ru:'Нигерия',flag:'🇳🇬'},{code:'KE',name:'Kenya',ru:'Кения',flag:'🇰🇪'},
+  {code:'ZA',name:'South Africa',ru:'ЮАР',flag:'🇿🇦'},{code:'ET',name:'Ethiopia',ru:'Эфиопия',flag:'🇪🇹'},{code:'GH',name:'Ghana',ru:'Гана',flag:'🇬🇭'},
+  {code:'TZ',name:'Tanzania',ru:'Танзания',flag:'🇹🇿'},{code:'UG',name:'Uganda',ru:'Уганда',flag:'🇺🇬'},{code:'MA',name:'Morocco',ru:'Марокко',flag:'🇲🇦'},
+  {code:'DZ',name:'Algeria',ru:'Алжир',flag:'🇩🇿'},{code:'TN',name:'Tunisia',ru:'Тунис',flag:'🇹🇳'},{code:'LY',name:'Libya',ru:'Ливия',flag:'🇱🇾'},
+  {code:'SD',name:'Sudan',ru:'Судан',flag:'🇸🇩'},{code:'SS',name:'South Sudan',ru:'Южный Судан',flag:'🇸🇸'},{code:'AO',name:'Angola',ru:'Ангола',flag:'🇦🇴'},
+  {code:'ZM',name:'Zambia',ru:'Замбия',flag:'🇿🇲'},{code:'ZW',name:'Zimbabwe',ru:'Зимбабве',flag:'🇿🇼'},{code:'RW',name:'Rwanda',ru:'Руанда',flag:'🇷🇼'},
+  {code:'BI',name:'Burundi',ru:'Бурунди',flag:'🇧🇮'},{code:'CM',name:'Cameroon',ru:'Камерун',flag:'🇨🇲'},{code:'GA',name:'Gabon',ru:'Габон',flag:'🇬🇦'},
+  {code:'CG',name:'Republic of the Congo',ru:'Республика Конго',flag:'🇨🇬'},{code:'TD',name:'Chad',ru:'Чад',flag:'🇹🇩'},{code:'CF',name:'Central African Republic',ru:'ЦАР',flag:'🇨🇫'},
+  {code:'GQ',name:'Equatorial Guinea',ru:'Экваториальная Гвинея',flag:'🇬🇶'},{code:'SN',name:'Senegal',ru:'Сенегал',flag:'🇸🇳'},{code:'CI',name:"Côte d'Ivoire",ru:'Кот-д’Ивуар',flag:'🇨🇮'},
+  {code:'ML',name:'Mali',ru:'Мали',flag:'🇲🇱'},{code:'BF',name:'Burkina Faso',ru:'Буркина-Фасо',flag:'🇧🇫'},{code:'NE',name:'Niger',ru:'Нигер',flag:'🇳🇪'},
+  {code:'TG',name:'Togo',ru:'Того',flag:'🇹🇬'},{code:'BJ',name:'Benin',ru:'Бенин',flag:'🇧🇯'},{code:'GW',name:'Guinea-Bissau',ru:'Гвинея-Бисау',flag:'🇬🇼'},
+  {code:'CD',name:'DR Congo',ru:'ДР Конго',flag:'🇨🇩'},{code:'MZ',name:'Mozambique',ru:'Мозамбик',flag:'🇲🇿'},{code:'MG',name:'Madagascar',ru:'Мадагаскар',flag:'🇲🇬'},
+  {code:'BW',name:'Botswana',ru:'Ботсвана',flag:'🇧🇼'},{code:'NA',name:'Namibia',ru:'Намибия',flag:'🇳🇦'},{code:'SZ',name:'Eswatini',ru:'Эсватини',flag:'🇸🇿'},
+  {code:'LS',name:'Lesotho',ru:'Лесото',flag:'🇱🇸'},{code:'MU',name:'Mauritius',ru:'Маврикий',flag:'🇲🇺'},{code:'MW',name:'Malawi',ru:'Малави',flag:'🇲🇼'},
+  {code:'SO',name:'Somalia',ru:'Сомали',flag:'🇸🇴'},{code:'ER',name:'Eritrea',ru:'Эритрея',flag:'🇪🇷'},{code:'DJ',name:'Djibouti',ru:'Джибути',flag:'🇩🇯'},
+  {code:'MR',name:'Mauritania',ru:'Мавритания',flag:'🇲🇷'},{code:'SL',name:'Sierra Leone',ru:'Сьерра-Леоне',flag:'🇸🇱'},{code:'LR',name:'Liberia',ru:'Либерия',flag:'🇱🇷'},
+  {code:'GM',name:'Gambia',ru:'Гамбия',flag:'🇬🇲'},{code:'GN',name:'Guinea',ru:'Гвинея',flag:'🇬🇳'},{code:'CV',name:'Cabo Verde',ru:'Кабо-Верде',flag:'🇨🇻'},
+  {code:'SC',name:'Seychelles',ru:'Сейшелы',flag:'🇸🇨'},{code:'KM',name:'Comoros',ru:'Коморы',flag:'🇰🇲'},{code:'ST',name:'São Tomé and Príncipe',ru:'Сан-Томе и Принсипи',flag:'🇸🇹'},
+  // South American countries
+  {code:'BR',name:'Brazil',ru:'Бразилия',flag:'🇧🇷'},{code:'AR',name:'Argentina',ru:'Аргентина',flag:'🇦🇷'},{code:'CO',name:'Colombia',ru:'Колумбия',flag:'🇨🇴'},
+  {code:'CL',name:'Chile',ru:'Чили',flag:'🇨🇱'},{code:'PE',name:'Peru',ru:'Перу',flag:'🇵🇪'},{code:'VE',name:'Venezuela',ru:'Венесуэла',flag:'🇻🇪'},
+  {code:'EC',name:'Ecuador',ru:'Эквадор',flag:'🇪🇨'},{code:'BO',name:'Bolivia',ru:'Боливия',flag:'🇧🇴'},{code:'PY',name:'Paraguay',ru:'Парагвай',flag:'🇵🇾'},
+  {code:'UY',name:'Uruguay',ru:'Уругвай',flag:'🇺🇾'},{code:'GY',name:'Guyana',ru:'Гайана',flag:'🇬🇾'},{code:'SR',name:'Suriname',ru:'Суринам',flag:'🇸🇷'}
+];
+const COUNTRY_CURRENCY = {
+  IN:'INR',BD:'BDT',PK:'PKR',NP:'NPR',UZ:'UZS',TJ:'TJS',KG:'KGS',VN:'VND',PH:'PHP',KZ:'KZT',AM:'AMD',RS:'RSD',TR:'TRY',CN:'CNY',
+  AF:'AFN',AZ:'AZN',GE:'GEL',TM:'TMT',LK:'LKR',ID:'IDR',MY:'MYR',TH:'THB',MM:'MMK',KH:'KHR',LA:'LAK',SG:'SGD',JP:'JPY',KR:'KRW',MN:'MNT',BT:'BTN',MV:'MVR',BN:'BND',HK:'HKD',TW:'TWD',
+  AE:'AED',SA:'SAR',QA:'QAR',KW:'KWD',OM:'OMR',BH:'BHD',IQ:'IQD',IR:'IRR',JO:'JOD',LB:'LBP',YE:'YER',SY:'SYP',
+  EG:'EGP',NG:'NGN',KE:'KES',ZA:'ZAR',ET:'ETB',GH:'GHS',TZ:'TZS',UG:'UGX',MA:'MAD',DZ:'DZD',TN:'TND',LY:'LYD',SD:'SDG',SS:'SSP',
+  AO:'AOA',ZM:'ZMW',ZW:'ZWG',RW:'RWF',BI:'BIF',CM:'XAF',GA:'XAF',CG:'XAF',TD:'XAF',CF:'XAF',GQ:'XAF',
+  SN:'XOF',CI:'XOF',ML:'XOF',BF:'XOF',NE:'XOF',TG:'XOF',BJ:'XOF',GW:'XOF',
+  CD:'CDF',MZ:'MZN',MG:'MGA',BW:'BWP',NA:'NAD',SZ:'SZL',LS:'LSL',MU:'MUR',MW:'MWK',SO:'SOS',ER:'ERN',DJ:'DJF',
+  MR:'MRU',SL:'SLE',LR:'LRD',GM:'GMD',GN:'GNF',CV:'CVE',SC:'SCR',KM:'KMF',ST:'STN',
+  BR:'BRL',AR:'ARS',CO:'COP',CL:'CLP',PE:'PEN',VE:'VES',EC:'USD',BO:'BOB',PY:'PYG',UY:'UYU',GY:'GYD',SR:'SRD'
+};
+const PROFS = ['Welder','Cook','Driver','Nurse','Construction Worker','Electrician','Warehouse Worker','Mason','Housekeeper','Mechanic','IT Support','Farmer'];
+const PROF_RU = {
+  'Welder':'Сварщик','Cook':'Повар','Driver':'Водитель','Nurse':'Медсестра / Медбрат',
+  'Construction Worker':'Строитель','Electrician':'Электрик','Warehouse Worker':'Работник склада',
+  'Mason':'Каменщик','Housekeeper':'Горничная','Mechanic':'Механик','IT Support':'IT-поддержка','Farmer':'Фермер',
+  'Construction':'Строительство','Warehouse':'Склад'
+};
+const SKILL_RU = {
+  'MIG welding':'MIG-сварка','Pipe fitting':'Монтаж труб','Blueprint reading':'Чтение чертежей',
+  'Indian cuisine':'Индийская кухня','Bakery':'Выпечка','HACCP':'ХАССП',
+  'Category C+E':'Категория C+E','Long-haul':'Дальние рейсы','Mechanics':'Механика',
+  'Industrial wiring':'Пром. электромонтаж','PLC':'ПЛК','Safety codes':'Техника безопасности',
+  'ICU care':'Реанимация (ОРИТ)','First aid':'Первая помощь','Phlebotomy':'Забор крови',
+  'Masonry':'Кладка','Formwork':'Опалубка','Scaffolding':'Строительные леса',
+  'Hotel housekeeping':'Уборка в отелях','Laundry':'Прачечная','Management':'Управление',
+  'Diesel engines':'Дизельные двигатели','Hydraulics':'Гидравлика','Welding':'Сварка',
+  'Forklift':'Погрузчик','Inventory':'Инвентаризация','Packing':'Упаковка',
+  'Bricklaying':'Кирпичная кладка','Tiling':'Укладка плитки','Plastering':'Штукатурка',
+  'Greenhouse':'Теплицы','Livestock':'Животноводство','Tractor':'Трактор',
+  'Networking':'Сети','Helpdesk':'Техподдержка','Linux':'Linux'
+};
+const LANG_RU = {
+  'Russian':'Русский','Uzbek':'Узбекский','English':'Английский','Hindi':'Хинди','Tajik':'Таджикский',
+  'Vietnamese':'Вьетнамский','Kazakh':'Казахский','Nepali':'Непальский','Serbian':'Сербский',
+  'Armenian':'Армянский','Mandarin':'Китайский','Turkish':'Турецкий','Kyrgyz':'Киргизский','Tagalog':'Тагальский'
+};
+const GRADS=['linear-gradient(135deg,#1a73e8,#1557b0)','linear-gradient(135deg,#4285f4,#1967d2)','linear-gradient(135deg,#f9ab00,#e37400)','linear-gradient(135deg,#34a853,#188038)','linear-gradient(135deg,#ea4335,#c5221f)','linear-gradient(135deg,#185abc,#174ea6)'];
+const WORKERS=[
+  {id:1,name:'Jasur Karimov',name_ru:'Жасур Каримов',country:'UZ',prof:'Welder',exp:7,sal:95000,skills:['MIG welding','Pipe fitting','Blueprint reading'],langs:['Russian','Uzbek'],ver:true,bio:'7 years pipeline & structural welding experience. Worked on Gazprom projects. All certificates verified.',bio_ru:'7 лет опыта в сварке трубопроводов и металлоконструкций. Работал на проектах Газпрома. Все сертификаты подтверждены.',photos:['🏗','🔥','⚙','🏭']},
+  {id:2,name:'Ravi Sharma',name_ru:'Рави Шарма',country:'IN',prof:'Cook',exp:5,sal:70000,skills:['Indian cuisine','Bakery','HACCP'],langs:['English','Hindi'],ver:true,bio:'Tandoor and continental specialist. Worked in 5-star hotels in Delhi and Dubai.',bio_ru:'Специалист по тандыру и европейской кухне. Работал в 5-звёздочных отелях Дели и Дубая.',photos:['🍛','🍞','👨‍🍳','🏨']},
+  {id:3,name:'Mukhammad Dzhalilov',name_ru:'Мухаммад Джалилов',country:'TJ',prof:'Driver',exp:9,sal:80000,skills:['Category C+E','Long-haul','Mechanics'],langs:['Russian','Tajik'],ver:true,bio:'9 years long-haul trucking across Russia and CIS. Clean license, no accidents.',bio_ru:'9 лет опыта на дальних рейсах по России и СНГ. Чистые права, без ДТП.',photos:['🚚','🛣','⚙','🗺']},
+  {id:4,name:'Nguyen Pham',name_ru:'Нгуен Фам',country:'VN',prof:'Electrician',exp:4,sal:75000,skills:['Industrial wiring','PLC','Safety codes'],langs:['English','Vietnamese'],ver:false,bio:'Industrial electrician with factory installation experience. Certification in progress.',bio_ru:'Промышленный электрик с опытом монтажа на заводах. Сертификация в процессе.',photos:['⚡','🔌','🏭','🔧']},
+  {id:5,name:'Aizhan Nurlan',name_ru:'Айжан Нурлан',country:'KZ',prof:'Nurse',exp:6,sal:65000,skills:['ICU care','First aid','Phlebotomy'],langs:['Russian','Kazakh','English'],ver:true,bio:'Registered nurse, 6 years ICU experience. Russian language fluent. Nursing degree verified.',bio_ru:'Дипломированная медсестра, 6 лет в реанимации. Свободный русский язык. Диплом подтверждён.',photos:['💉','🏥','🩺','❤️']},
+  {id:6,name:'Sujan Rai',name_ru:'Суджан Рай',country:'NP',prof:'Construction Worker',exp:8,sal:60000,skills:['Masonry','Formwork','Scaffolding'],langs:['Hindi','Nepali'],ver:true,bio:'8 years high-rise construction in Gulf countries. Hard worker, team lead experience.',bio_ru:'8 лет на высотном строительстве в странах Персидского залива. Опыт бригадира.',photos:['🏗','🧱','👷','🏢']},
+  {id:7,name:'Elena Popovic',name_ru:'Елена Попович',country:'RS',prof:'Housekeeper',exp:5,sal:55000,skills:['Hotel housekeeping','Laundry','Management'],langs:['English','Serbian','Russian'],ver:true,bio:'5-star hotel housekeeping supervisor. Detail-oriented, speaks conversational Russian.',bio_ru:'Старшая горничная в 5-звёздочном отеле. Внимательна к деталям, разговорный русский.',photos:['🏨','🧹','🛏','✨']},
+  {id:8,name:'Artur Grigoryan',name_ru:'Артур Григорян',country:'AM',prof:'Mechanic',exp:10,sal:90000,skills:['Diesel engines','Hydraulics','Welding'],langs:['Russian','Armenian'],ver:true,bio:'Heavy-duty diesel mechanic, 10 years with construction & mining equipment.',bio_ru:'Механик по тяжёлым дизелям, 10 лет опыта со строительной и горной техникой.',photos:['🔧','🚜','⚙','🛠']},
+  {id:9,name:'Mei Lin',name_ru:'Мэй Линь',country:'CN',prof:'Warehouse Worker',exp:3,sal:50000,skills:['Forklift','Inventory','Packing'],langs:['English','Mandarin'],ver:false,bio:'Forklift certified, fast order picker. E-commerce warehouse experience.',bio_ru:'Удостоверение на погрузчик, быстрая сборка заказов. Опыт на складах маркетплейсов.',photos:['📦','🏭','🚜','📋']},
+  {id:10,name:'Kemal Yildiz',name_ru:'Кемаль Йылдыз',country:'TR',prof:'Mason',exp:12,sal:85000,skills:['Bricklaying','Tiling','Plastering'],langs:['Turkish','Russian'],ver:true,bio:'Master mason, 12 years. Specialist in decorative stonework and restoration.',bio_ru:'Мастер-каменщик, стаж 12 лет. Специалист по декоративной каменной кладке и реставрации.',photos:['🧱','🏛','🔨','🪨']},
+  {id:11,name:'Daler Akhmedov',name_ru:'Далер Ахмедов',country:'KG',prof:'Farmer',exp:6,sal:45000,skills:['Greenhouse','Livestock','Tractor'],langs:['Russian','Kyrgyz'],ver:true,bio:'Greenhouse vegetable farming and livestock. Tractor & machinery licensed.',bio_ru:'Выращивание овощей в теплицах и животноводство. Права тракториста-машиниста.',photos:['🚜','🌾','🥬','🐄']},
+  {id:12,name:'Juan Cruz',name_ru:'Хуан Крус',country:'PH',prof:'IT Support',exp:4,sal:100000,skills:['Networking','Helpdesk','Linux'],langs:['English','Tagalog'],ver:true,bio:'IT support specialist, CCNA certified. Remote or on-site. English fluent.',bio_ru:'Специалист IT-поддержки, сертификат CCNA. Удалённо или в офисе. Свободный английский.',photos:['💻','🌐','🔧','📡']}
+];
+const CATS=[
+  ['welder','Welder',124],['cook','Cook',210],['driver','Driver',186],['nurse','Nurse',95],
+  ['const','Construction',540],['elec','Electrician',88],['ware','Warehouse',160],['mason','Mason',142],
+  ['house','Housekeeper',175],['mech','Mechanic',98],['it','IT Support',64],['farm','Farmer',76]
+];
+const CAT_ICONS={
+  Welder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  Cook:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>',
+  Driver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+  Nurse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>',
+  Construction:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6h0"/><path d="M14 6h0a6 6 0 0 1 6 6v3"/></svg>',
+  Electrician:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  Warehouse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+  Mason:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v6"/><path d="M15 9v6"/><path d="M9 15v6"/></svg>',
+  Housekeeper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  Mechanic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 7V2"/><path d="M15 7V2"/><path d="M6 13V8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4Z"/></svg>',
+  'IT Support':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>',
+  Farmer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+};
+const FLAG_SVG={
+  IN:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#FF9933"/><rect y="6" width="24" height="6" fill="#FFFFFF"/><rect y="12" width="24" height="6" fill="#138808"/><circle cx="12" cy="9" r="2.2" fill="none" stroke="#000080" stroke-width=".9"/></svg>',
+  UZ:'<svg viewBox="0 0 24 18"><rect width="24" height="5.5" fill="#0099B5"/><rect y="5.5" width="24" height="1" fill="#CE1126"/><rect y="6.5" width="24" height="5" fill="#FFFFFF"/><rect y="11.5" width="24" height="1" fill="#CE1126"/><rect y="12.5" width="24" height="5.5" fill="#1EB53A"/></svg>',
+  TJ:'<svg viewBox="0 0 24 18"><rect width="24" height="5" fill="#CC0000"/><rect y="5" width="24" height="8" fill="#FFFFFF"/><rect y="13" width="24" height="5" fill="#006600"/><circle cx="12" cy="9" r="1.5" fill="#F8C300"/></svg>',
+  KG:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#E8112D"/><circle cx="12" cy="9" r="3.6" fill="#FFEF00"/></svg>',
+  VN:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#DA251D"/><polygon points="12,4 13.4,8.2 17.8,8.2 14.2,10.8 15.6,15 12,12.4 8.4,15 9.8,10.8 6.2,8.2 10.6,8.2" fill="#FFFF00"/></svg>',
+  PH:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#0038A8"/><rect y="9" width="24" height="9" fill="#CE1126"/><polygon points="0,0 10,9 0,18" fill="#FFFFFF"/><circle cx="3.8" cy="9" r="1.6" fill="#FCD116"/></svg>',
+  KZ:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#00AFCA"/><circle cx="12" cy="9" r="3.4" fill="#FEC50C"/></svg>',
+  AM:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#D90012"/><rect y="6" width="24" height="6" fill="#0033A0"/><rect y="12" width="24" height="6" fill="#F2A800"/></svg>',
+  RS:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#C6363C"/><rect y="6" width="24" height="6" fill="#0C4076"/><rect y="12" width="24" height="6" fill="#FFFFFF"/><rect x="5" y="5" width="4" height="7" rx="1" fill="#EDB92E"/></svg>',
+  NP:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#F1F5F9"/><polygon points="5,2 18,9 9,9 19,16 5,16" fill="#DC143C" stroke="#003893" stroke-width="1.2"/></svg>',
+  TR:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#E30A17"/><circle cx="10" cy="9" r="3.8" fill="#FFFFFF"/><circle cx="11.2" cy="9" r="3" fill="#E30A17"/><polygon points="14.5,7.4 15.2,9.2 17,9.2 15.5,10.2 16,11.9 14.5,10.9 13,11.9 13.5,10.2 12,9.2 13.8,9.2" fill="#FFFFFF"/></svg>',
+  CN:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#DE2910"/><polygon points="5,3.2 5.7,5.2 7.8,5.2 6.1,6.4 6.7,8.4 5,7.2 3.3,8.4 3.9,6.4 2.2,5.2 4.3,5.2" fill="#FFDE00"/></svg>',
+  RU:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#FFFFFF"/><rect y="6" width="24" height="6" fill="#0039A6"/><rect y="12" width="24" height="6" fill="#D52B1E"/></svg>',
+  BD:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#006A4E"/><circle cx="10.5" cy="9" r="4.2" fill="#F42A41"/></svg>',
+  PK:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#01411C"/><rect width="6" height="18" fill="#FFFFFF"/><circle cx="15" cy="9" r="3.6" fill="#FFFFFF"/><circle cx="16.2" cy="8.2" r="3.1" fill="#01411C"/></svg>',
+  US:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#B22234"/><rect y="2.6" width="24" height="2.6" fill="#FFF"/><rect y="7.8" width="24" height="2.6" fill="#FFF"/><rect y="13" width="24" height="2.6" fill="#FFF"/><rect width="11" height="10" fill="#3C3B6E"/></svg>',
+  EU:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#003399"/><circle cx="12" cy="9" r="4.8" fill="none" stroke="#FFCC00" stroke-width="1.4" stroke-dasharray="1.3 1.9"/></svg>',
+  // Additional Asia
+  AF:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#000"/><rect x="8" width="8" height="18" fill="#BF0000"/><rect x="16" width="8" height="18" fill="#009900"/><circle cx="12" cy="9" r="2.2" fill="#FFF"/></svg>',
+  AZ:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#00B5E2"/><rect y="6" width="24" height="6" fill="#EF3340"/><rect y="12" width="24" height="6" fill="#509E2F"/><circle cx="12" cy="9" r="2" fill="#FFF"/></svg>',
+  GE:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FFF"/><rect x="10.5" width="3" height="18" fill="#FF0000"/><rect y="7.5" width="24" height="3" fill="#FF0000"/></svg>',
+  TM:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#00843D"/><rect x="3" width="3.5" height="18" fill="#D22630"/><circle cx="12" cy="6" r="2.3" fill="#FFF"/></svg>',
+  LK:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FFBE29"/><rect x="1.5" y="1.5" width="6" height="15" fill="#00534E"/><rect x="4.5" y="1.5" width="3" height="15" fill="#EB7400"/><rect x="9" y="1.5" width="13.5" height="15" fill="#8D153A"/></svg>',
+  ID:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#FF0000"/><rect y="9" width="24" height="9" fill="#FFF"/></svg>',
+  MY:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FFF"/><rect width="24" height="2.6" fill="#CC0001"/><rect y="5.2" width="24" height="2.6" fill="#CC0001"/><rect y="10.4" width="24" height="2.6" fill="#CC0001"/><rect y="15.4" width="24" height="2.6" fill="#CC0001"/><rect width="12" height="10" fill="#010066"/><circle cx="5.5" cy="5" r="2.6" fill="#FFCC00"/></svg>',
+  TH:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#A51931"/><rect y="3" width="24" height="12" fill="#FFF"/><rect y="6" width="24" height="6" fill="#2D2A4A"/></svg>',
+  MM:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#FECB00"/><rect y="6" width="24" height="6" fill="#34B233"/><rect y="12" width="24" height="6" fill="#EA2839"/><polygon points="12,4.5 13.3,8.2 17.2,8.2 14,10.5 15.2,14.2 12,11.9 8.8,14.2 10,10.5 6.8,8.2 10.7,8.2" fill="#FFF"/></svg>',
+  KH:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#032EA1"/><rect y="4.5" width="24" height="9" fill="#E00025"/><rect x="8.5" y="7" width="7" height="4.5" fill="#FFF"/></svg>',
+  LA:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#CE1126"/><rect y="4.5" width="24" height="9" fill="#002868"/><circle cx="12" cy="9" r="3" fill="#FFF"/></svg>',
+  SG:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#EF3340"/><rect y="9" width="24" height="9" fill="#FFF"/><circle cx="6.5" cy="4.5" r="2.5" fill="#FFF"/><circle cx="7.6" cy="4.5" r="2" fill="#EF3340"/></svg>',
+  JP:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FFF"/><circle cx="12" cy="9" r="4.5" fill="#BC002D"/></svg>',
+  KR:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FFF"/><circle cx="12" cy="9" r="4.2" fill="#CD2E3A"/><path d="M12,9 a2.1,2.1 0 0,1 -4.2,0 a4.2,4.2 0 0,0 8.4,0 a2.1,2.1 0 0,0 -4.2,0" fill="#0047A0"/></svg>',
+  MN:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#DA2032"/><rect x="8" width="8" height="18" fill="#0066B3"/><rect x="16" width="8" height="18" fill="#DA2032"/><circle cx="4" cy="9" r="2" fill="#FFD900"/></svg>',
+  BT:'<svg viewBox="0 0 24 18"><polygon points="0,0 24,0 0,18" fill="#FFD520"/><polygon points="24,0 24,18 0,18" fill="#FF4E12"/><circle cx="12" cy="9" r="3" fill="#FFF"/></svg>',
+  MV:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#D21034"/><rect x="4" y="3.5" width="16" height="11" fill="#007E3A"/><circle cx="12.5" cy="9" r="2.8" fill="#FFF"/><circle cx="13.5" cy="9" r="2.5" fill="#007E3A"/></svg>',
+  BN:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#F7E017"/><polygon points="0,3 24,11 24,14 0,6" fill="#FFF"/><polygon points="0,6 24,14 24,17 0,9" fill="#000"/><circle cx="12" cy="9" r="2.4" fill="#CF1126"/></svg>',
+  HK:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#DE2910"/><circle cx="12" cy="9" r="3.6" fill="#FFF"/></svg>',
+  TW:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FE0000"/><rect width="12" height="9" fill="#000095"/><circle cx="6" cy="4.5" r="2.3" fill="#FFF"/></svg>',
+  // Gulf & Middle East
+  AE:'<svg viewBox="0 0 24 18"><rect x="6" width="18" height="6" fill="#00732F"/><rect x="6" y="6" width="18" height="6" fill="#FFF"/><rect x="6" y="12" width="18" height="6" fill="#000"/><rect width="6" height="18" fill="#FF0000"/></svg>',
+  SA:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#006C35"/><rect x="6" y="7" width="12" height="2" rx="1" fill="#FFF"/><rect x="7" y="11" width="10" height="1.2" fill="#FFF"/></svg>',
+  QA:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#8A1538"/><polygon points="0,0 8,0 10,1.8 8,3.6 10,5.4 8,7.2 10,9 8,10.8 10,12.6 8,14.4 10,16.2 8,18 0,18" fill="#FFF"/></svg>',
+  KW:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#007A3D"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#CE1126"/><polygon points="0,0 6.5,5 6.5,13 0,18" fill="#000"/></svg>',
+  OM:'<svg viewBox="0 0 24 18"><rect x="6" width="18" height="6" fill="#FFF"/><rect x="6" y="6" width="18" height="6" fill="#DB161B"/><rect x="6" y="12" width="18" height="6" fill="#008000"/><rect width="6" height="18" fill="#DB161B"/></svg>',
+  BH:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#CE1126"/><polygon points="0,0 7,0 9.5,1.8 7,3.6 9.5,5.4 7,7.2 9.5,9 7,10.8 9.5,12.6 7,14.4 9.5,16.2 7,18 0,18" fill="#FFF"/></svg>',
+  IQ:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#CE1126"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#000"/><rect x="8" y="8" width="8" height="2" fill="#007A3D"/></svg>',
+  IR:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#239F40"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#DA0000"/><circle cx="12" cy="9" r="1.8" fill="#DA0000"/></svg>',
+  JO:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#000"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#007A3D"/><polygon points="0,0 10,9 0,18" fill="#CE1126"/></svg>',
+  LB:'<svg viewBox="0 0 24 18"><rect width="24" height="4.5" fill="#ED1C24"/><rect y="4.5" width="24" height="9" fill="#FFF"/><rect y="13.5" width="24" height="4.5" fill="#ED1C24"/><polygon points="12,5.5 14.5,12 9.5,12" fill="#00A651"/></svg>',
+  YE:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#CE1126"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#000"/></svg>',
+  SY:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#007A3D"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#000"/><circle cx="9" cy="9" r="1.2" fill="#CE1126"/><circle cx="15" cy="9" r="1.2" fill="#CE1126"/></svg>',
+  // Africa
+  EG:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#CE1126"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#000"/><circle cx="12" cy="9" r="1.6" fill="#C09300"/></svg>',
+  NG:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#008751"/><rect x="8" width="8" height="18" fill="#FFF"/><rect x="16" width="8" height="18" fill="#008751"/></svg>',
+  KE:'<svg viewBox="0 0 24 18"><rect width="24" height="5" fill="#000"/><rect y="5" width="24" height="1" fill="#FFF"/><rect y="6" width="24" height="6" fill="#BB0000"/><rect y="12" width="24" height="1" fill="#FFF"/><rect y="13" width="24" height="5" fill="#006600"/><ellipse cx="12" cy="9" rx="2" ry="3.4" fill="#FFF"/></svg>',
+  ZA:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#E03C31"/><rect y="9" width="24" height="9" fill="#001489"/><polygon points="0,0 10,9 0,18" fill="#007749"/><polygon points="0,2.5 7,9 0,15.5" fill="#000"/></svg>',
+  ET:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#078930"/><rect y="6" width="24" height="6" fill="#FCDD09"/><rect y="12" width="24" height="6" fill="#DA121A"/><circle cx="12" cy="9" r="2.6" fill="#0F47AF"/></svg>',
+  GH:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#CF0921"/><rect y="6" width="24" height="6" fill="#FCD20F"/><rect y="12" width="24" height="6" fill="#006B3F"/><polygon points="12,6.4 12.8,8.5 15,8.5 13.2,9.8 13.9,11.8 12,10.5 10.1,11.8 10.8,9.8 9,8.5 11.2,8.5" fill="#000"/></svg>',
+  TZ:'<svg viewBox="0 0 24 18"><polygon points="0,0 24,0 0,18" fill="#1EB53A"/><polygon points="24,0 24,18 0,18" fill="#00A3DD"/><line x1="0" y1="18" x2="24" y2="0" stroke="#FCD116" stroke-width="5"/><line x1="0" y1="18" x2="24" y2="0" stroke="#000" stroke-width="3"/></svg>',
+  UG:'<svg viewBox="0 0 24 18"><rect width="24" height="3" fill="#000"/><rect y="3" width="24" height="3" fill="#FCDC04"/><rect y="6" width="24" height="3" fill="#D90000"/><rect y="9" width="24" height="3" fill="#000"/><rect y="12" width="24" height="3" fill="#FCDC04"/><rect y="15" width="24" height="3" fill="#D90000"/><circle cx="12" cy="9" r="2.6" fill="#FFF"/></svg>',
+  MA:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#C1272D"/><polygon points="12,5 13.5,12 8.5,7.8 15.5,7.8 10.5,12" fill="none" stroke="#006233" stroke-width="1"/></svg>',
+  DZ:'<svg viewBox="0 0 24 18"><rect width="12" height="18" fill="#006233"/><rect x="12" width="12" height="18" fill="#FFF"/><circle cx="12" cy="9" r="3.4" fill="#D21034"/><circle cx="13.2" cy="9" r="2.8" fill="#FFF"/></svg>',
+  TN:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#E70013"/><circle cx="12" cy="9" r="4.2" fill="#FFF"/><circle cx="12.5" cy="9" r="2.8" fill="#E70013"/></svg>',
+  LY:'<svg viewBox="0 0 24 18"><rect width="24" height="4.5" fill="#E70013"/><rect y="4.5" width="24" height="9" fill="#000"/><rect y="13.5" width="24" height="4.5" fill="#239E46"/><circle cx="12" cy="9" r="2" fill="#FFF"/></svg>',
+  SD:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#D21034"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#000"/><polygon points="0,0 9,9 0,18" fill="#007229"/></svg>',
+  SS:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#000"/><rect y="6" width="24" height="6" fill="#DA121A"/><rect y="12" width="24" height="6" fill="#078930"/><polygon points="0,0 10,9 0,18" fill="#0F47AF"/><circle cx="3.8" cy="9" r="1.5" fill="#FCDD09"/></svg>',
+  AO:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#CC092F"/><rect y="9" width="24" height="9" fill="#000"/><circle cx="12" cy="9" r="2.5" fill="#FFCB00"/></svg>',
+  ZM:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#198A00"/><rect x="16" y="8" width="2.6" height="10" fill="#DE2010"/><rect x="18.6" y="8" width="2.6" height="10" fill="#000"/><rect x="21.2" y="8" width="2.8" height="10" fill="#EF7D00"/></svg>',
+  ZW:'<svg viewBox="0 0 24 18"><rect width="24" height="3" fill="#319208"/><rect y="3" width="24" height="3" fill="#FFD200"/><rect y="6" width="24" height="3" fill="#DE2010"/><rect y="9" width="24" height="3" fill="#000"/><rect y="12" width="24" height="3" fill="#DE2010"/><rect y="15" width="24" height="3" fill="#319208"/><polygon points="0,0 9,9 0,18" fill="#FFF"/></svg>',
+  RW:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#00A1DE"/><rect y="9" width="24" height="4.5" fill="#FAD201"/><rect y="13.5" width="24" height="4.5" fill="#20603D"/><circle cx="18" cy="4.5" r="1.8" fill="#FAD201"/></svg>',
+  BI:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#CE1126"/><polygon points="0,0 12,9 0,18" fill="#1EB53A"/><polygon points="24,0 12,9 24,18" fill="#1EB53A"/><circle cx="12" cy="9" r="3.4" fill="#FFF"/></svg>',
+  CM:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#007A5E"/><rect x="8" width="8" height="18" fill="#CE1126"/><rect x="16" width="8" height="18" fill="#FCD116"/><circle cx="12" cy="9" r="1.8" fill="#FCD116"/></svg>',
+  GA:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#009E60"/><rect y="6" width="24" height="6" fill="#FCD116"/><rect y="12" width="24" height="6" fill="#3A75C4"/></svg>',
+  CG:'<svg viewBox="0 0 24 18"><polygon points="0,0 18,0 0,18" fill="#009543"/><polygon points="24,0 24,18 6,18" fill="#DC241F"/><polygon points="18,0 24,0 6,18 0,18" fill="#FBDE4A"/></svg>',
+  TD:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#002664"/><rect x="8" width="8" height="18" fill="#FECB00"/><rect x="16" width="8" height="18" fill="#C60C30"/></svg>',
+  CF:'<svg viewBox="0 0 24 18"><rect width="24" height="4.5" fill="#003082"/><rect y="4.5" width="24" height="4.5" fill="#FFF"/><rect y="9" width="24" height="4.5" fill="#289728"/><rect y="13.5" width="24" height="4.5" fill="#FFCE00"/><rect x="10" width="4" height="18" fill="#D21034"/></svg>',
+  GQ:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#3E9A00"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#E32118"/><polygon points="0,0 7.5,9 0,18" fill="#0073CE"/></svg>',
+  SN:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#00853F"/><rect x="8" width="8" height="18" fill="#FDEF42"/><rect x="16" width="8" height="18" fill="#E31B23"/><circle cx="12" cy="9" r="1.8" fill="#00853F"/></svg>',
+  CI:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#F77F00"/><rect x="8" width="8" height="18" fill="#FFF"/><rect x="16" width="8" height="18" fill="#009E60"/></svg>',
+  ML:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#14B53A"/><rect x="8" width="8" height="18" fill="#FCD116"/><rect x="16" width="8" height="18" fill="#CE1126"/></svg>',
+  BF:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#EF2B2D"/><rect y="9" width="24" height="9" fill="#009E49"/><circle cx="12" cy="9" r="2.1" fill="#FCD116"/></svg>',
+  NE:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#E05206"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#0DB02B"/><circle cx="12" cy="9" r="2.2" fill="#E05206"/></svg>',
+  TG:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#006A4E"/><rect y="3.6" width="24" height="3.6" fill="#FFCE00"/><rect y="10.8" width="24" height="3.6" fill="#FFCE00"/><rect width="10" height="10.8" fill="#D21034"/><circle cx="5" cy="5.4" r="1.8" fill="#FFF"/></svg>',
+  BJ:'<svg viewBox="0 0 24 18"><rect width="9" height="18" fill="#008751"/><rect x="9" width="15" height="9" fill="#FCD116"/><rect x="9" y="9" width="15" height="9" fill="#E8112D"/></svg>',
+  GW:'<svg viewBox="0 0 24 18"><rect width="9" height="18" fill="#CE1126"/><rect x="9" width="15" height="9" fill="#FCD116"/><rect x="9" y="9" width="15" height="9" fill="#009E49"/><circle cx="4.5" cy="9" r="1.8" fill="#000"/></svg>',
+  CD:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#007FFF"/><line x1="0" y1="18" x2="24" y2="0" stroke="#F7D618" stroke-width="5"/><line x1="0" y1="18" x2="24" y2="0" stroke="#CE1021" stroke-width="3"/><circle cx="4.5" cy="4.5" r="1.8" fill="#F7D618"/></svg>',
+  MZ:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#007168"/><rect y="6" width="24" height="6" fill="#000"/><rect y="12" width="24" height="6" fill="#FCE100"/><polygon points="0,0 10,9 0,18" fill="#D21034"/></svg>',
+  MG:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#FFF"/><rect x="8" width="16" height="9" fill="#FC3D32"/><rect x="8" y="9" width="16" height="9" fill="#007E3A"/></svg>',
+  BW:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#6DA9D2"/><rect y="6.5" width="24" height="5" fill="#FFF"/><rect y="7.5" width="24" height="3" fill="#000"/></svg>',
+  NA:'<svg viewBox="0 0 24 18"><polygon points="0,0 24,0 0,18" fill="#003580"/><polygon points="24,0 24,18 0,18" fill="#009543"/><line x1="0" y1="18" x2="24" y2="0" stroke="#FFF" stroke-width="5"/><line x1="0" y1="18" x2="24" y2="0" stroke="#D21034" stroke-width="3"/><circle cx="4.5" cy="4.5" r="2" fill="#FFCE00"/></svg>',
+  SZ:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#3E5EB9"/><rect y="4.5" width="24" height="9" fill="#FFD900"/><rect y="5.5" width="24" height="7" fill="#B10C0C"/><ellipse cx="12" cy="9" rx="3.4" ry="1.8" fill="#FFF"/></svg>',
+  LS:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#00209F"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#009543"/><circle cx="12" cy="9" r="1.8" fill="#000"/></svg>',
+  MU:'<svg viewBox="0 0 24 18"><rect width="24" height="4.5" fill="#EA2839"/><rect y="4.5" width="24" height="4.5" fill="#1A206D"/><rect y="9" width="24" height="4.5" fill="#FFD500"/><rect y="13.5" width="24" height="4.5" fill="#00A551"/></svg>',
+  MW:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#000"/><rect y="6" width="24" height="6" fill="#CE1126"/><rect y="12" width="24" height="6" fill="#339E35"/><circle cx="12" cy="5.5" r="2.2" fill="#CE1126"/></svg>',
+  SO:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#4189DD"/><polygon points="12,5 13,8.2 16.4,8.2 13.7,10.1 14.7,13.2 12,11.3 9.3,13.2 10.3,10.1 7.6,8.2 11,8.2" fill="#FFF"/></svg>',
+  ER:'<svg viewBox="0 0 24 18"><polygon points="0,0 24,0 24,9" fill="#4189DD"/><polygon points="0,18 24,18 24,9" fill="#12AD2B"/><polygon points="0,0 24,9 0,18" fill="#EA0437"/><circle cx="6.5" cy="9" r="2.2" fill="#FFC726"/></svg>',
+  DJ:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#6AB2E7"/><rect y="9" width="24" height="9" fill="#12AD2B"/><polygon points="0,0 10,9 0,18" fill="#FFF"/><circle cx="3.8" cy="9" r="1.5" fill="#D7141A"/></svg>',
+  MR:'<svg viewBox="0 0 24 18"><rect width="24" height="3" fill="#D01C1F"/><rect y="3" width="24" height="12" fill="#00A95C"/><rect y="15" width="24" height="3" fill="#D01C1F"/><circle cx="12" cy="9" r="2.8" fill="#FFD700"/></svg>',
+  SL:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#1EB53A"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#0072C6"/></svg>',
+  LR:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#BF0A30"/><rect y="3" width="24" height="2.6" fill="#FFF"/><rect y="8.2" width="24" height="2.6" fill="#FFF"/><rect y="13.4" width="24" height="2.6" fill="#FFF"/><rect width="10" height="9" fill="#002868"/><circle cx="5" cy="4.5" r="1.7" fill="#FFF"/></svg>',
+  GM:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#CE1126"/><rect y="6" width="24" height="1" fill="#FFF"/><rect y="7" width="24" height="4" fill="#0C1C8C"/><rect y="11" width="24" height="1" fill="#FFF"/><rect y="12" width="24" height="6" fill="#3A7728"/></svg>',
+  GN:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#CE1126"/><rect x="8" width="8" height="18" fill="#FCD116"/><rect x="16" width="8" height="18" fill="#009460"/></svg>',
+  CV:'<svg viewBox="0 0 24 18"><rect width="24" height="9.5" fill="#003893"/><rect y="9.5" width="24" height="1.5" fill="#FFF"/><rect y="11" width="24" height="1.5" fill="#CF2027"/><rect y="12.5" width="24" height="1.5" fill="#FFF"/><rect y="14" width="24" height="4" fill="#003893"/><circle cx="8" cy="11" r="2.2" fill="none" stroke="#F7D116" stroke-width="1" stroke-dasharray="1 1"/></svg>',
+  SC:'<svg viewBox="0 0 24 18"><polygon points="0,18 0,0 8,0" fill="#003F87"/><polygon points="0,18 8,0 16,0" fill="#FCD856"/><polygon points="0,18 16,0 24,0 24,6" fill="#D62828"/><polygon points="0,18 24,6 24,12" fill="#FFF"/><polygon points="0,18 24,12 24,18" fill="#007A3D"/></svg>',
+  KM:'<svg viewBox="0 0 24 18"><rect width="24" height="4.5" fill="#FFC61E"/><rect y="4.5" width="24" height="4.5" fill="#FFF"/><rect y="9" width="24" height="4.5" fill="#CE1126"/><rect y="13.5" width="24" height="4.5" fill="#3A75C4"/><polygon points="0,0 10,9 0,18" fill="#3D8E33"/></svg>',
+  ST:'<svg viewBox="0 0 24 18"><rect width="24" height="5" fill="#12AD2B"/><rect y="5" width="24" height="8" fill="#FFCE00"/><rect y="13" width="24" height="5" fill="#12AD2B"/><polygon points="0,0 8,9 0,18" fill="#D21034"/><circle cx="12" cy="9" r="1.2" fill="#000"/><circle cx="16.5" cy="9" r="1.2" fill="#000"/></svg>',
+  // South America
+  BR:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#009C3B"/><polygon points="12,2.5 21,9 12,15.5 3,9" fill="#FFDF00"/><circle cx="12" cy="9" r="3.1" fill="#002776"/></svg>',
+  AR:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#74ACDF"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#74ACDF"/><circle cx="12" cy="9" r="2" fill="#F6B40E"/></svg>',
+  CO:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#FCD116"/><rect y="9" width="24" height="4.5" fill="#003893"/><rect y="13.5" width="24" height="4.5" fill="#CE1126"/></svg>',
+  CL:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#FFF"/><rect y="9" width="24" height="9" fill="#D52B1E"/><rect width="9" height="9" fill="#0039A6"/><circle cx="4.5" cy="4.5" r="1.7" fill="#FFF"/></svg>',
+  PE:'<svg viewBox="0 0 24 18"><rect width="8" height="18" fill="#D91023"/><rect x="8" width="8" height="18" fill="#FFF"/><rect x="16" width="8" height="18" fill="#D91023"/></svg>',
+  VE:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#FFCC00"/><rect y="6" width="24" height="6" fill="#00247D"/><rect y="12" width="24" height="6" fill="#CF142B"/><circle cx="12" cy="9" r="2.2" fill="none" stroke="#FFF" stroke-width="1" stroke-dasharray="1 1"/></svg>',
+  EC:'<svg viewBox="0 0 24 18"><rect width="24" height="9" fill="#FFD100"/><rect y="9" width="24" height="4.5" fill="#0033A0"/><rect y="13.5" width="24" height="4.5" fill="#EF3340"/><circle cx="12" cy="9" r="1.8" fill="#6E4E2E"/></svg>',
+  BO:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#D52B1E"/><rect y="6" width="24" height="6" fill="#F9E300"/><rect y="12" width="24" height="6" fill="#007934"/></svg>',
+  PY:'<svg viewBox="0 0 24 18"><rect width="24" height="6" fill="#D52B1E"/><rect y="6" width="24" height="6" fill="#FFF"/><rect y="12" width="24" height="6" fill="#0038A8"/><circle cx="12" cy="9" r="1.7" fill="#FCD116"/></svg>',
+  UY:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#FFF"/><rect y="3.6" width="24" height="2.4" fill="#0038A8"/><rect y="8.4" width="24" height="2.4" fill="#0038A8"/><rect y="13.2" width="24" height="2.4" fill="#0038A8"/><rect width="9" height="9" fill="#FFF"/><circle cx="4.5" cy="4.5" r="2.2" fill="#FCD116"/></svg>',
+  GY:'<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#009E49"/><polygon points="0,0 24,9 0,18" fill="#FCD116"/><polygon points="0,2 12,9 0,16" fill="#CE1126"/></svg>',
+  SR:'<svg viewBox="0 0 24 18"><rect width="24" height="4" fill="#377E3F"/><rect y="4" width="24" height="1.5" fill="#FFF"/><rect y="5.5" width="24" height="7" fill="#B40A2D"/><rect y="12.5" width="24" height="1.5" fill="#FFF"/><rect y="14" width="24" height="4" fill="#377E3F"/><polygon points="12,6.4 12.7,8.4 14.8,8.4 13.1,9.6 13.7,11.6 12,10.4 10.3,11.6 10.9,9.6 9.2,8.4 11.3,8.4" fill="#ECC81D"/></svg>'
+};
+const FX_TO_COUNTRY={
+  RUB:'RU',INR:'IN',BDT:'BD',PKR:'PK',NPR:'NP',UZS:'UZ',TJS:'TJ',KGS:'KG',VND:'VN',PHP:'PH',KZT:'KZ',AMD:'AM',RSD:'RS',TRY:'TR',CNY:'CN',USD:'US',EUR:'EU',
+  AFN:'AF',AZN:'AZ',GEL:'GE',TMT:'TM',LKR:'LK',IDR:'ID',MYR:'MY',THB:'TH',MMK:'MM',KHR:'KH',LAK:'LA',SGD:'SG',JPY:'JP',KRW:'KR',MNT:'MN',BTN:'BT',MVR:'MV',BND:'BN',HKD:'HK',TWD:'TW',
+  AED:'AE',SAR:'SA',QAR:'QA',KWD:'KW',OMR:'OM',BHD:'BH',IQD:'IQ',IRR:'IR',JOD:'JO',LBP:'LB',YER:'YE',SYP:'SY',
+  EGP:'EG',NGN:'NG',KES:'KE',ZAR:'ZA',ETB:'ET',GHS:'GH',TZS:'TZ',UGX:'UG',MAD:'MA',DZD:'DZ',TND:'TN',LYD:'LY',SDG:'SD',SSP:'SS',
+  AOA:'AO',ZMW:'ZM',ZWG:'ZW',RWF:'RW',BIF:'BI',XAF:'CM',XOF:'SN',CDF:'CD',MZN:'MZ',MGA:'MG',BWP:'BW',NAD:'NA',SZL:'SZ',LSL:'LS',
+  MUR:'MU',MWK:'MW',SOS:'SO',ERN:'ER',DJF:'DJ',MRU:'MR',SLE:'SL',LRD:'LR',GMD:'GM',GNF:'GN',CVE:'CV',SCR:'SC',KMF:'KM',STN:'ST',
+  BRL:'BR',ARS:'AR',COP:'CO',CLP:'CL',PEN:'PE',VES:'VE',BOB:'BO',PYG:'PY',UYU:'UY',GYD:'GY',SRD:'SR'
+};
+function flagSvg(code,w=18,h=13){
+  const k=String(code||'').toUpperCase();
+  const s=FLAG_SVG[k]||`<svg viewBox="0 0 24 18"><rect width="24" height="18" fill="#e2e8f0"/></svg>`;
+  return `<span class="ms-flag" style="width:${w}px;height:${h}px" aria-hidden="true">${s}</span>`;
+}
+function svgCheck(sz=12){
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+}
+
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const countryOf=code=>COUNTRIES.find(c=>c.code===String(code||'').toUpperCase());
+const countryName=(c,lang=curLang)=>!c?'—':(lang==='ru'?c.ru:c.name);
+const profName=(p,lang=curLang)=>lang==='ru'?(PROF_RU[p]||p):p;
+const skillName=(s,lang=curLang)=>{
+  if(lang!=='ru')return s;
+  if(SKILL_RU[s])return SKILL_RU[s];
+  const low=String(s||'').trim().toLowerCase();
+  if(low==='all work')return 'Любая работа';
+  const hit=Object.keys(SKILL_RU).find(k=>k.toLowerCase()===low);
+  return hit?SKILL_RU[hit]:s;
+};
+const langName=(l,lang=curLang)=>{
+  if(lang!=='ru')return l;
+  if(LANG_RU[l])return LANG_RU[l];
+  const parts=String(l||'').trim().split(/[\s,/]+/).filter(Boolean);
+  if(parts.length>1){
+    return parts.map(pt=>{
+      const hit=Object.keys(LANG_RU).find(k=>k.toLowerCase()===pt.toLowerCase());
+      return hit?LANG_RU[hit]:pt;
+    }).join(', ');
+  }
+  const hit=Object.keys(LANG_RU).find(k=>k.toLowerCase()===String(l||'').trim().toLowerCase());
+  return hit?LANG_RU[hit]:l;
+};
+const workerName=w=>curLang==='ru'?(w.name_ru||w.name):w.name;
+const fmtSal=s=>{const n=Number(s)||0;if(!n)return '—';const k=Math.round(n/100)/10;return curLang==='ru'?('₽'+k+' тыс.'):('₽'+k+'k');};
+const initials=n=>String(n||'U').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'U';
+function gradIdx(id){
+  if(typeof id==='number'&&isFinite(id))return Math.abs(Math.trunc(id))%GRADS.length;
+  const s=String(id||'0');let h=0;
+  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+  return h%GRADS.length;
+}
+window.MS_PUBLIC_WORKERS=[];
+function allWorkers(){
+  const live=Array.isArray(window.MS_PUBLIC_WORKERS)?window.MS_PUBLIC_WORKERS:[];
+  if(!live.length)return WORKERS;
+  const seen=new Set(live.map(w=>String(w.id)));
+  return [...live,...WORKERS.filter(w=>!seen.has(String(w.id)))];
+}
+
+/* ================= i18n ================= */
+const I18N={
+  en:{
+    page_title:'MigraStaff — Global Talent for Russian Jobs',
+    nav_home:'Find Workers',nav_browse:'Browse Talent',nav_emp:'For Employers',nav_price:'Pricing',nav_reg:'Register',nav_msg:'Messages',
+    hero_eyebrow:'Cross-Border Employment Platform',
+    hero_title:'Global talent, <span class="grad">Russian jobs</span>.<br/>Find your next worker — anywhere.',
+    hero_sub:'Verified workers from 40+ countries post resumes & work photos. Employers in Russia search, filter, and hire directly.',
+    hero_search_ph:'Profession, e.g. Welder, Cook, Driver',all_countries:'All countries',all_opt:'All',select_opt:'Select...',
+    search_btn:'Search',
+    tag_welder:'Welder',tag_cook:'Cook',tag_driver:'Driver',tag_nurse:'Nurse',tag_const:'Construction',tag_elec:'Electrician',
+    st_workers:'Verified Workers',st_countries:'Countries',st_emp:'Russian Employers',st_hires:'Successful Hires',
+    how_eyebrow:'How it works',how_title:'3 key rules before you apply',how_sub:'Read how WorkMigraPro & ООО «МИГРАСТАФФ» keep your hiring safe, legal, and direct.',
+    step1_t:'100% Free & Direct Hiring',step1_d:'Create your profile free in 2 minutes with work photos & skills. Apply directly to jobs with zero agency fees.',
+    step2_t:'Visa Support & Legal Clearance',step2_d:'Check Visa Sponsorship on every job. ООО «МИГРАСТАФФ» supports lawful work invitations, patents, and contracts.',
+    step3_t:'Locked Privacy & EN ⇄ RU Chat',step3_d:'Your passport & contacts stay private. Message the Director directly with automatic EN ⇄ RU translation.',
+    rt_strip_t:'Popular Hiring Routes & Guides',rt_strip_all:'All Routes →',rt_c_ru:'🇷🇺 Jobs in Russia',rt_emp:'🏢 For Employers & Help',rt_js:'🧳 Relocation Checklist',rt_gd:'📘 Visa & Patent Guides',hm_1:"🏢 Employers & Help",hm_2:"🧳 Jobseekers & Checklist",hm_3:"👥 Candidates (Employers)",hm_4:"🌍 Countries",hm_5:"✈️ Hiring Routes",hm_6:"📘 Visa & Patent Guides",hm_7:"📰 Blog & Articles",hm_8:"ℹ️ About MigraStaff",hm_9:"❓ FAQ",hm_10:"📍 Contacts & Map",hm_11:"⚖️ Legal & Privacy",cat_eyebrow:'Categories',cat_title:'Browse by profession',cat_workers:'workers',
+    feat_eyebrow:'Featured',feat_title:'Verified talent, ready to hire',feat_sub:'Hand-picked verified workers with proven experience and work portfolios.',
+    jobs_eyebrow:'Open Vacancies',jobs_title:'Live Job Vacancies in Russia',jobs_sub:'Direct openings posted by MigraStaff Director. Register your profile or log in to apply and ask questions.',
+    jobs_apply:'Apply / Message Director →',jobs_empty:'No open job vacancies listed right now. Check back soon or register your profile.',
+    browse_all:'Browse all workers →',cta_t:'Are you a worker? Post your resume free.',cta_d:'Join 12,400+ workers already found by Russian employers. Free registration, paid priority upgrades.',cta_btn:'Create your free profile →',
+    flt_title:'Filters',flt_reset:'Reset',flt_search:'Search',flt_search_ph:'e.g. Welder',flt_country:'Country',flt_prof:'Profession',
+    flt_exp:'Min. experience (years)',flt_sal:'Max. salary (₽/month)',flt_any:'Any',flt_ver:'Verified only',verified_short:'Verified',
+    res_found:'workers found',sort_rel:'Sort: Relevance',sort_low:'Salary: Low → High',sort_high:'Salary: High → Low',sort_exp:'Most experienced',
+    empty_res:'No workers match your filters. Try resetting or broadening your search.',
+    yrs_exp:'yrs exp',mo_unit:'/mo',month_unit:'/month',years_word:'years',years_exp_full:'years experience',
+    reg_success:'✅ <b>Profile submitted!</b> Your profile has been received.',
+    reg_t:'Register as a Worker',reg_d:'Free profile — Russian employers can find and message you right away.',
+    reg_surname:'Surname',reg_surname_ph:'Surname as on passport',reg_first_name:'Name',reg_first_name_ph:'Given name(s) as on passport',reg_email:'Email',reg_email_ph:'you@email.com',reg_country:'Citizenship / Country',reg_phone:'Phone (WhatsApp)',
+    reg_dob:'Date of birth',reg_passno:'Passport / ID number',reg_passno_ph:'e.g. P1234567',
+    reg_prof:'Profession',reg_exp:'Years of experience',reg_exp_ph:'e.g. 5',reg_sal:'Expected salary (₽/month)',reg_sal_ph:'e.g. 80000',
+    reg_langs:'Languages spoken',reg_langs_ph:'English, Russian, Hindi',reg_skills:'Key skills (comma separated)',reg_skills_ph:'e.g. MIG welding, pipe fitting, blueprint reading',
+    reg_about:'About you / work experience',reg_about_ph:'Describe your experience, past projects, and why employers should hire you...',
+    auth_forgot_btn:'Forgot Password?',reg_face_photo:'Passport-size photograph (profile photo)',reg_face_photo_box:'🤳 Click to upload passport-size photo (JPG/PNG)',reg_face_photo_hint:'Clear face photo shown on your profile & Browse Talent card',reg_photos:'Photos of your work (portfolio)',reg_photos_box:'📷 Click to upload photos of your work (JPG/PNG, up to 5)',reg_photos_hint:'Workers with photos get 4x more employer messages',
+    reg_id:'ID / Passport (optional verification)',reg_id_box:'🪪 Upload passport or ID (gets ✅ Verified badge)',
+    reg_photos_sel:'✅ Selected {n} photo(s): ',reg_id_attached:'✅ Attached: ',reg_pdf_dl:'⬇ Download Profile PDF',reg_pdf_dl_en:'⬇ Download EN PDF',reg_pdf_dl_ru:'⬇ Download RU PDF',reg_mail_sent:'📧 English PDF emailed to candidate & {enEmail}; complete Russian PDF emailed to {ruEmail}.',reg_mail_unconfigured:'ℹ️ Both EN & RU PDFs generated below. Automated email dispatch requires server SMTP / Resend configuration.',reg_err_submit:'Could not submit profile. Please try again.',
+    reg_btn:'Submit Profile →',reg_btn_loading:'Submitting...',reg_req_alert:'Please fill all required fields (*).',reg_email_alert:'Please enter a valid email.',
+    emp_eyebrow:'For Employers',emp_title:'Hire verified global talent — <span class="grad">no agency fees</span>',
+    emp_sub:'Post a job or search our 12,400+ verified workers directly. Pay only when you upgrade to contact candidates.',
+    emp_search:'Search workers →',emp_post:'📢 Post a job free',emp_post_alert:'Job posting desk — contact migrapro@imap.mail.ru or WhatsApp +7 912 850-03-33 to publish an employer vacancy.',
+    emp_c1_t:'Advanced search & filters',emp_c1_d:'Filter by citizenship, profession, experience, salary, language, and verification status. Save searches.',
+    emp_c2_t:'Verified candidates',emp_c2_d:'Passport & document verification, work-photo portfolios, employer reviews & ratings.',
+    emp_c3_t:'Direct messaging',emp_c3_d:'Chat in-platform with built-in translation (EN/RU). No phone-number sharing until you choose.',
+    emp_cta_t:'Ready to find your next hire?','emp_cta_d':'Free employer account. Browse workers free — pay only to unlock contacts.',emp_cta_btn:'See pricing →',
+    pr_eyebrow:'Pricing',pr_title:'Simple, transparent pricing',pr_sub:'Workers register free. Employers pay to unlock contacts. Monetization built-in from day one.',
+    p1_t:'Worker — Free',per_forever:'/ forever',per_month:'/ month',p1_d:'For workers seeking jobs in Russia.',
+    p1_f1:'Full profile + resume',p1_f2:'Up to 5 work photos',p1_f3:'Appear in search results',p1_f4:'Receive employer messages',p1_f5:'Basic document verification',p1_btn:'Register free',
+    p2_badge:'Most Popular',p2_t:'Worker — Pro',p2_d:'Stand out and get hired faster.',
+    p2_f1:'Priority placement in search (top of results)',p2_f2:'Unlimited work photos & video intro',p2_f3:'"Verified Pro" badge on profile',p2_f4:'Profile highlighted in emails to employers',p2_f5:'Fast-track document verification',p2_btn:'Upgrade to Pro',
+    p3_t:'Employer — Business',p3_d:'For companies hiring regularly.',
+    p3_f1:'Unlimited worker contact unlocks',p3_f2:'Post up to 10 active jobs',p3_f3:'Advanced filters & saved searches',p3_f4:'Team accounts (up to 5 recruiters)',p3_f5:'Analytics & hiring dashboard',p3_btn:'Start free trial',
+    pr_note:'💡 Settle plans, contact packs (₽150/contact), or corporate invoices directly via Crypto Pay (USDT / TON / BTC / ETH) or WhatsApp support.',
+    msg_send:'Send →',
+    m_details:'Key details',m_sal:'Expected salary',m_exp:'Experience',m_langs:'Languages',m_skills:'Skills',m_about:'About',m_photos:'Work photos (portfolio)',
+    m_msg:'💬 Message',m_unlock:'📞 Unlock contact (₽150)',m_unlock_alert:'Contact unlock via Crypto Pay (crypto.html?plan=unlock) or WhatsApp +7 912 850-03-33.',
+    ft_desc:'Migration & Foreign Workforce Legal Clearance Partner',
+    ft_addr:'<b>Official Address:</b> Moscow, Pererva Street, House 16, Room 16P',
+    hero_promo:'🎁 3 Months Free — Registration & usage are free with no obligations. A real chance to find a worker or employer!',hero_promo_btn:'Register Free →',ft_touch:'Tech Support',ft_wa:'Tech Support: +7 912 850-03-33',
+    ft_plat:'Platform',ft_browse:'Browse Workers',ft_reg:'Register as Worker',ft_sup:'Support',ft_help:'Help Center',ft_ver:'Verification',ft_mig:'Migration Guide',ft_contact:'Contact Us',
+    ft_legal:'Legal',ft_priv:'Privacy Policy',ft_terms:'Terms of Service',
+    ft_copy:'© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA',
+    nav_team:'Our Team',nav_crypto:'Crypto Payments',nav_crypto_hdr:'Crypto Pay',nav_jobs:'Job Listings',
+    nav_profile_login:'Profile Login',nav_my_profile:'My Profile',nav_director:'Director Panel',nav_director_login:'Director Login',
+    reg_cred_t:'Account Login Credentials',
+    reg_cred_d:'Sign in or create an account with your Email & Password to lock your profile and chat directly with the Director.',
+    reg_cred_email_ph:'you@email.com',
+    reg_cred_email_hint:'Accepts Gmail, Yandex, Mail.ru & all global email providers',
+    reg_cred_btn:'Sign In / Create Account',
+    reg_cred_connecting:'Signing in…',
+    reg_cred_creating:'Creating account…',
+    reg_cred_signin_err:'Invalid email or password. New user? Click "Create Account".',
+    reg_cred_exists_err:'This email is already registered — please click "Sign In".',
+    reg_cred_signed_in:'✅ Signed in as {email} — Fill out your details below and submit.',
+    reg_cred_signed_in_prof:'✅ Signed in as {email} — Profile active.',
+    reg_cred_open_prof:'Open Profile →',
+    reg_cred_bad_email:'Please enter a valid email address.',
+    reg_user:'Username',reg_user_ph:'e.g. jasur_welder',reg_user_hint:'Letters, numbers, dots or underscores (3–30 chars)',
+    reg_pass:'Password',reg_pass_ph:'Min. 6 characters',reg_pass_hint:'Keep this password safe to unlock your profile',
+    reg_user_invalid:'Please enter a valid email for your account credentials.',
+    reg_pass_short:'Password must be at least 6 characters.',
+    reg_user_taken:'Incorrect password for this email, or this account already has a profile.',
+    reg_err_locked:'Your profile is already locked and cannot be overwritten.',
+    reg_open_profile:'🔒 Open My Locked Profile & Messages →',
+    reg_dash_toast:'✅ Profile created! Opening your candidate dashboard.',
+    role_candidate:'Candidate',role_director:'Director',
+    auth_cand_badge:'🔒 Private Candidate Profile',auth_login_t:'Candidate Profile Login',
+    auth_login_d:'Sign in with your Email (or Username) & Password to view your locked profile and direct chat with the Director.',
+    auth_user_label:'Email or Username',auth_user_ph:'name@email.com or username',
+    auth_login_title_dir:'Director Portal Login',
+    auth_login_desc_dir:'Sign in with your authorized Director Email & Password to verify candidates, manage job listings, and reply to queries.',
+    auth_email_ph:'director@company.com',
+    auth_pass_ph:'Enter your password',auth_login_btn:'Unlock My Profile & Messages →',
+    or_divider:'— OR —',
+    auth_signin_btn:'Sign In',auth_signup_btn:'Create Account',
+    auth_signing_in:'Signing in…',auth_creating:'Creating account…',
+    auth_email_exists:'An account with this email already exists. Please click "Sign In".',
+    auth_role_mismatch_cand:'This account belongs to a Candidate. Please use Profile Login.',
+    auth_role_mismatch_dir:'This is a Director account. Please use Director Login from the menu.',
+    auth_reg_success_hint:'✅ Account created! Fill out your profile below or go to your portal.',
+    auth_pending_dir_msg:'Signed in as {email}. Pending Director authorization from Owner.',
+    auth_new_q:'Don\'t have a profile yet?',auth_create_btn:'Create Locked Profile →',auth_logout:'Log Out',
+    auth_bad_creds:'Invalid username/email or password. Please check and try again.',
+    dir_badge:'👑 Director Full Access',dir_login_t:'Director Login',
+    dir_login_d:'Authorized Director access to verify candidate profiles, post/delete job vacancies, and reply in Russian (auto-translated for candidates).',
+    dir_signin_btn:'Director Sign In',
+    dir_uid_hint:'Only authorized Director accounts unlock all candidate profiles.',
+    dir_not_authorized:'Signed-in account is not authorized as Director.',
+    dir_need_owner_grant:'This account does not have Director permissions yet. Ask the Owner to authorize your email or UID below, then click "Check Access".',
+    dir_refresh_access:'🔄 Check Access',
+    noprof_t:'Complete Your Locked Candidate Profile',
+    noprof_d:'You are signed in, but your candidate profile has not been submitted yet. Fill in your details to lock your profile and activate private chat with the Director.',
+    noprof_btn:'Go to Registration Form →',
+    cand_lock_t:'Your Profile is Locked & Private',
+    cand_lock_d:'Only you and the Director can view your details, documents, and messages. Other candidates cannot access your profile.',
+    chat_dir_name:'MigraStaff Director',chat_dir_sub:'Private Profile Chat · Auto-translated (EN ⇄ RU)',chat_private_badge:'🔒 Private',
+    chat_cand_ph:'Ask a query in English (auto-translated to Russian for Director)...',chat_dir_ph:'Reply in Russian or English (auto-translated for candidate)...',
+    chat_empty_cand:'👋 Ask your query here in English — it is automatically translated into Russian for the Director.',
+    chat_empty_dir:'No messages yet. Reply in Russian or English to solve candidate queries.',
+    chat_send_err:'Could not send message. Please check your connection and try again.',
+    dir_dash_t:'Director Control Panel',dir_dash_d:'Manage live job vacancies, verify candidate profiles, and solve candidate queries.',
+    dir_lock_logout:'Lock & Logout',
+    dir_job_post_t:'+ Post New Job Vacancy',
+    dir_job_title_lbl:'Job Title',dir_job_title_ph:'e.g. Warehouse Worker',
+    dir_job_loc_lbl:'City / Location (Russia)',dir_job_loc_ph:'e.g. Moscow / Penza',
+    dir_job_sal_lbl:'Monthly Salary',dir_job_sal_ph:'e.g. 85,000 RUB / $950',
+    dir_job_pub_btn:'Publish Job',dir_job_pub_busy:'Publishing...',
+    dir_job_list_t:'Published Jobs',
+    dir_job_col_title:'Title',dir_job_col_loc:'Location',dir_job_col_sal:'Salary',dir_job_col_act:'Action',
+    dir_job_del_btn:'Delete',dir_job_empty:'No published job vacancies yet. Use the form above to add one.',
+    dir_job_req:'Please enter Job Title, City / Location, and Monthly Salary.',
+    dir_job_added:'✅ Job vacancy published live.',dir_job_deleted:'🗑 Job vacancy deleted.',dir_job_err:'Could not update job vacancy.',
+    dir_apps_t:'Candidate Applications',
+    dir_ver_ok:'✅ Candidate profile marked as Verified.',dir_pend_ok:'⏳ Candidate moved to Pending Review.',
+    dir_access_btn:'⚙ Director Access',
+    dir_add_email_title:'Authorize Director Email Access',
+    dir_add_email_desc:'Add an authorized Director email address so they can unlock the Director Portal with their Email & Password account.',
+    dir_add_title:'Or Authorize by Account UID',
+    dir_add_desc:'Grant full-access Director rights directly to a user Account UID.',dir_add_btn:'Grant Access',
+    dir_label_ph:'Label (e.g. MigraStaff Director)',dir_uid_ph:'Account UID',
+    dir_toast_email_ok:'✅ Director email authorized: ',dir_toast_bad_uid:'Invalid Account UID',dir_toast_uid_ok:'✅ Director access granted',
+    dir_mail_title:'Company Email Routing (EN + RU PDFs)',dir_mail_desc:'English PDF goes to candidate & migrapro@imap.mail.ru. Set the 2nd company email for complete Russian PDFs.',
+    dir_mail_save:'Save 2nd RU Email',dir_mail_saved:'✅ 2nd Russian PDF email updated: ',
+    dir_search_ph:'Search candidates, @username, job...',dir_empty_list:'No candidate applications yet.',
+    dir_select_prompt:'Select a candidate from the list to review & verify their profile and answer their queries.',
+    cand_my_apps_t:'📋 My Job Applications',cand_browse_jobs:'Browse Jobs →',emp_portal_t:'🏢 Employer Portal — Post & Manage Jobs',emp_portal_d:'Sign in or register your company. Once approved by the Director, your jobs publish live to the website & Android app.',emp_logout:'Log Out',emp_comp_l:'Company Name',emp_city_l:'City (Russia)',emp_email_l:'Work Email',emp_pass_l:'Password (min 6 chars)',emp_signin_b:'Employer Sign In',emp_reg_b:'Register Company',emp_jtitle_l:'Job Title',emp_jsal_l:'Monthly Salary',emp_pub_b:'Publish Job Live →',emp_myjobs_th:'My Posted Jobs',emp_sal_th:'Salary',dir_apps_live_t:'📋 Job Applications (Live)',dir_emps_t:'🏢 Registered Employers',th_cand:'Candidate',th_job:'Job',th_loc:'Location',th_status:'Status',th_comp:'Company',th_email:'Email',th_city:'City',th_act:'Action',
+    dir_mark_ver:'✅ Mark Verified',dir_mark_pending:'⏳ Mark Pending',
+    lbl_verified:'✅ Verified',lbl_locked:'🔒 Locked',lbl_pending:'⏳ Pending Review',lbl_candidate:'Candidate',
+    lbl_email:'Email',lbl_phone:'Phone / WhatsApp',lbl_dob:'Date of birth',lbl_passno:'Passport / ID',lbl_country:'Citizenship',lbl_prof:'Profession',
+    modal_lock_title:'🔒 Private Candidate Profile Locked',
+    modal_lock_desc:'For candidate privacy, full profiles, contact details, documents, and messages are locked. Only the profile owner (via login) and the Director can view them.',
+    modal_lock_login:'🔑 Login to My Profile',modal_lock_reg:'📝 Create Locked Profile',
+    dl_btn:'Download HTML',dl_panel_title:'Download Website HTML',dl_home_lbl:'Main platform page',dl_team_lbl:'Leadership team page',dl_crypto_lbl:'Crypto payments page',dl_jobs_lbl:'Job listings page',
+    dl_get:'Download',dl_copy:'Copy',dl_saved:'✅ Downloaded ',dl_copied:'✅ HTML copied to clipboard: ',dl_err:'Could not export HTML file.',
+    fx_title:'Currency Exchange System',
+    fx_sub:'Real-time benchmark conversion rates for partner source countries against Russian Rubles',
+    fx_from:'FROM',fx_to:'TO',fx_amount:'AMOUNT',fx_converted:'CONVERTED AMOUNT',
+    fx_swap:'Swap',fx_refresh:'Refresh',fx_popular:'Popular:',
+    fx_syncing:'Syncing live market rates...',fx_live:'Live online rate',fx_cached:'Cached rate (retrying)',fx_updated:'Updated'
+  },
+  ru:{
+    page_title:'MigraStaff — Специалисты со всего мира для работы в России',
+    nav_home:'Найти работников',nav_browse:'Каталог талантов',nav_emp:'Работодателям',nav_price:'Тарифы',nav_reg:'Регистрация',nav_msg:'Сообщения',
+    hero_eyebrow:'Международная платформа занятости',
+    hero_title:'Таланты мира, <span class="grad">работа в России</span>.<br/>Найдите нужного специалиста — где угодно.',
+    hero_sub:'Проверенные рабочие из 40+ стран размещают резюме и фото работ. Работодатели России ищут, фильтруют и нанимают напрямую.',
+    hero_search_ph:'Профессия, напр. Сварщик, Повар, Водитель',all_countries:'Все страны',all_opt:'Все',select_opt:'Выберите...',
+    search_btn:'Найти',
+    tag_welder:'Сварщик',tag_cook:'Повар',tag_driver:'Водитель',tag_nurse:'Медсестра',tag_const:'Строительство',tag_elec:'Электрик',
+    st_workers:'Проверенных рабочих',st_countries:'Стран',st_emp:'Работодателей РФ',st_hires:'Успешных наймов',
+    how_eyebrow:'Как это работает',how_title:'3 главных правила перед откликом',how_sub:'Как WorkMigraPro и ООО «МИГРАСТАФФ» обеспечивают безопасный и легальный найм.',
+    step1_t:'Бесплатно и без посредников',step1_d:'Создайте анкету с фото работ за 2 минуты бесплатно и откликайтесь напрямую без скрытых комиссий.',
+    step2_t:'Виза, патент и законность',step2_d:'Проверяйте визовую поддержку в вакансиях. ООО «МИГРАСТАФФ» сопровождает легальное оформление в РФ.',
+    step3_t:'Защита данных и чат EN ⇄ RU',step3_d:'Паспорт и контакты защищены. Прямой чат с директором и автоматическим переводом EN ⇄ RU.',
+    rt_strip_t:'Популярные направления и гайды',rt_strip_all:'Все направления →',rt_c_ru:'🇷🇺 Работа в России',rt_emp:'🏢 Работодателям и помощь',rt_js:'🧳 Чек-лист релокации',rt_gd:'📘 Гайды по визе и патенту',hm_1:"🏢 Работодателям и помощь",hm_2:"🧳 Соискателям и чек-лист",hm_3:"👥 Кандидаты",hm_4:"🌍 Страны",hm_5:"✈️ Направления",hm_6:"📘 Гайды по визе",hm_7:"📰 Блог и статьи",hm_8:"ℹ️ О компании",hm_9:"❓ Частые вопросы",hm_10:"📍 Контакты и карта",hm_11:"⚖️ Правовая информация",cat_eyebrow:'Категории',cat_title:'Поиск по профессии',cat_workers:'чел.',
+    feat_eyebrow:'Рекомендуемые',feat_title:'Проверенные специалисты',feat_sub:'Отобранные проверенные рабочие с подтверждённым опытом и портфолио.',
+    jobs_eyebrow:'Открытые вакансии',jobs_title:'Актуальные вакансии в России',jobs_sub:'Прямые вакансии от директора MigraStaff. Зарегистрируйтесь или войдите, чтобы откликнуться и задать вопрос.',
+    jobs_apply:'Откликнуться / Написать директору →',jobs_empty:'Открытых вакансий пока нет. Загляните позже или создайте профиль.',
+    browse_all:'Смотреть всех рабочих →',cta_t:'Вы рабочий? Разместите резюме бесплатно.',cta_d:'Присоединяйтесь к 12 400+ рабочим, которых уже находят работодатели РФ. Бесплатная регистрация, платный приоритет.',cta_btn:'Создать профиль →',
+    flt_title:'Фильтры',flt_reset:'Сбросить',flt_search:'Поиск',flt_search_ph:'напр. Сварщик',flt_country:'Страна',flt_prof:'Профессия',
+    flt_exp:'Мин. стаж (лет)',flt_sal:'Макс. зарплата (₽/мес)',flt_any:'Любая',flt_ver:'Только проверенные',verified_short:'Проверен',
+    res_found:'рабочих найдено',sort_rel:'Сортировка: По релевантности',sort_low:'Зарплата: Сначала ниже',sort_high:'Зарплата: Сначала выше',sort_exp:'Сначала опытнее',
+    empty_res:'Рабочие по вашим фильтрам не найдены. Попробуйте сбросить или расширить поиск.',
+    yrs_exp:'л. опыта',mo_unit:'/мес',month_unit:'/мес.',years_word:'лет',years_exp_full:'лет опыта',
+    reg_success:'✅ <b>Анкета отправлена!</b> Ваш профиль успешно сохранён.',
+    reg_t:'Регистрация рабочего',reg_d:'Бесплатный профиль — работодатели России смогут найти и написать вам сразу.',
+    reg_surname:'Фамилия',reg_surname_ph:'Фамилия как в паспорте',reg_first_name:'Имя',reg_first_name_ph:'Имя как в паспорте',reg_email:'Эл. почта',reg_email_ph:'example@mail.ru',reg_country:'Гражданство / Страна',reg_phone:'Телефон (WhatsApp)',
+    reg_dob:'Дата рождения',reg_passno:'Номер паспорта / ID',reg_passno_ph:'напр. P1234567',
+    reg_prof:'Профессия',reg_exp:'Стаж работы (лет)',reg_exp_ph:'напр. 5',reg_sal:'Ожидаемая зарплата (₽/мес)',reg_sal_ph:'напр. 80000',
+    reg_langs:'Владение языками',reg_langs_ph:'Русский, Английский, Хинди',reg_skills:'Ключевые навыки (через запятую)',reg_skills_ph:'напр. MIG-сварка, монтаж труб, чтение чертежей',
+    reg_about:'О себе / опыт работы',reg_about_ph:'Опишите ваш опыт, прошлые проекты и почему работодателю стоит нанять именно вас...',
+    auth_forgot_btn:'Забыли пароль?',reg_face_photo:'Фото на документы (фото профиля)',reg_face_photo_box:'🤳 Загрузить фото профиля (JPG/PNG)',reg_face_photo_hint:'Чёткое фото лица отображается в профиле и каталоге',reg_photos:'Фото ваших работ (портфолио)',reg_photos_box:'📷 Нажмите, чтобы загрузить фото работ (JPG/PNG, до 5)',reg_photos_hint:'Анкеты с фото получают в 4 раза больше откликов',
+    reg_id:'Паспорт / ID (необязательно, для проверки)',reg_id_box:'🪪 Загрузите паспорт или ID (даёт значок ✅ Проверен)',
+    reg_photos_sel:'✅ Выбрано фото ({n}): ',reg_id_attached:'✅ Прикреплено: ',reg_pdf_dl:'⬇ Скачать анкету (PDF)',reg_pdf_dl_en:'⬇ Скачать EN PDF',reg_pdf_dl_ru:'⬇ Скачать RU PDF',reg_mail_sent:'📧 Анкета на английском отправлена кандидату и на {enEmail}; полная русская анкета отправлена на {ruEmail}.',reg_mail_unconfigured:'ℹ️ Сформированы оба PDF (EN и RU) ниже. Автоотправка писем требует настройки SMTP / Resend на сервере.',reg_err_submit:'Не удалось отправить анкету. Пожалуйста, попробуйте снова.',
+    reg_btn:'Отправить анкету →',reg_btn_loading:'Отправка...',reg_req_alert:'Пожалуйста, заполните все обязательные поля (*).',reg_email_alert:'Пожалуйста, введите корректный email.',
+    emp_eyebrow:'Работодателям',emp_title:'Нанимайте проверенных специалистов — <span class="grad">без комиссий агентств</span>',
+    emp_sub:'Разместите вакансию или ищите среди 12 400+ проверенных рабочих напрямую. Оплата только при открытии контактов.',
+    emp_search:'Найти рабочих →',emp_post:'📢 Разместить вакансию бесплатно',emp_post_alert:'Публикация вакансии: напишите на migrapro@imap.mail.ru или WhatsApp +7 912 850-03-33.',
+    emp_c1_t:'Расширенный поиск и фильтры',emp_c1_d:'Фильтр по гражданству, профессии, опыту, зарплате, языку и статусу проверки. Сохранение запросов.',
+    emp_c2_t:'Проверенные кандидаты',emp_c2_d:'Проверка паспорта и документов, портфолио с фото работ, отзывы и рейтинги работодателей.',
+    emp_c3_t:'Прямой чат',emp_c3_d:'Общение на платформе со встроенным автопереводом (EN/RU). Номер телефона скрыт, пока вы не решите иначе.',
+    emp_cta_t:'Готовы найти нового сотрудника?',emp_cta_d:'Бесплатный аккаунт работодателя. Просмотр анкет бесплатный — оплата только за контакты.',emp_cta_btn:'Смотреть тарифы →',
+    pr_eyebrow:'Тарифы',pr_title:'Простые и прозрачные тарифы',pr_sub:'Рабочие регистрируются бесплатно. Работодатели платят за контакты. Монетизация встроена с первого дня.',
+    p1_t:'Рабочий — Базовый',per_forever:'/ навсегда',per_month:'/ мес.',p1_d:'Для соискателей, ищущих работу в России.',
+    p1_f1:'Полный профиль + резюме',p1_f2:'До 5 фотографий работ',p1_f3:'Отображение в результатах поиска',p1_f4:'Получение сообщений от работодателей',p1_f5:'Базовая проверка документов',p1_btn:'Зарегистрироваться бесплатно',
+    p2_badge:'Популярный',p2_t:'Рабочий — Про',p2_d:'Выделяйтесь и находите работу быстрее.',
+    p2_f1:'Приоритетное размещение в топе поиска',p2_f2:'Безлимит фото работ и видеовизитка',p2_f3:'Значок «Проверенный Про» в профиле',p2_f4:'Выделение профиля в рассылках работодателям',p2_f5:'Ускоренная проверка документов',p2_btn:'Перейти на Про',
+    p3_t:'Работодатель — Бизнес',p3_d:'Для компаний с регулярным наймом.',
+    p3_f1:'Безлимитное открытие контактов рабочих',p3_f2:'До 10 активных вакансий',p3_f3:'Расширенные фильтры и сохранённый поиск',p3_f4:'Командный доступ (до 5 рекрутеров)',p3_f5:'Аналитика и панель найма',p3_btn:'Начать пробный период',
+    pr_note:'💡 Оплата тарифов, пакетов контактов (₽150/контакт) и счетов доступна через Криптооплату (USDT / TON / BTC / ETH) или поддержку WhatsApp.',
+    msg_send:'Отправить →',
+    m_details:'Основные данные',m_sal:'Ожидаемая зарплата',m_exp:'Опыт работы',m_langs:'Языки',m_skills:'Навыки',m_about:'О кандидате',m_photos:'Фото работ (портфолио)',
+    m_msg:'💬 Написать',m_unlock:'📞 Открыть контакт (₽150)',m_unlock_alert:'Открытие контакта через Криптооплату (crypto.html?plan=unlock) или WhatsApp +7 912 850-03-33.',
+    ft_desc:'Партнёр по миграционному и юридическому оформлению иностранных работников',
+    ft_addr:'<b>Официальный адрес:</b> Москва, ул. Перерва, д. 16, пом. 16П',
+    hero_promo:'🎁 3 месяца бесплатно — регистрация и пользование ни к чему не обязывают. Реальный шанс найти работника или работодателя!',hero_promo_btn:'Регистрация бесплатно →',ft_touch:'Техподдержка',ft_wa:'Техподдержка: +7 912 850-03-33',
+    ft_plat:'Платформа',ft_browse:'Найти рабочих',ft_reg:'Регистрация рабочего',ft_sup:'Поддержка',ft_help:'Центр помощи',ft_ver:'Верификация',ft_mig:'Миграционный гид',ft_contact:'Связаться с нами',
+    ft_legal:'Правовая информация',ft_priv:'Политика конфиденциальности',ft_terms:'Условия использования',
+    ft_copy:'© 2026 ООО «МИГРАСТАФФ» | ИНН: 1800020150 | КПП: 772345001 | Все права защищены | ИДЕЯ ДИЗАЙНА: АЛЬБЕРТ ГАРИПОВА',
+    nav_team:'Наша команда',nav_crypto:'Криптооплата',nav_crypto_hdr:'Криптооплата',nav_jobs:'Вакансии',
+    nav_profile_login:'Вход в профиль',nav_my_profile:'Мой профиль',nav_director:'Кабинет директора',nav_director_login:'Вход для директора',
+    reg_cred_t:'Данные для входа в аккаунт',
+    reg_cred_d:'Войдите или создайте аккаунт с Email и паролем, чтобы закрыть профиль и общаться напрямую с директором.',
+    reg_cred_email_ph:'you@email.com',
+    reg_cred_email_hint:'Поддерживаются Gmail, Яндекс, Mail.ru и любые домены почты',
+    reg_cred_btn:'Войти / Создать аккаунт',
+    reg_cred_connecting:'Выполняется вход…',
+    reg_cred_creating:'Создание аккаунта…',
+    reg_cred_signin_err:'Неверный email или пароль. Впервые здесь? Нажмите «Создать аккаунт».',
+    reg_cred_exists_err:'Этот email уже зарегистрирован — пожалуйста, нажмите «Войти».',
+    reg_cred_signed_in:'✅ Вход выполнен: {email} — Заполните анкету ниже и отправьте.',
+    reg_cred_signed_in_prof:'✅ Вход выполнен: {email} — Профиль активен.',
+    reg_cred_open_prof:'Открыть профиль →',
+    reg_cred_bad_email:'Пожалуйста, введите корректный email.',
+    reg_user:'Логин (Username)',reg_user_ph:'напр. jasur_welder',reg_user_hint:'Латинские буквы, цифры, точка или _ (3–30 символов)',
+    reg_pass:'Пароль',reg_pass_ph:'Мин. 6 символов',reg_pass_hint:'Сохраните пароль для входа в закрытый профиль',
+    reg_user_invalid:'Введите корректный email для входа в аккаунт.',
+    reg_pass_short:'Пароль должен содержать минимум 6 символов.',
+    reg_user_taken:'Неверный пароль для этого email или профиль уже зарегистрирован.',
+    reg_err_locked:'Ваш профиль уже закрыт от изменений и не может быть перезаписан.',
+    reg_open_profile:'🔒 Открыть мой профиль и сообщения →',
+    reg_dash_toast:'✅ Анкета создана! Открываем ваш личный кабинет.',
+    role_candidate:'Кандидат',role_director:'Директор',
+    auth_cand_badge:'🔒 Закрытый профиль кандидата',auth_login_t:'Вход в профиль кандидата',
+    auth_login_d:'Войдите по Email (или логину) и паролю, чтобы открыть закрытый профиль и прямой чат с директором.',
+    auth_user_label:'Email или логин',auth_user_ph:'name@email.com или логин',
+    auth_login_title_dir:'Вход в кабинет директора',
+    auth_login_desc_dir:'Войдите с авторизованным Email и паролем директора, чтобы проверять анкеты, управлять вакансиями и отвечать на вопросы.',
+    auth_email_ph:'director@company.com',
+    auth_pass_ph:'Введите пароль',auth_login_btn:'Открыть профиль и сообщения →',
+    or_divider:'— ИЛИ —',
+    auth_signin_btn:'Войти',auth_signup_btn:'Создать аккаунт',
+    auth_signing_in:'Выполняется вход…',auth_creating:'Создание аккаунта…',
+    auth_email_exists:'Аккаунт с этим email уже существует. Пожалуйста, нажмите «Войти».',
+    auth_role_mismatch_cand:'Этот аккаунт принадлежит кандидату. Используйте «Вход в профиль».',
+    auth_role_mismatch_dir:'Это аккаунт директора. Используйте «Вход для директора» в меню.',
+    auth_reg_success_hint:'✅ Аккаунт создан! Заполните анкету ниже или перейдите в личный кабинет.',
+    auth_pending_dir_msg:'Вход выполнен: {email}. Ожидается подтверждение прав директора от владельца.',
+    auth_new_q:'Ещё нет профиля?',auth_create_btn:'Создать закрытый профиль →',auth_logout:'Выйти',
+    auth_bad_creds:'Неверный логин/почта или пароль. Проверьте данные и попробуйте снова.',
+    dir_badge:'👑 Полный доступ директора',dir_login_t:'Вход для директора',
+    dir_login_d:'Авторизованный вход директора: проверка анкет кандидатов, публикация/удаление вакансий и ответы на вопросы (с автопереводом).',
+    dir_signin_btn:'Вход директора',
+    dir_uid_hint:'Только авторизованный аккаунт директора открывает все анкеты.',
+    dir_not_authorized:'Этот аккаунт не имеет прав директора.',
+    dir_need_owner_grant:'Права директора ещё не выданы этому аккаунту. Передайте ваш email или UID владельцу для выдачи прав, затем нажмите «Проверить доступ».',
+    dir_refresh_access:'🔄 Проверить доступ',
+    noprof_t:'Заполните ваш закрытый профиль кандидата',
+    noprof_d:'Вы вошли в аккаунт, но анкета ещё не заполнена. Укажите данные, чтобы заблокировать профиль от других и открыть чат с директором.',
+    noprof_btn:'Перейти к анкете →',
+    cand_lock_t:'Ваш профиль закрыт и защищён',
+    cand_lock_d:'Только вы и директор можете видеть ваши данные, документы и сообщения. Другие кандидаты не имеют доступа.',
+    chat_dir_name:'Директор MigraStaff',chat_dir_sub:'Личный чат · Автоперевод (EN ⇄ RU)',chat_private_badge:'🔒 Приватно',
+    chat_cand_ph:'Задайте вопрос по-русски или на английском (автоперевод)...',chat_dir_ph:'Ответьте по-русски или на английском (автоперевод)...',
+    chat_empty_cand:'👋 Задайте свой вопрос директору здесь — сообщение автоматически переведётся на русский язык.',
+    chat_empty_dir:'Сообщений пока нет. Напишите ответ на русском или английском — он переведётся для кандидата.',
+    chat_send_err:'Не удалось отправить сообщение. Проверьте подключение и попробуйте снова.',
+    dir_dash_t:'Панель управления директора',dir_dash_d:'Управление вакансиями, проверка анкет кандидатов и ответы на вопросы.',
+    dir_lock_logout:'Закрыть и выйти',
+    dir_job_post_t:'+ Опубликовать новую вакансию',
+    dir_job_title_lbl:'Название вакансии',dir_job_title_ph:'напр. Работник склада',
+    dir_job_loc_lbl:'Город / Регион (Россия)',dir_job_loc_ph:'напр. Москва / Пенза',
+    dir_job_sal_lbl:'Зарплата в месяц',dir_job_sal_ph:'напр. 85,000 RUB / $950',
+    dir_job_pub_btn:'Опубликовать вакансию',dir_job_pub_busy:'Публикация...',
+    dir_job_list_t:'Опубликованные вакансии',
+    dir_job_col_title:'Должность',dir_job_col_loc:'Город',dir_job_col_sal:'Зарплата',dir_job_col_act:'Действие',
+    dir_job_del_btn:'Удалить',dir_job_empty:'Опубликованных вакансий пока нет. Добавьте первую выше.',
+    dir_job_req:'Укажите должность, город и ежемесячную зарплату.',
+    dir_job_added:'✅ Вакансия опубликована.',dir_job_deleted:'🗑 Вакансия удалена.',dir_job_err:'Не удалось обновить вакансию.',
+    dir_apps_t:'Анкеты кандидатов',
+    dir_ver_ok:'✅ Профиль кандидата подтверждён (Проверен).',dir_pend_ok:'⏳ Статус кандидата изменён на «На проверке».',
+    dir_access_btn:'⚙ Доступ директора',
+    dir_add_email_title:'Выдать доступ директора по Email',
+    dir_add_email_desc:'Укажите email директора — доступ откроется для его аккаунта с Email и паролем.',
+    dir_add_title:'Или выдать доступ по UID аккаунта',
+    dir_add_desc:'Предоставить полный доступ директора напрямую по UID пользователя.',dir_add_btn:'Выдать доступ',
+    dir_label_ph:'Подпись (напр. Директор MigraStaff)',dir_uid_ph:'UID аккаунта',
+    dir_toast_email_ok:'✅ Доступ по email выдан: ',dir_toast_bad_uid:'Некорректный UID аккаунта',dir_toast_uid_ok:'✅ Доступ директора выдан',
+    dir_mail_title:'Маршрутизация анкет PDF (EN + RU)',dir_mail_desc:'Английский PDF уходит кандидату и на migrapro@imap.mail.ru. Укажите 2-й email для полной русской версии.',
+    dir_mail_save:'Сохранить 2-й RU Email',dir_mail_saved:'✅ 2-й email для русских PDF сохранён: ',
+    dir_search_ph:'Поиск по имени, @логину, профессии...',dir_empty_list:'Анкет кандидатов пока нет.',
+    dir_select_prompt:'Выберите кандидата из списка слева, чтобы проверить его профиль, подтвердить верификацию и ответить на вопросы.',
+    cand_my_apps_t:'📋 Мои отклики на вакансии',cand_browse_jobs:'Смотреть вакансии →',emp_portal_t:'🏢 Кабинет работодателя — Публикация вакансий',emp_portal_d:'Войдите или зарегистрируйте компанию. После одобрения директором ваши вакансии появятся на сайте и в приложении.',emp_logout:'Выйти',emp_comp_l:'Название компании',emp_city_l:'Город (Россия)',emp_email_l:'Рабочий Email',emp_pass_l:'Пароль (мин. 6 символов)',emp_signin_b:'Войти в кабинет',emp_reg_b:'Регистрация компании',emp_jtitle_l:'Название вакансии',emp_jsal_l:'Зарплата в месяц',emp_pub_b:'Опубликовать вакансию →',emp_myjobs_th:'Мои вакансии',emp_sal_th:'Зарплата',dir_apps_live_t:'📋 Отклики на вакансии (Онлайн)',dir_emps_t:'🏢 Зарегистрированные компании',th_cand:'Кандидат',th_job:'Вакансия',th_loc:'Город',th_status:'Статус',th_comp:'Компания',th_email:'Email',th_city:'Город',th_act:'Действие',
+    dir_mark_ver:'✅ Подтвердить',dir_mark_pending:'⏳ На проверку',
+    lbl_verified:'✅ Проверен',lbl_locked:'🔒 Закрыт',lbl_pending:'⏳ На проверке',lbl_candidate:'Кандидат',
+    lbl_email:'Эл. почта',lbl_phone:'Телефон / WhatsApp',lbl_dob:'Дата рождения',lbl_passno:'Паспорт / ID',lbl_country:'Гражданство',lbl_prof:'Профессия',
+    modal_lock_title:'🔒 Личный профиль кандидата скрыт',
+    modal_lock_desc:'Для защиты данных полные анкеты, контакты, документы и переписка заблокированы. Доступ есть только у владельца профиля (после входа) и у директора.',
+    modal_lock_login:'🔑 Войти в свой профиль',modal_lock_reg:'📝 Создать профиль',
+    dl_btn:'Скачать HTML',dl_panel_title:'Скачать HTML-файлы сайта',dl_home_lbl:'Главная страница платформы',dl_team_lbl:'Страница команды',dl_crypto_lbl:'Страница криптооплаты',dl_jobs_lbl:'Страница вакансий',
+    dl_get:'Скачать',dl_copy:'Копия',dl_saved:'✅ Скачано: ',dl_copied:'✅ HTML скопирован: ',dl_err:'Не удалось скачать HTML.',
+    fx_title:'Система обмена валют',
+    fx_sub:'Актуальные рыночные курсы валют стран-партнёров к российскому рублю',
+    fx_from:'ИЗ ВАЛЮТЫ',fx_to:'В ВАЛЮТУ',fx_amount:'СУММА',fx_converted:'КОНВЕРТИРОВАННАЯ СУММА',
+    fx_swap:'Поменять',fx_refresh:'Обновить',fx_popular:'Популярное:',
+    fx_syncing:'Обновление курсов онлайн...',fx_live:'Онлайн-курс ЦБ/рынка',fx_cached:'Кэш-курс (обновление)',fx_updated:'Обновлено'
+  }
+};
+let curLang='en';
+let activeModalId=null;
+function t(k){return (I18N[curLang]&&I18N[curLang][k])||I18N.en[k]||'';}
+function setLang(l){
+  if(!I18N[l])l='en';
+  curLang=l;
+  document.documentElement.lang=l;
+  try{localStorage.setItem('migrastaff_lang',l);}catch(e){}
+  const dict=I18N[l]||I18N.en;
+  if(dict.page_title)document.title=dict.page_title;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const v=dict[k]||I18N.en[k];if(v)el.textContent=v;});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml;const v=dict[k]||I18N.en[k];if(v)el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;const v=dict[k]||I18N.en[k];if(v)el.placeholder=v;});
+  const sel=$('langSelect');if(sel)sel.value=l;
+  fillSelects();renderCats();renderFeatured();renderBrowse();
+  updateUploadStatusText();
+  const pdfBtn=$('pdfActions')&&$('pdfActions').querySelector('a[data-pdf-lang="en"]');
+  if(pdfBtn)pdfBtn.textContent=t('reg_pdf_dl_en');
+  const pdfRuBtn=$('pdfActions')&&$('pdfActions').querySelector('a[data-pdf-lang="ru"]');
+  if(pdfRuBtn)pdfRuBtn.textContent=t('reg_pdf_dl_ru');
+  if(activeModalId!==null && $('modal').classList.contains('open'))openModal(activeModalId);
+  if(activeInfoKey!==null && $('infoModal') && $('infoModal').classList.contains('open'))openInfoModal(activeInfoKey);
+  if(window.MS_FX && window.MS_FX.refreshLang)window.MS_FX.refreshLang();
+  if(window.MS_AUTH && window.MS_AUTH.refreshLang)window.MS_AUTH.refreshLang();
+}
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+
+/* ================= VIEW NAV & TOAST ================= */
+let toastTimer=null;
+function showToast(msg){
+  const el=$('toastBanner');if(!el)return;
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),3500);
+}
+function togglePw(id,btn){
+  const el=$(id);if(!el)return;
+  const show=el.type==='password';
+  el.type=show?'text':'password';
+  if(btn)btn.textContent=show?'🙈':'👁';
+}
+window.cleanEmailInput=function(v){
+  return String(v||'')
+    .replace(/[\u200B-\u200D\uFEFF\u00A0]/g,'')
+    .replace(/＠/g,'@')
+    .trim()
+    .replace(/\s+/g,'');
+};
+window.isLooseValidEmail=function(v){
+  const s=window.cleanEmailInput(v);
+  const at=s.indexOf('@');
+  return at>0 && at===s.lastIndexOf('@') && at<s.length-1 && s.slice(at+1).includes('.');
+};
+window.handleGoogleAuthClick=function(mode,btn){
+  const errEl=document.getElementById(mode==='director'?'dirLoginStatus':(mode==='register'?'credAuthStatus':'loginError'));
+  if(errEl){errEl.classList.remove('show');errEl.textContent='';}
+  if(window.MS_AUTH && window.MS_AUTH.googleSignIn){
+    window.MS_AUTH.googleSignIn(mode,btn);
+    return;
+  }
+  const labelSpan=btn&&btn.querySelector('span[data-i18n]');
+  const origKey=labelSpan?labelSpan.dataset.i18n:'';
+  const origText=labelSpan?labelSpan.textContent:'';
+  if(btn&&btn._msGooglePoll){clearInterval(btn._msGooglePoll);btn._msGooglePoll=null;}
+  if(btn)btn.disabled=true;
+  if(labelSpan)labelSpan.textContent=t('auth_google_connecting');
+  let waited=0,done=false;
+  const finishReady=()=>{
+    if(done||!window.MS_AUTH||!window.MS_AUTH.googleSignIn)return;
+    done=true;
+    if(btn&&btn._msGooglePoll){clearInterval(btn._msGooglePoll);btn._msGooglePoll=null;}
+    window.removeEventListener('ms-auth-ready',finishReady);
+    if(btn)btn.disabled=false;
+    if(labelSpan)labelSpan.textContent=(origKey&&t(origKey))||origText;
+    window.MS_AUTH.googleSignIn(mode,btn);
+  };
+  window.addEventListener('ms-auth-ready',finishReady,{once:true});
+  const poll=setInterval(()=>{
+    waited+=100;
+    if(window.MS_AUTH && window.MS_AUTH.googleSignIn){
+      finishReady();
+    }else if(waited>=12000){
+      done=true;
+      clearInterval(poll);
+      if(btn)btn._msGooglePoll=null;
+      window.removeEventListener('ms-auth-ready',finishReady);
+      if(btn)btn.disabled=false;
+      if(labelSpan)labelSpan.textContent=(origKey&&t(origKey))||origText;
+      const msg=t('auth_google_sdk_loading');
+      if(errEl){errEl.textContent=msg;errEl.classList.add('show');}
+      showToast(msg);
+    }
+  },100);
+  if(btn)btn._msGooglePoll=poll;
+};
+function closeDesktopMenu(){
+  const pop=$('desktopMenuPop'),hb=$('hamburger');
+  if(pop)pop.classList.remove('open');
+  if(hb)hb.setAttribute('aria-expanded','false');
+}
+function openDirectorModal(){
+  go('director');
+}
+function closeDirectorModal(){
+  if(!$('modal')||!$('modal').classList.contains('open'))document.body.style.overflow='';
+}
+function go(v,updateHash=true){
+  if(v==='messages')v='profile';
+  const target=$('view-'+v);
+  if(!target)return;
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if($('navLinks'))$('navLinks').classList.remove('open');
+  closeDesktopMenu();
+  if($('modal')&&$('modal').classList.contains('open'))closeModal();
+  if($('infoModal')&&$('infoModal').classList.contains('open'))closeInfoModal();
+  if(updateHash){try{if(window.location.hash!=='#'+v)window.location.hash=v;}catch(e){}}
+  window.scrollTo(0,0);
+  if(v==='browse')renderBrowse();
+  if((v==='profile'||v==='director')&&window.MS_AUTH&&window.MS_AUTH.refreshLang)window.MS_AUTH.refreshLang();
+}
+window.go=go;
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+$('hamburger').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(window.innerWidth<=1120){
+    closeDesktopMenu();
+    const isOpen=$('navLinks').classList.toggle('open');
+    $('hamburger').setAttribute('aria-expanded',isOpen?'true':'false');
+  }else{
+    $('navLinks').classList.remove('open');
+    const pop=$('desktopMenuPop');
+    const isOpen=pop?pop.classList.toggle('open'):false;
+    $('hamburger').setAttribute('aria-expanded',isOpen?'true':'false');
+  }
+});
+document.addEventListener('click',e=>{
+  const pop=$('desktopMenuPop'),hb=$('hamburger');
+  if(pop&&pop.classList.contains('open')&&!pop.contains(e.target)&&(!hb||!hb.contains(e.target))){
+    closeDesktopMenu();
+  }
+});
+window.addEventListener('hashchange',()=>{
+  let h=(window.location.hash||'').replace('#','').trim();
+  if(h==='messages')h='profile';
+  if(!h){go('home',false);return;}
+  if($('view-'+h))go(h,false);
+});
+window.addEventListener('message',e=>{
+  if(e&&e.data&&e.data.type==='navigate'&&e.data.view)go(e.data.view,true);
+});
+
+/* ================= POPULATE SELECTS ================= */
+function updateHeroCountryIcon(){
+  const iconEl=$('heroCountryIcon'),sel=$('heroCountry');
+  if(!iconEl||!sel)return;
+  const code=sel.value;
+  iconEl.innerHTML=code?flagSvg(code,20,14):'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+}
+function initSearchableSelect(sel,opts){
+  if(!sel)return;
+  if(sel._msDd){sel._msDd.sync();return;}
+  const isFx=sel.classList.contains('fx-select');
+  const wrap=document.createElement('div');
+  wrap.className='ms-dd';
+  sel.parentNode.insertBefore(wrap,sel);
+  wrap.appendChild(sel);
+  sel.classList.add('ms-dd-native');
+  sel.setAttribute('aria-hidden','true');
+  sel.tabIndex=-1;
+
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className=isFx?'fx-control fx-select ms-dd-trigger':'ms-dd-trigger ms-dd-trigger-field';
+  trigger.setAttribute('aria-haspopup','listbox');
+  trigger.setAttribute('aria-expanded','false');
+
+  const menu=document.createElement('div');
+  menu.className='ms-dd-menu';
+  menu.setAttribute('role','listbox');
+
+  const topOptBtn=document.createElement('button');
+  topOptBtn.type='button';
+  topOptBtn.className='ms-dd-top-opt';
+  topOptBtn.style.display='none';
+
+  const searchWrap=document.createElement('div');
+  searchWrap.className='ms-dd-search-wrap';
+  const searchInput=document.createElement('input');
+  searchInput.type='search';
+  searchInput.className='ms-dd-search';
+  searchInput.autocomplete='off';
+  searchInput.spellcheck=false;
+  searchWrap.appendChild(searchInput);
+
+  const list=document.createElement('div');
+  list.className='ms-dd-list';
+
+  menu.appendChild(topOptBtn);
+  menu.appendChild(searchWrap);
+  menu.appendChild(list);
+  wrap.appendChild(trigger);
+  wrap.appendChild(menu);
+
+  let items=[];
+  let emptyOpt=null;
+
+  function renderList(filterText){
+    const q=String(filterText||'').trim().toLowerCase();
+    const cur=sel.value;
+    if(emptyOpt){
+      topOptBtn.textContent=emptyOpt.text;
+      topOptBtn.classList.toggle('active',cur==='');
+      topOptBtn.style.display='block';
+    }else{
+      topOptBtn.style.display='none';
+    }
+    const filtered=q?items.filter(o=>o.text.toLowerCase().includes(q)||o.val.toLowerCase().includes(q)):items;
+    if(!filtered.length){
+      list.innerHTML=`<div class="ms-dd-empty">${curLang==='ru'?'Ничего не найдено':'No matches found'}</div>`;
+      return;
+    }
+    list.innerHTML='';
+    filtered.forEach(o=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='ms-dd-opt'+(o.val===cur?' active':'');
+      b.textContent=o.text;
+      b.addEventListener('click',e=>{
+        e.stopPropagation();
+        sel.value=o.val;
+        sel.dispatchEvent(new Event('change',{bubbles:true}));
+        sync();
+        closeMenu();
+        trigger.focus({preventScroll:true});
+      });
+      list.appendChild(b);
+    });
+  }
+
+  function sync(){
+    const all=[...sel.options];
+    emptyOpt=all.find(o=>o.value==='')?{val:'',text:all.find(o=>o.value==='').text}:null;
+    items=all.filter(o=>o.value!=='').map(o=>({val:o.value,text:o.text}));
+    const active=all.find(o=>o.value===sel.value)||all[0];
+    trigger.textContent=active?active.text:'';
+    if(opts&&typeof opts.getPlaceholder==='function'){
+      searchInput.placeholder=opts.getPlaceholder();
+    }else{
+      searchInput.placeholder=curLang==='ru'?'Поиск...':'Search...';
+    }
+    renderList(wrap.classList.contains('open')?searchInput.value:'');
+  }
+
+  function closeMenu(){
+    wrap.classList.remove('open');
+    trigger.setAttribute('aria-expanded','false');
+  }
+
+  function openMenu(){
+    document.querySelectorAll('.ms-dd.open').forEach(el=>{
+      if(el!==wrap){
+        el.classList.remove('open');
+        const btn=el.querySelector('.ms-dd-trigger');
+        if(btn)btn.setAttribute('aria-expanded','false');
+      }
+    });
+    searchInput.value='';
+    renderList('');
+    wrap.classList.add('open');
+    trigger.setAttribute('aria-expanded','true');
+    const activeBtn=list.querySelector('.ms-dd-opt.active');
+    if(activeBtn)activeBtn.scrollIntoView({block:'nearest'});
+    setTimeout(()=>searchInput.focus({preventScroll:true}),0);
+  }
+
+  trigger.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(wrap.classList.contains('open'))closeMenu();
+    else openMenu();
+  });
+  topOptBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    sel.value='';
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+    sync();
+    closeMenu();
+    trigger.focus({preventScroll:true});
+  });
+  searchInput.addEventListener('input',()=>renderList(searchInput.value));
+  searchInput.addEventListener('click',e=>e.stopPropagation());
+  searchInput.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeMenu();trigger.focus({preventScroll:true});}
+    else if(e.key==='Enter'){
+      e.preventDefault();
+      const first=list.querySelector('.ms-dd-opt');
+      if(first)first.click();
+    }
+  });
+  sel.addEventListener('change',sync);
+  if(sel.form)sel.form.addEventListener('reset',()=>setTimeout(sync,0));
+  if(!window._msDdDocClickBound){
+    window._msDdDocClickBound=true;
+    document.addEventListener('click',e=>{
+      document.querySelectorAll('.ms-dd.open').forEach(el=>{
+        if(!el.contains(e.target)){
+          el.classList.remove('open');
+          const btn=el.querySelector('.ms-dd-trigger');
+          if(btn)btn.setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  }
+  sel._msDd={sync};
+  sync();
+}
+function fillSelects(){
+  const sortedCountries=[...COUNTRIES].sort((a,b)=>countryName(a).localeCompare(countryName(b),curLang==='ru'?'ru':'en',{sensitivity:'base'}));
+  const co=sortedCountries.map(c=>`<option value="${c.code}">${countryName(c)} (${c.code})</option>`).join('');
+  ['heroCountry','fCountry','rCountry'].forEach(id=>{
+    const s=$(id);if(!s)return;
+    const prev=s.value;
+    const defLabel=id==='heroCountry'?t('all_countries'):(id==='rCountry'?t('select_opt'):t('all_opt'));
+    s.innerHTML=`<option value="">${defLabel}</option>`+co;
+    s.value=prev;
+  });
+  initSearchableSelect($('rCountry'),{getPlaceholder:()=>curLang==='ru'?'Поиск страны...':'Search country...'});
+  updateHeroCountryIcon();
+  const pr=PROFS.map(p=>`<option value="${p}">${profName(p)}</option>`).join('');
+  ['fProf','rProf'].forEach(id=>{
+    const s=$(id);if(!s)return;
+    const prev=s.value;
+    const defLabel=id==='rProf'?t('select_opt'):t('all_opt');
+    s.innerHTML=`<option value="">${defLabel}</option>`+pr;
+    s.value=prev;
+  });
+}
+if($('heroCountry'))$('heroCountry').addEventListener('change',updateHeroCountryIcon);
+if($('heroSearch'))$('heroSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();heroSearchGo();}});
+/* ================= CATEGORIES ================= */
+function renderCats(){
+  $('cats').innerHTML=CATS.map(([,tKey,c])=>`<div class="cat" onclick="quickSearch('${tKey}')"><div class="em" aria-hidden="true">${CAT_ICONS[tKey]||''}</div><div class="t">${profName(tKey)}</div><div class="c">${c} ${t('cat_workers')}</div></div>`).join('');
+}
+/* ================= WORKER CARD ================= */
+function workerCard(w){
+  const c=countryOf(w.country)||{code:w.country||'IN',name:w.countryName||w.country||'—',ru:w.countryName||w.country||'—'};
+  const g=GRADS[gradIdx(w.id)];
+  const wid=escapeHtml(String(w.id));
+  return `<div class="wcard" onclick="openModal('${wid}')">
+    <div class="cover" style="background:${g}"><div class="avatar" style="background:${g};overflow:hidden">${w.photoDataUrl?`<img loading="lazy" decoding="async" src="${escapeHtml(w.photoDataUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />`:initials(w.name)}</div></div>
+    <div class="body">
+      <div class="name"><span>${workerName(w)}</span>${w.ver?`<span class="verified" title="${t('verified_short')}">${svgCheck(11)}<span>${t('verified_short')}</span></span>`:''}</div>
+      <div class="prof">${flagSvg(c.code)}<span>${countryName(c)} · ${profName(w.prof)}</span></div>
+      <div class="tags">${(w.skills||[]).slice(0,3).map(s=>skillName(s)).join(' · ')}</div>
+      <div class="meta"><span class="sal">${fmtSal(w.sal)}${Number(w.sal)?t('mo_unit'):''}</span><span class="exp">${w.exp} ${t('yrs_exp')}</span></div>
+    </div>
+  </div>`;
+}
+function renderFeatured(){
+  const pool=allWorkers();
+  const ver=pool.filter(w=>w.ver);
+  const rest=pool.filter(w=>!w.ver);
+  const pick=[...(window.MS_PUBLIC_WORKERS||[]).slice(0,4),...ver,...rest];
+  const uniq=[];const seen=new Set();
+  for(const w of pick){if(!seen.has(String(w.id))){seen.add(String(w.id));uniq.push(w);}if(uniq.length>=3)break;}
+  $('featuredGrid').innerHTML=uniq.map(workerCard).join('');
+}
+/* ================= BROWSE (search + filters) ================= */
+function heroSearchGo(){
+  $('fSearch').value=$('heroSearch').value;
+  $('fCountry').value=$('heroCountry').value;
+  go('browse');
+}
+function quickSearch(term){
+  const displayTerm=curLang==='ru'?(term==='Construction'?PROF_RU['Construction Worker']:(PROF_RU[term]||term)):term;
+  $('fSearch').value=displayTerm;$('fCountry').value='';go('browse');
+}
+function clearFilters(){['fSearch','fExp','fSal'].forEach(id=>$(id).value='');['fCountry','fProf'].forEach(id=>$(id).value='');$('fVer').checked=false;renderBrowse();}
+function renderBrowse(){
+  const q=($('fSearch').value||'').toLowerCase();
+  const co=$('fCountry').value, pr=$('fProf').value;
+  const exp=parseFloat($('fExp').value)||0, sal=parseFloat($('fSal').value)||Infinity;
+  const ver=$('fVer').checked; const sort=$('fSort').value;
+  let list=allWorkers().filter(w=>{
+    if(co && w.country!==co)return false;
+    if(pr && w.prof!==pr)return false;
+    if(w.exp<exp)return false;
+    if(sal!==Infinity && w.sal>sal)return false;
+    if(ver && !w.ver)return false;
+    if(q){
+      const cObj=countryOf(w.country)||{name:w.countryName||'',ru:''};
+      const extraRu=w.prof==='Construction Worker'?' строительство':'';
+      const hay=(w.name+' '+(w.name_ru||'')+' '+w.prof+' '+(PROF_RU[w.prof]||'')+extraRu+' '+(w.skills||[]).join(' ')+' '+(w.skills||[]).map(s=>skillName(s,'ru')).join(' ')+' '+cObj.name+' '+cObj.ru).toLowerCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  if(sort==='salLow')list.sort((a,b)=>(a.sal||0)-(b.sal||0));
+  else if(sort==='salHigh')list.sort((a,b)=>(b.sal||0)-(a.sal||0));
+  else if(sort==='exp')list.sort((a,b)=>(b.exp||0)-(a.exp||0));
+  $('resCount').textContent=list.length;
+  $('browseGrid').innerHTML=list.length?list.map(workerCard).join(''):`<div class="empty">${t('empty_res')}</div>`;
+}
+/* ================= MODAL (worker detail - locked to non-directors) ================= */
+function openModal(id){
+  activeModalId=id;
+  const w=allWorkers().find(x=>String(x.id)===String(id));if(!w)return;
+  const c=countryOf(w.country)||{code:w.country||'IN',name:w.countryName||w.country||'—',ru:w.countryName||w.country||'—'};
+  const g=GRADS[gradIdx(w.id)];
+  const isDir=!!(window.MS_AUTH&&window.MS_AUTH.isDirector&&window.MS_AUTH.isDirector());
+  if(!isDir){
+    $('modalContent').innerHTML=`
+      <div class="modal-head" style="background:${g}">
+        <button class="close" onclick="closeModal()">✕</button>
+        <div class="top">
+          <div class="avatar">🔒</div>
+          <div><h2>${workerName(w)} ${w.ver?`<span class="verified" style="background:rgba(255,255,255,.25);color:#fff">${svgCheck(11)} ${t('verified_short')}</span>`:''}</h2>
+          <div class="sub" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">${flagSvg(c.code)}<span>${countryName(c)} · ${profName(w.prof)}</span></div></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="lock-modal-box">
+          <div class="l-ico">🔒</div>
+          <h3>${t('modal_lock_title')}</h3>
+          <p>${t('modal_lock_desc')}</p>
+          <div class="modal-cta" style="justify-content:center">
+            <button class="btn btn-p btn-lg" onclick="closeModal();go('profile')">${t('modal_lock_login')}</button>
+            <button class="btn btn-g btn-lg" onclick="closeModal();go('register')">${t('modal_lock_reg')}</button>
+          </div>
+        </div>
+      </div>`;
+    $('modal').classList.add('open');
+    document.body.style.overflow='hidden';
+    return;
+  }
+  const displayBio=curLang==='ru'?(w.bio_ru||w.bio):w.bio;
+  const firstName=workerName(w).split(' ')[0];
+  const localApprox=(window.MS_FX&&window.MS_FX.formatLocalApprox&&w.sal)?window.MS_FX.formatLocalApprox(w.sal,w.country):'';
+  const galleryHtml=(w.photos&&w.photos.length)?w.photos.map(p=>String(p).startsWith('data:image/')?`<div class="ph" style="background:${g};padding:0;overflow:hidden"><img loading="lazy" decoding="async" src="${escapeHtml(p)}" alt="Work" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:10px"/></div>`:`<div class="ph" style="background:${g}">${p}</div>`).join(''):`<div style="font-size:13px;color:var(--muted)">—</div>`;
+  $('modalContent').innerHTML=`
+    <div class="modal-head" style="background:${g}">
+      <button class="close" onclick="closeModal()">✕</button>
+      <div class="top">
+        <div class="avatar" style="overflow:hidden">${w.photoDataUrl?`<img loading="lazy" decoding="async" src="${escapeHtml(w.photoDataUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />`:initials(w.name)}</div>
+        <div><h2>${workerName(w)} ${w.ver?`<span class="verified" style="background:rgba(255,255,255,.25);color:#fff">${svgCheck(11)} ${t('verified_short')}</span>`:''}</h2>
+        <div class="sub" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">${flagSvg(c.code)}<span>${countryName(c)} · ${profName(w.prof)} · ${w.exp} ${t('years_exp_full')}</span></div></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h4>${t('m_details')}</h4>
+      <div class="info-grid">
+        <div class="info-cell"><div class="k">${t('m_sal')}</div><div class="v">${fmtSal(w.sal)}${Number(w.sal)?t('month_unit'):''}${localApprox?` <span style="font-size:12px;color:var(--muted);font-weight:500">(${escapeHtml(localApprox)})</span>`:''}</div></div>
+        <div class="info-cell"><div class="k">${t('m_exp')}</div><div class="v">${w.exp} ${t('years_word')}</div></div>
+        <div class="info-cell"><div class="k">${t('m_langs')}</div><div class="v">${(w.langs||[]).map(l=>langName(l)).join(', ')||'—'}</div></div>
+      </div>
+      <h4>${t('m_skills')}</h4>
+      <div class="skill-tags">${(w.skills||[]).map(s=>`<span class="st">${skillName(s)}</span>`).join('')||'—'}</div>
+      <h4>${t('m_about')}</h4>
+      <p style="color:var(--ink2);font-size:15px">${escapeHtml(displayBio||'—')}</p>
+      <h4>${t('m_photos')}</h4>
+      <div class="gallery">${galleryHtml}</div>
+      <div class="modal-cta">
+        <button class="btn btn-p btn-lg" onclick="closeModal();go('profile')">${t('m_msg')} ${firstName}</button>
+        <button class="btn btn-g btn-lg" onclick="showToast(t('m_unlock_alert'))">${t('m_unlock')}</button>
+      </div>
+    </div>`;
+  $('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){activeModalId=null;$('modal').classList.remove('open');if(!$('infoModal')||!$('infoModal').classList.contains('open'))document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDirectorModal();closeDownloadModal();closeDesktopMenu();}});
+
+/* ================= REGISTER FORM (Russian PDF + Firebase Lock) ================= */
+function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve(String(r.result||''));
+    r.onerror=()=>reject(new Error('File read error'));
+    r.readAsDataURL(file);
+  });
+}
+async function compressImageToDataUrl(file,maxDim=840,maxBytes=165000){
+  if(!file||!file.type||!file.type.startsWith('image/'))return '';
+  const raw=await fileToDataUrl(file);
+  if(raw.length<=maxBytes)return raw;
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      let dim=maxDim;
+      let result='';
+      for(let pass=0;pass<3;pass++){
+        const scale=Math.min(1,dim/Math.max(img.width,img.height));
+        const w=Math.max(1,Math.round(img.width*scale));
+        const h=Math.max(1,Math.round(img.height*scale));
+        const c=document.createElement('canvas');
+        c.width=w;c.height=h;
+        const ctx=c.getContext('2d');
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        for(const q of [0.78,0.62,0.46,0.34]){
+          const candidate=c.toDataURL('image/jpeg',q);
+          result=candidate;
+          if(candidate.length<=maxBytes){resolve(candidate);return;}
+        }
+        dim=Math.round(dim*0.72);
+      }
+      resolve(result.length<=maxBytes?result:'');
+    };
+    img.onerror=()=>resolve('');
+    img.src=raw;
+  });
+}
+function escapeHtml(s){
+  return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function updateUploadStatusText(){
+  const files=$('rPhotosInput')&&$('rPhotosInput').files;
+  $('rPhotosStatus').textContent=files&&files.length?(t('reg_photos_sel').replace('{n}',Math.min(files.length,5))+Array.from(files).slice(0,5).map(f=>f.name).join(', ')):'';
+  const pf=$('rPhotoInput')&&$('rPhotoInput').files&&$('rPhotoInput').files[0];
+  if($('rPhotoStatus'))$('rPhotoStatus').textContent=pf?(t('reg_id_attached')+pf.name):'';
+  const f=$('rPassportInput')&&$('rPassportInput').files&&$('rPassportInput').files[0];
+  $('rPassportStatus').textContent=f?(t('reg_id_attached')+f.name):'';
+}
+if($('rPhotoInput'))$('rPhotoInput').addEventListener('change',updateUploadStatusText);
+$('rPhotosInput').addEventListener('change',updateUploadStatusText);
+$('rPassportInput').addEventListener('change',updateUploadStatusText);
+
+let lastPdfBlobUrl=null;
+let lastPdfRuBlobUrl=null;
+function loadImgForPdf(src){
+  return new Promise(resolve=>{
+    if(!src||!src.startsWith('data:image/'))return resolve(null);
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>resolve(null);
+    img.src=src;
+  });
+}
+function wrapCanvasText(ctx,text,x,y,maxW,lineH,maxLines){
+  const words=String(text||'').split(/\s+/).filter(Boolean);
+  let line='',lines=0;
+  for(let i=0;i<words.length;i++){
+    const test=line?line+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW&&line){
+      ctx.fillText(line,x,y);
+      y+=lineH;
+      lines++;
+      if(maxLines&&lines>=maxLines){return y;}
+      line=words[i];
+    }else{
+      line=test;
+    }
+  }
+  if(line&&(!maxLines||lines<maxLines)){
+    ctx.fillText(line,x,y);
+    y+=lineH;
+  }
+  return y;
+}
+function buildPdfFromJpeg(jpegDataUrl,w,h){
+  const b64=jpegDataUrl.split(',')[1];
+  const bin=atob(b64);
+  const jpg=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+  const enc=new TextEncoder();
+  const contentStr=`q 595.28 0 0 841.89 0 0 cm /Im1 Do Q\n`;
+  const chunks=[];
+  let offset=0;
+  const offsets=[0];
+  const pushStr=s=>{const u=enc.encode(s);chunks.push(u);offset+=u.length;};
+  const pushObj=(id,bodyParts)=>{
+    offsets[id]=offset;
+    pushStr(`${id} 0 obj\n`);
+    bodyParts.forEach(p=>{
+      if(typeof p==='string')pushStr(p);
+      else{chunks.push(p);offset+=p.length;}
+    });
+    pushStr(`\nendobj\n`);
+  };
+  pushStr('%PDF-1.4\n');
+  pushObj(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+  pushObj(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+  pushObj(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>']);
+  pushObj(4,[`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,jpg,'\nendstream']);
+  pushObj(5,[`<< /Length ${contentStr.length} >>\nstream\n${contentStr}endstream`]);
+  const xrefOffset=offset;
+  pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+  for(let i=1;i<=5;i++){
+    pushStr(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function blobToBase64(blob){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve(String(r.result||'').split(',')[1]||'');
+    r.onerror=()=>reject(new Error('Base64 conversion failed'));
+    r.readAsDataURL(blob);
+  });
+}
+function translateCommaList(str,fn){
+  const raw=String(str||'').trim();
+  if(!raw)return '';
+  const items=raw.includes(',')?raw.split(','):[raw];
+  return items.map(s=>fn(s.trim())).filter(Boolean).join(', ');
+}
+async function generateClientProfilePdf(payload,forceLang){
+  const W=1240,H=1754;
+  const canvas=document.createElement('canvas');
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const targetLang=forceLang==='ru'?'ru':(forceLang==='en'?'en':curLang);
+  const isRu=targetLang==='ru';
+
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,W,H);
+
+  // Header band
+  ctx.fillStyle='#0f172a';
+  ctx.fillRect(0,0,W,190);
+  ctx.fillStyle='#1a73e8';
+  ctx.fillRect(0,184,W,8);
+
+  ctx.fillStyle='#ffffff';
+  ctx.font='800 38px Inter, Arial, sans-serif';
+  ctx.fillText('MIGRASTAFF',72,82);
+  ctx.fillStyle='#93c5fd';
+  ctx.font='600 17px Inter, Arial, sans-serif';
+  ctx.fillText(isRu?'МЕЖДУНАРОДНЫЙ ПОДБОР ПЕРСОНАЛА':'INTERNATIONAL RECRUITMENT',72,112);
+
+  ctx.fillStyle='#e2e8f0';
+  ctx.font='600 22px Inter, Arial, sans-serif';
+  ctx.fillText(isRu?'АНКЕТА КАНДИДАТА':'CANDIDATE WORKER PROFILE',72,155);
+
+  ctx.textAlign='right';
+  ctx.fillStyle='#cbd5e1';
+  ctx.font='500 17px Inter, Arial, sans-serif';
+  ctx.fillText(new Date().toLocaleDateString(isRu?'ru-RU':'en-GB'),W-72,82);
+  ctx.fillStyle='#86efac';
+  ctx.font='700 18px Inter, Arial, sans-serif';
+  ctx.fillText(isRu?'АНКЕТА ЗАРЕГИСТРИРОВАНА':'PROFILE REGISTERED',W-72,115);
+  ctx.textAlign='left';
+
+  // Candidate Banner
+  let y=260;
+  ctx.fillStyle='#f8fafc';
+  ctx.fillRect(72,225,W-144,125);
+  ctx.strokeStyle='#e2e8f0';
+  ctx.lineWidth=2;
+  ctx.strokeRect(72,225,W-144,125);
+
+  ctx.fillStyle='#0f172a';
+  ctx.font='800 36px Inter, Arial, sans-serif';
+  ctx.fillText(payload.fullName||(isRu?'Кандидат':'Candidate'),100,278);
+
+  const cObj=countryOf(payload.countryCode);
+  const cLabel=cObj?countryName(cObj,targetLang):(payload.countryName||'—');
+  const pLabel=profName(payload.profession,targetLang);
+  ctx.fillStyle='#1a73e8';
+  ctx.font='700 23px Inter, Arial, sans-serif';
+  ctx.fillText(`${pLabel}  •  ${cLabel}`,100,320);
+
+  // Two-column details
+  y=400;
+  const rows=[
+    [isRu?'Фамилия':'Surname',payload.surname||'—',isRu?'Имя':'Name',payload.firstName||'—'],
+    [isRu?'Эл. почта':'Email',payload.email||'—',isRu?'Телефон / WhatsApp':'Phone / WhatsApp',payload.phone||'—'],
+    [isRu?'Гражданство':'Citizenship',cLabel||'—',isRu?'Дата рождения':'Date of birth',payload.dateOfBirth||'—'],
+    [isRu?'Паспорт / ID':'Passport / ID',payload.passportNumber||'—',isRu?'Профессия':'Profession',pLabel||'—'],
+    [isRu?'Стаж работы':'Experience',(payload.experienceYears||'0')+(isRu?' лет':' years'),isRu?'Ожидаемая зарплата':'Expected Salary',payload.expectedSalary?`${payload.expectedSalary} ₽/${isRu?'мес':'mo'}`:'—']
+  ];
+  const col1=72,col2=640;
+  rows.forEach(([k1,v1,k2,v2])=>{
+    ctx.fillStyle='#64748b';
+    ctx.font='700 15px Inter, Arial, sans-serif';
+    ctx.fillText(k1.toUpperCase(),col1,y);
+    ctx.fillText(k2.toUpperCase(),col2,y);
+    ctx.fillStyle='#0f172a';
+    ctx.font='600 21px Inter, Arial, sans-serif';
+    ctx.fillText(String(v1).slice(0,36),col1,y+30);
+    ctx.fillText(String(v2).slice(0,36),col2,y+30);
+    ctx.fillStyle='#e2e8f0';
+    ctx.fillRect(72,y+48,W-144,1.5);
+    y+=82;
+  });
+
+  // Languages & Skills
+  const langsText=isRu?translateCommaList(payload.languages,l=>langName(l,'ru')):(payload.languages||'');
+  const skillsText=isRu?translateCommaList(payload.skills,s=>skillName(s,'ru')):(payload.skills||'');
+  const aboutText=isRu?(payload.aboutRu||payload.about||''):(payload.about||'');
+
+  y+=14;
+  ctx.fillStyle='#1b4fa8';
+  ctx.font='700 17px Inter, Arial, sans-serif';
+  ctx.fillText((isRu?'Владение языками':'Languages spoken').toUpperCase(),72,y);
+  y+=30;
+  ctx.fillStyle='#1e293b';
+  ctx.font='500 21px Inter, Arial, sans-serif';
+  y=wrapCanvasText(ctx,langsText||'—',72,y,W-144,30,2);
+
+  y+=22;
+  ctx.fillStyle='#1b4fa8';
+  ctx.font='700 17px Inter, Arial, sans-serif';
+  ctx.fillText((isRu?'Ключевые навыки':'Key skills').toUpperCase(),72,y);
+  y+=30;
+  ctx.fillStyle='#1e293b';
+  ctx.font='500 21px Inter, Arial, sans-serif';
+  y=wrapCanvasText(ctx,skillsText||'—',72,y,W-144,30,3);
+
+  y+=22;
+  ctx.fillStyle='#1b4fa8';
+  ctx.font='700 17px Inter, Arial, sans-serif';
+  ctx.fillText((isRu?'О себе / опыт работы':'About / Work Experience').toUpperCase(),72,y);
+  y+=30;
+  ctx.fillStyle='#334155';
+  ctx.font='400 20px Inter, Arial, sans-serif';
+  y=wrapCanvasText(ctx,aboutText||(isRu?'Не указано':'Not specified'),72,y,W-144,29,6);
+
+  // Attached photos & ID preview (passport + up to 5 work photos = up to 6 thumbnails)
+  const imgsToDraw=[];
+  if(payload.passportDataUrl&&payload.passportDataUrl.startsWith('data:image/')){
+    imgsToDraw.push({label:isRu?'Паспорт / ID':'ID / Passport',src:payload.passportDataUrl});
+  }else if(payload.passportFileName){
+    y+=16;
+    ctx.fillStyle='#475569';
+    ctx.font='600 18px Inter, Arial, sans-serif';
+    ctx.fillText(`${isRu?'Прикреплённый документ':'Attached document'}: ${payload.passportFileName}`,72,y);
+    y+=24;
+  }
+  (payload.workPhotos||[]).slice(0,5).forEach((p,idx)=>{
+    const src=typeof p==='string'?p:(p&&p.dataUrl);
+    if(src&&src.startsWith('data:image/')){
+      imgsToDraw.push({label:`${isRu?'Фото':'Photo'} ${idx+1}`,src});
+    }
+  });
+  if(imgsToDraw.length&&y<1420){
+    y+=24;
+    ctx.fillStyle='#1b4fa8';
+    ctx.font='700 17px Inter, Arial, sans-serif';
+    ctx.fillText((isRu?'Прикреплённые фото и документы':'Attached Portfolio & Documents').toUpperCase(),72,y);
+    y+=18;
+    const count=Math.min(imgsToDraw.length,6);
+    const loaded=await Promise.all(imgsToDraw.slice(0,count).map(item=>loadImgForPdf(item.src)));
+    const boxW=count<=4?245:168;
+    const boxH=count<=4?180:136;
+    const gap=count<=4?24:14;
+    loaded.forEach((img,idx)=>{
+      if(!img)return;
+      const bx=72+idx*(boxW+gap);
+      ctx.fillStyle='#f1f5f9';
+      ctx.fillRect(bx,y,boxW,boxH);
+      const scale=Math.min(boxW/img.width,boxH/img.height);
+      const dw=img.width*scale,dh=img.height*scale;
+      ctx.drawImage(img,bx+(boxW-dw)/2,y+(boxH-dh)/2,dw,dh);
+      ctx.strokeStyle='#cbd5e1';
+      ctx.lineWidth=1.5;
+      ctx.strokeRect(bx,y,boxW,boxH);
+    });
+  }
+
+  // Footer
+  ctx.fillStyle='#f1f5f9';
+  ctx.fillRect(0,H-105,W,105);
+  ctx.fillStyle='#475569';
+  ctx.font='600 16px Inter, Arial, sans-serif';
+  ctx.fillText((isRu?'© 2026 ООО «МИГРАСТАФФ» | ИНН: 1800020150 | КПП: 772345001':'© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001')+' | +7 912 850-03-33 | migrapro@imap.mail.ru',72,H-55);
+  ctx.fillStyle='#64748b';
+  ctx.font='400 14px Inter, Arial, sans-serif';
+  ctx.fillText(isRu?'Официальный адрес: Москва, ул. Перерва, д. 16, пом. 16П':'Official Address: Moscow, Pererva Street, House 16, Room 16P',72,H-28);
+
+  const jpegUrl=canvas.toDataURL('image/jpeg',0.9);
+  const blob=buildPdfFromJpeg(jpegUrl,W,H);
+  const safeBase=(`${payload.surname}_${payload.firstName}`.replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,''))||'Candidate';
+  const filename=`MigraStaff_Profile_${safeBase}_${targetLang.toUpperCase()}.pdf`;
+  return {blob,filename};
+}
+
+if($('rCredEmail')){
+  $('rCredEmail').addEventListener('change',()=>{
+    const v=cleanEmailInput($('rCredEmail').value);
+    if(v)$('rCredEmail').value=v;
+    if($('rEmail')&&!$('rEmail').value&&isLooseValidEmail(v))$('rEmail').value=v;
+  });
+}
+$('regForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errEl=$('regError'),succEl=$('regSuccess'),btn=$('regSubmitBtn');
+  errEl.classList.remove('show');errEl.textContent='';
+
+  const credEmail=cleanEmailInput($('rCredEmail')?$('rCredEmail').value:'').toLowerCase();
+  const password=($('rPassword')?$('rPassword').value:'');
+  const authState=window.MS_AUTH&&window.MS_AUTH.getState?window.MS_AUTH.getState():{};
+  const reuseSignedInUid=!!(authState.user&&!authState.profile&&!authState.isDirector);
+  const email=(cleanEmailInput($('rEmail').value)||credEmail||cleanEmailInput(authState.user&&authState.user.email)||'');
+  const surname=$('rSurname').value.trim(),firstName=$('rFirstName').value.trim(),countryCode=$('rCountry').value,prof=$('rProf').value,exp=$('rExp').value,skills=$('rSkills').value.trim();
+
+  const authEmail=(credEmail||email||'').toLowerCase();
+  if(!reuseSignedInUid){
+    if(!isLooseValidEmail(authEmail)){
+      errEl.textContent=t('reg_cred_bad_email');errEl.classList.add('show');
+      errEl.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    if(password.length<6){
+      errEl.textContent=t('reg_pass_short');errEl.classList.add('show');
+      errEl.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+  }
+  const signedEmail=(authState.user&&authState.user.email)||authEmail||email;
+  const uidHint=(authState.user&&authState.user.uid)||'';
+  let username=String(signedEmail||'').split('@')[0].toLowerCase().replace(/[^a-z0-9._]+/g,'_').replace(/^[._]+|[._]+$/g,'');
+  if(username.length<3)username=('user_'+(uidHint||Date.now())).toLowerCase().replace(/[^a-z0-9._]+/g,'_');
+  username=username.slice(0,30);
+  if(!surname||!firstName||!email||!countryCode||!prof||!exp||!skills){
+    errEl.textContent=t('reg_req_alert');errEl.classList.add('show');
+    errEl.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  if(!isLooseValidEmail(email)){
+    errEl.textContent=t('reg_email_alert');errEl.classList.add('show');
+    errEl.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent=t('reg_btn_loading');
+
+  try{
+    const cObj=countryOf(countryCode);
+    const passportFile=$('rPassportInput').files&&$('rPassportInput').files[0];
+    const passportRawUrl=passportFile?await fileToDataUrl(passportFile):'';
+    const passportCompressedUrl=passportFile?(passportRawUrl.startsWith('data:application/pdf')?(passportRawUrl.length<=750000?passportRawUrl:''):await compressImageToDataUrl(passportFile,780,145000)):'';
+    const facePhotoFile=$('rPhotoInput')&&$('rPhotoInput').files&&$('rPhotoInput').files[0];
+    const photoDataUrl=facePhotoFile?await compressImageToDataUrl(facePhotoFile,400,90000):'';
+    const photoFiles=Array.from($('rPhotosInput').files||[]).slice(0,5);
+    const workPhotosRaw=await Promise.all(photoFiles.map(async f=>({name:f.name,dataUrl:await fileToDataUrl(f)})));
+    const workPhotosCompressed=(await Promise.all(photoFiles.map(f=>compressImageToDataUrl(f,760,130000)))).filter(Boolean);
+
+    const commonFields={
+      username,
+      surname:surname.slice(0,80),
+      firstName:firstName.slice(0,80),
+      fullName:(surname+' '+firstName).slice(0,160),
+      email:email.slice(0,120),
+      countryCode:countryCode.slice(0,8),
+      countryName:((cObj&&cObj.name)||countryCode).slice(0,80),
+      phone:$('rPhone').value.trim().slice(0,40),
+      dateOfBirth:$('rDob').value.trim().slice(0,30),
+      passportNumber:$('rPassportNo').value.trim().slice(0,40),
+      profession:prof.slice(0,80),
+      experienceYears:String(exp).slice(0,10),
+      expectedSalary:$('rSal').value.trim().slice(0,20),
+      languages:$('rLangs').value.trim().slice(0,160),
+      skills:skills.slice(0,300),
+      about:$('rAbout').value.trim().slice(0,1500),
+      passportFileName:passportFile?passportFile.name.slice(0,140):''
+    };
+
+    if(!window.MS_AUTH||!window.MS_AUTH.registerCandidateProfile){
+      throw new Error(t('reg_err_submit'));
+    }
+
+    await window.MS_AUTH.registerCandidateProfile({
+      username,
+      authEmail,
+      password,
+      reuseSignedInUid,
+      payload:{
+        ...commonFields,
+        photoDataUrl,passportDataUrl:passportCompressedUrl,
+        workPhotos:workPhotosCompressed
+      }
+    });
+
+    let aboutRu=commonFields.about;
+    if(aboutRu && !/[\u0400-\u04FF]/.test(aboutRu) && window.MS_AUTH.translateToRu){
+      try{ aboutRu=await window.MS_AUTH.translateToRu(aboutRu); }catch(_e){}
+    }
+
+    const pdfPayload={
+      ...commonFields,
+      aboutRu,
+      passportDataUrl:passportRawUrl,
+      workPhotos:workPhotosRaw
+    };
+
+    const [genEn,genRu]=await Promise.all([
+      generateClientProfilePdf(pdfPayload,'en'),
+      generateClientProfilePdf(pdfPayload,'ru')
+    ]);
+    const [pdfEnBase64,pdfRuBase64]=await Promise.all([
+      blobToBase64(genEn.blob),
+      blobToBase64(genRu.blob)
+    ]);
+
+    let submitRes=null;
+    try{
+      const res=await fetch('/api/profile/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          payload:commonFields,
+          pdfEnBase64,
+          pdfEnFilename:genEn.filename,
+          pdfRuBase64,
+          pdfRuFilename:genRu.filename
+        })
+      });
+      const ct=(res.headers.get('content-type')||'').toLowerCase();
+      if(res.ok&&ct.includes('application/json')){
+        submitRes=await res.json();
+      }
+    }catch(_err){}
+
+    if(lastPdfBlobUrl)URL.revokeObjectURL(lastPdfBlobUrl);
+    if(lastPdfRuBlobUrl)URL.revokeObjectURL(lastPdfRuBlobUrl);
+    lastPdfBlobUrl=URL.createObjectURL(genEn.blob);
+    lastPdfRuBlobUrl=URL.createObjectURL(genRu.blob);
+
+    const autoHref=curLang==='ru'?lastPdfRuBlobUrl:lastPdfBlobUrl;
+    const autoName=curLang==='ru'?genRu.filename:genEn.filename;
+    const autoLink=document.createElement('a');
+    autoLink.href=autoHref;
+    autoLink.download=autoName;
+    document.body.appendChild(autoLink);
+    autoLink.click();
+    autoLink.remove();
+
+    let mailNote='';
+    if(submitRes&&submitRes.emailed){
+      mailNote=`<div style="font-size:13px;color:var(--ink2);margin-top:6px">${escapeHtml(t('reg_mail_sent').replace('{enEmail}',submitRes.enCompanyEmail||'migrapro@imap.mail.ru').replace('{ruEmail}',submitRes.ruCompanyEmail||'—'))}</div>`;
+    }else{
+      mailNote=`<div style="font-size:13px;color:var(--ink2);margin-top:6px">${escapeHtml(t('reg_mail_unconfigured'))}</div>`;
+    }
+
+    $('regSuccessMsg').innerHTML=t('reg_success')+` <span style="font-weight:700">(@${escapeHtml(username)})</span>`+mailNote;
+    $('pdfActions').innerHTML=`<a class="btn btn-p" data-pdf-lang="en" href="${escapeHtml(lastPdfBlobUrl)}" download="${escapeHtml(genEn.filename)}">${escapeHtml(t('reg_pdf_dl_en'))}</a><a class="btn btn-g" data-pdf-lang="ru" href="${escapeHtml(lastPdfRuBlobUrl)}" download="${escapeHtml(genRu.filename)}">${escapeHtml(t('reg_pdf_dl_ru'))}</a><button type="button" class="btn btn-g" onclick="go('profile')">${escapeHtml(t('reg_open_profile'))}</button>`;
+    $('ruPreview').style.display='none';
+    $('ruPreview').innerHTML='';
+
+    succEl.classList.add('show');
+    $('regForm').reset();
+    $('rPhotosStatus').textContent='';
+    $('rPassportStatus').textContent='';
+    go('profile');
+    showToast(t('reg_dash_toast'));
+  }catch(err){
+    errEl.textContent=err&&err.message?err.message:t('reg_err_submit');
+    errEl.classList.add('show');
+    errEl.scrollIntoView({behavior:'smooth',block:'center'});
+  }finally{
+    btn.disabled=false;
+    btn.textContent=t('reg_btn');
+  }
+});
+
+/* ================= IN-PROFILE MESSAGE KEY HANDLER ================= */
+if($('candMsgInput')){
+  $('candMsgInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();if(window.MS_AUTH)window.MS_AUTH.sendCandidateMsg();}
+  });
+}
+
+/* ================= FOOTER INFO MODAL ================= */
+let activeInfoKey=null;
+const INFO_PAGES={
+  help:{
+    en:{t:'MigraStaff Help Center',b:'<p>Need assistance with worker registration, document verification, employer access, or salary payments? Our multilingual team supports candidates and Russian employers 7 days a week.</p><ul><li><b>Candidates:</b> Register free, lock your private profile, and message the Director directly with automatic EN ⇄ RU translation.</li><li><b>Employers:</b> Filter verified workers by profession and citizenship, unlock contacts, or settle corporate invoices via Crypto Pay.</li><li><b>Support Desk:</b> Email <a href="mailto:migrapro@imap.mail.ru" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a> or WhatsApp <a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">+7 912 850-03-33</a>.</li></ul>'},
+    ru:{t:'Центр помощи MigraStaff',b:'<p>Нужна помощь с регистрацией работника, проверкой документов, доступом работодателя или расчётами? Наша команда поддерживает кандидатов и работодателей РФ ежедневно.</p><ul><li><b>Кандидатам:</b> Бесплатная регистрация, закрытый профиль и чат с директором с автопереводом EN ⇄ RU.</li><li><b>Работодателям:</b> Поиск проверенных специалистов, открытие контактов и оплата счетов через криптоэквайринг.</li><li><b>Поддержка:</b> Почта <a href="mailto:migrapro@imap.mail.ru" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a> или WhatsApp <a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">+7 912 850-03-33</a>.</li></ul>'}
   },
   verify:{
     en:{t:'Candidate & Document Verification',b:'<p>MigraStaff applies multi-step screening before awarding a Verified status:</p><ul><li><b>Identity Check:</b> Passport / national ID scan reviewed against registration details.</li><li><b>Work Portfolio:</b> Real job-site photos, trade certificates, and prior experience review.</li><li><b>Employer Clearance:</b> Legal readiness check for Russian work visas, patents, and quota allocation.</li></ul>'},
@@ -1446,7 +3012,7 @@ function openInfoModal(key){
   activeInfoKey=key;
   const copy=item[curLang]||item.en;
   const body=$('infoModalBody');if(!body)return;
-  body.innerHTML=`<h3>${copy.t}</h3>${copy.b}<div class="info-modal-foot"><span style="font-size:12px;color:var(--muted)">${curLang==='ru'?'ООО «МИГРАСТАФФ» · Москва':'ООО «МИГРАСТАФФ» · Moscow'}</span></div>`;
+  body.innerHTML=`<h3>${copy.t}</h3>${copy.b}<div class="info-modal-foot"><span style="font-size:12px;color:var(--muted)">${curLang==='ru'?'ООО «МИГРАСТАФФ» · Москва':'ООО «МИГРАСТАФФ» · Moscow'}</span><a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener" class="btn btn-p" style="padding:9px 16px;font-size:13px">${curLang==='ru'?'Написать в WhatsApp':'WhatsApp Support'}</a></div>`;
   $('infoModal').classList.add('open');
   document.body.style.overflow='hidden';
 }
@@ -2330,6 +3896,5 @@ mt.refreshLang = function(){ _origMtRefresh(); renderCandMyApps(); renderEmpPort
 
 window.dispatchEvent(new Event("ms-auth-ready"));
 </script>
-<script src="/angel-bot.js" defer></script>
 </body>
 </html>

@@ -672,7 +672,9 @@
         <h5 data-i18n="ft_touch">Get In Touch</h5>
         <ul>
           <li><a href="mailto:migrapro@imap.mail.ru"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>migrapro@imap.mail.ru</span></a></li>
-          </ul>
+          <li><a href="tel:+79128500333"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+7 912 850-03-33</span></a></li>
+          <li><a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="ft_wa">Tech Support: +7 912 850-03-33</span></a></li>
+        </ul>
       </div>
       <div>
         <h5 data-i18n="ft_plat">Platform</h5>
@@ -706,8 +708,267 @@
     <div class="fbottom">
       <span data-i18n="ft_copy">© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA</span>
       <button type="button" class="fbottom-lang" onclick="applyLang(curLang==='en'?'ru':'en')" aria-label="Switch language">
-        <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><li><b>Employers:</b> Filter verified workers by profession and citizenship, unlock contacts, or settle corporate invoices via Crypto Pay.</li></ul>' },
-    ru: { t: 'Центр помощи MigraStaff', b: '<p>Нужна помощь с регистрацией работника, проверкой документов, доступом работодателя или расчётами? Наша команда поддерживает кандидатов и работодателей РФ ежедневно.</p><ul><li><b>Кандидатам:</b> Бесплатная регистрация, закрытый профиль и чат с директором с автопереводом EN ⇄ RU.</li><li><b>Работодателям:</b> Поиск проверенных специалистов, открытие контактов и оплата счетов через криптоэквайринг.</li></ul>' }
+        <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>EN · RU</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+const JOBS_I18N = {
+  en: {
+    page_title: 'Job Listings — MigraStaff',
+    hm_1:"🏢 Employers & Help",hm_2:"🧳 Jobseekers & Checklist",hm_3:"👥 Candidates (Employers)",hm_4:"🌍 Countries",hm_5:"✈️ Hiring Routes",hm_6:"📘 Visa & Patent Guides",hm_7:"📰 Blog & Articles",hm_8:"ℹ️ About MigraStaff",hm_9:"❓ FAQ",hm_10:"📍 Contacts & Map",hm_11:"⚖️ Legal & Privacy",nav_home: 'Find Workers',
+    nav_browse: 'Browse Talent',
+    nav_reg: 'Register',
+    nav_emp: 'For Employers',
+    nav_price: 'Pricing',
+    nav_team: 'Our Team',
+    nav_crypto: 'Crypto Payments',
+    nav_crypto_hdr: 'Crypto Pay',
+    nav_jobs: 'Job Listings',
+    nav_profile_login: 'Profile Login',
+    nav_director_login: 'Director Login',
+    eyebrow: 'Open Vacancies · Direct Hiring',
+    heading: 'Live Job Listings in <span class="grad">Russia</span>',
+    sub: 'Apply or message our team directly in your preferred language — your query is understood and answered promptly.',
+    search_ph: 'Search job title, city, or salary...',
+    all_cities: 'All cities in Russia',
+    open_plural: 'open positions',
+    open_singular: 'open position',
+    dir_post_btn: 'Director Post Job',
+    loading_jobs: 'Loading live job vacancies...',
+    empty_jobs: 'No job vacancies match your search yet. Check back soon or register your candidate profile.',
+    status_open: 'Open Vacancy',
+    loc_label: 'Location:',
+    sal_label: 'Monthly Salary:',
+    apply_btn: 'Apply / Query Director →',
+    cta_t: 'Ready to apply for a vacancy in Russia?',
+    cta_d: 'Create your locked candidate profile in 2 minutes or log in to message the MigraStaff Director directly.',
+    cta_reg: 'Register Profile →',
+    cta_login: 'Profile Login',
+    back: 'Back to Main Platform',
+    ft_desc: 'Migration & Foreign Workforce Legal Clearance Partner',
+    ft_addr: '<b>Official Address:</b> Moscow, Pererva Street, House 16, Room 16P',
+    ft_touch: 'Get In Touch',
+    ft_wa: 'WhatsApp: +7 912 850-03-33',
+    ft_plat: 'Platform',
+    ft_browse: 'Browse Workers',
+    ft_reg: 'Register as Worker',
+    ft_sup: 'Support',
+    ft_help: 'Help Center',
+    ft_ver: 'Verification',
+    ft_mig: 'Migration Guide',
+    ft_contact: 'Contact Us',
+    ft_legal: 'Legal',
+    ft_priv: 'Privacy Policy',
+    ft_terms: 'Terms of Service',
+    ft_copy: '© 2026 ООО "МИГРАСТАФФ" | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | DESIGN IDEA BY ALBERT GARIPOVA'
+  },
+  ru: {
+    page_title: 'Вакансии — MigraStaff',
+    hm_1:"🏢 Работодателям и помощь",hm_2:"🧳 Соискателям и чек-лист",hm_3:"👥 Кандидаты",hm_4:"🌍 Страны",hm_5:"✈️ Направления",hm_6:"📘 Гайды по визе",hm_7:"📰 Блог и статьи",hm_8:"ℹ️ О компании",hm_9:"❓ Частые вопросы",hm_10:"📍 Контакты и карта",hm_11:"⚖️ Правовая информация",nav_home: 'Найти работников',
+    nav_browse: 'Каталог талантов',
+    nav_reg: 'Регистрация',
+    nav_emp: 'Работодателям',
+    nav_price: 'Тарифы',
+    nav_team: 'Наша команда',
+    nav_crypto: 'Криптооплата',
+    nav_crypto_hdr: 'Криптооплата',
+    nav_jobs: 'Вакансии',
+    nav_profile_login: 'Вход в профиль',
+    nav_director_login: 'Вход для директора',
+    eyebrow: 'Открытые вакансии · Прямой найм',
+    heading: 'Актуальные вакансии в <span class="grad">России</span>',
+    sub: 'Откликайтесь или пишите нашей команде напрямую на удобном языке — ваше сообщение поймут и обязательно ответят.',
+    search_ph: 'Поиск по должности, городу или зарплате...',
+    all_cities: 'Все города России',
+    open_plural: 'открытых вакансий',
+    open_singular: 'открытая вакансия',
+    dir_post_btn: 'Разместить (Директор)',
+    loading_jobs: 'Загрузка актуальных вакансий...',
+    empty_jobs: 'По вашему запросу вакансий не найдено. Попробуйте сбросить фильтр или создайте профиль кандидата.',
+    status_open: 'Вакансия открыта',
+    loc_label: 'Город / регион:',
+    sal_label: 'Зарплата в месяц:',
+    apply_btn: 'Откликнуться / Написать директору →',
+    cta_t: 'Готовы откликнуться на вакансию в России?',
+    cta_d: 'Создайте закрытый профиль кандидата за 2 минуты или войдите, чтобы задать вопрос директору MigraStaff.',
+    cta_reg: 'Создать профиль →',
+    cta_login: 'Вход в профиль',
+    back: 'Вернуться на главную',
+    ft_desc: 'Партнёр по миграционному и юридическому оформлению иностранных работников',
+    ft_addr: '<b>Официальный адрес:</b> Москва, ул. Перерва, д. 16, пом. 16П',
+    ft_touch: 'Связаться с нами',
+    ft_wa: 'WhatsApp: +7 912 850-03-33',
+    ft_plat: 'Платформа',
+    ft_browse: 'Найти рабочих',
+    ft_reg: 'Регистрация рабочего',
+    ft_sup: 'Поддержка',
+    ft_help: 'Центр помощи',
+    ft_ver: 'Верификация',
+    ft_mig: 'Миграционный гид',
+    ft_contact: 'Связаться с нами',
+    ft_legal: 'Правовая информация',
+    ft_priv: 'Политика конфиденциальности',
+    ft_terms: 'Условия использования',
+    ft_copy: '© 2026 ООО «МИГРАСТАФФ» | ИНН: 1800020150 | КПП: 772345001 | Все права защищены | ИДЕЯ ДИЗАЙНА: АЛЬБЕРТ ГАРИПОВА'
+  }
+};
+
+let curLang = 'en';
+let activeInfoKey = null;
+let jobsList = [];
+let jobsLoaded = false;
+
+function t(k) {
+  return (JOBS_I18N[curLang] && JOBS_I18N[curLang][k]) || JOBS_I18N.en[k] || '';
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function jobField(j, key) {
+  if (!j) return '';
+  if (curLang === 'ru') {
+    const ruKey = key + 'Ru';
+    return String(j[ruKey] || j[key] || '');
+  }
+  return String(j[key] || j[key + 'Ru'] || '');
+}
+
+function formatDate(iso) {
+  try {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString(curLang === 'ru' ? 'ru-RU' : 'en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  } catch (_) {
+    return '';
+  }
+}
+
+function rebuildCityFilter() {
+  const sel = document.getElementById('jobCityFilter');
+  if (!sel) return;
+  const prev = sel.value;
+  const seen = new Map();
+  jobsList.forEach(j => {
+    const canon = String(j.location || '').trim();
+    if (!canon) return;
+    const key = canon.toLowerCase();
+    if (!seen.has(key)) {
+      seen.set(key, { key, label: jobField(j, 'location') || canon });
+    }
+  });
+  const opts = [`<option value="">${escapeHtml(t('all_cities'))}</option>`];
+  seen.forEach(item => {
+    opts.push(`<option value="${escapeHtml(item.key)}">${escapeHtml(item.label)}</option>`);
+  });
+  sel.innerHTML = opts.join('');
+  if (prev && seen.has(prev)) sel.value = prev;
+}
+
+function getApplyDestination() {
+  try {
+    return localStorage.getItem('migrastaff_session_token') ? 'index.html#profile' : 'index.html#register';
+  } catch (_) {
+    return 'index.html#register';
+  }
+}
+
+
+function syncJobSchema(list){
+  let el=document.getElementById('jobPostingSchema');
+  if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='jobPostingSchema';document.head.appendChild(el);}
+  el.textContent=JSON.stringify(list.slice(0,20).map(j=>({"@context":"https://schema.org","@type":"JobPosting","title":j.title||"Worker","description":(j.title||"Vacancy")+" in "+(j.location||"Russia"),"hiringOrganization":{"@type":"Organization","name":"MigraStaff / WorkMigraPro","sameAs":"https://www.workmigrapro.com"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":j.location||"Moscow","addressCountry":"RU"}}})));
+}
+
+function renderJobs() {
+  const grid = document.getElementById('jobsGrid');
+  const countText = document.getElementById('jobsCountText');
+  if (!grid) return;
+  const q = String(document.getElementById('jobSearchInput')?.value || '').trim().toLowerCase();
+  const cityKey = String(document.getElementById('jobCityFilter')?.value || '').trim().toLowerCase();
+  const visaOnly = !!document.getElementById('visaOnlyChk')?.checked;
+
+  const filtered = jobsList.filter(j => {
+    if (cityKey && String(j.location || '').trim().toLowerCase() !== cityKey) return false;
+    if (visaOnly && j.visaSponsorship === false) return false;
+    if (q) {
+      const hay = [j.title, j.titleRu, j.location, j.locationRu, j.salary, j.salaryRu]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  syncJobSchema(filtered);
+  if (countText) {
+    const n = filtered.length;
+    const word = n === 1 ? t('open_singular') : t('open_plural');
+    countText.textContent = `${n} ${word}`;
+  }
+
+  if (!jobsLoaded && !jobsList.length) {
+    grid.innerHTML = `<div class="jobs-empty">${escapeHtml(t('loading_jobs'))}</div>`;
+    return;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="jobs-empty">${escapeHtml(t('empty_jobs'))}</div>`;
+    return;
+  }
+
+  const dest = getApplyDestination();
+  grid.innerHTML = filtered.map(j => {
+    const title = jobField(j, 'title');
+    const loc = jobField(j, 'location');
+    const sal = jobField(j, 'salary');
+    const dt = formatDate(j.createdAt);
+    return `
+      <article class="job-card">
+        <div class="job-top">
+          <span class="job-status"><span class="live-dot" aria-hidden="true"></span><span>${escapeHtml(t('status_open'))}</span></span>
+          ${dt ? `<span class="job-date">${escapeHtml(dt)}</span>` : ''}
+        </div>
+        <h2 class="job-title">${escapeHtml(title)}</h2>
+        <div class="job-meta-list">
+          <div class="job-meta-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><b>${escapeHtml(t('loc_label'))}</b> ${escapeHtml(loc)}</span>
+          </div>
+          <div class="job-meta-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            <span>${escapeHtml(t('sal_label'))}</span>
+          </div>
+          <div class="job-sal">${escapeHtml(sal)}</div>
+        </div>
+        <div class="job-card-foot">
+          ${window.__MS_JOB_USER ? (window.__MS_APPLIED_IDS && window.__MS_APPLIED_IDS.has(j.id) ? `<button type="button" class="job-apply-btn" disabled style="background:#059669;cursor:default">${curLang==='ru'?'✓ Отклик отправлен':'✓ Applied'}</button>` : `<button type="button" class="job-apply-btn" onclick="window.__msApplyJob && window.__msApplyJob('${escapeHtml(j.id)}', this)">${escapeHtml(t('apply_btn'))}</button>`) : `<a href="${dest}" class="job-apply-btn js-idx-link">${escapeHtml(t('apply_btn'))}</a>`}
+        </div>
+      </article>`;
+  }).join('');
+  bindIndexLinks(grid);
+}
+
+const INFO_PAGES = {
+  help: {
+    en: { t: 'MigraStaff Help Center', b: '<p>Need assistance with worker registration, document verification, employer access, or salary payments? Our multilingual team supports candidates and Russian employers 7 days a week.</p><ul><li><b>Candidates:</b> Register free, lock your private profile, and message the Director directly with automatic EN ⇄ RU translation.</li><li><b>Employers:</b> Filter verified workers by profession and citizenship, unlock contacts, or settle corporate invoices via Crypto Pay.</li><li><b>Support Desk:</b> Email <a href="mailto:migrapro@imap.mail.ru" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a> or WhatsApp <a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">+7 912 850-03-33</a>.</li></ul>' },
+    ru: { t: 'Центр помощи MigraStaff', b: '<p>Нужна помощь с регистрацией работника, проверкой документов, доступом работодателя или расчётами? Наша команда поддерживает кандидатов и работодателей РФ ежедневно.</p><ul><li><b>Кандидатам:</b> Бесплатная регистрация, закрытый профиль и чат с директором с автопереводом EN ⇄ RU.</li><li><b>Работодателям:</b> Поиск проверенных специалистов, открытие контактов и оплата счетов через криптоэквайринг.</li><li><b>Поддержка:</b> Почта <a href="mailto:migrapro@imap.mail.ru" style="color:var(--brand);font-weight:600">migrapro@imap.mail.ru</a> или WhatsApp <a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">+7 912 850-03-33</a>.</li></ul>' }
   },
   verify: {
     en: { t: 'Candidate & Document Verification', b: '<p>MigraStaff applies multi-step screening before awarding a Verified status:</p><ul><li><b>Identity Check:</b> Passport / national ID scan reviewed against registration details.</li><li><b>Work Portfolio:</b> Real job-site photos, trade certificates, and prior experience review.</li><li><b>Employer Clearance:</b> Legal readiness check for Russian work visas, patents, and quota allocation.</li></ul>' },
@@ -734,7 +995,7 @@ function openInfoModal(key) {
   const copy = item[curLang] || item.en;
   const body = document.getElementById('infoModalBody');
   if (!body) return;
-  body.innerHTML = `<h3>${copy.t}</h3>${copy.b}<div class="info-modal-foot"><span style="font-size:12px;color:var(--muted)">${curLang === 'ru' ? 'ООО «МИГРАСТАФФ» · Москва' : 'ООО «МИГРАСТАФФ» · Moscow'}</span></div>`;
+  body.innerHTML = `<h3>${copy.t}</h3>${copy.b}<div class="info-modal-foot"><span style="font-size:12px;color:var(--muted)">${curLang === 'ru' ? 'ООО «МИГРАСТАФФ» · Москва' : 'ООО «МИГРАСТАФФ» · Moscow'}</span><a href="https://wa.me/79128500333?text=Technical%20Support%20Only%20(For%20jobs%20please%20register%20at%20workmigrapro.com)" target="_blank" rel="noopener" class="btn btn-p" style="padding:9px 16px;font-size:13px">${curLang === 'ru' ? 'Написать в WhatsApp' : 'WhatsApp Support'}</a></div>`;
   document.getElementById('infoModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -986,6 +1247,5 @@ window.__msApplyJob = async function(jobId, btn) {
   }
 };
 </script>
-<script src="/angel-bot.js" defer></script>
 </body>
 </html>
