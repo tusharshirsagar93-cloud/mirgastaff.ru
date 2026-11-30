@@ -1,6 +1,6 @@
 (function(){
   if(document.getElementById('angel-bot-root')) return;
-  const isRu = () => (localStorage.getItem('ms_lang') || document.documentElement.lang || 'en').toLowerCase().startsWith('ru');
+  const isRu = () => /[А-Яа-яЁё]{3,}/.test((document.querySelector('h1, h2') || document.body).textContent);
   let lang = isRu() ? 'ru' : 'en';
   let open = false;
 
@@ -151,7 +151,23 @@
   $('angel-close').onclick = () => toggle(false);
   $('angel-bubble').onclick = (e) => { if(e.target.id!=='angel-bubble-x') toggle(true); };
   $('angel-bubble-x').onclick = (e) => { e.stopPropagation(); $('angel-bubble').style.display='none'; sessionStorage.setItem('angel_b_off','1'); };
-  $('angel-lang').onclick = () => { lang = lang === 'en' ? 'ru' : 'en'; renderLang(true); };
+  $('angel-lang').onclick = () => { manualLang = true; lang = lang === 'en' ? 'ru' : 'en'; renderLang(true); };
+
+  let manualLang = false;
+  const syncSiteLang = () => {
+    if(manualLang) return;
+    const next = isRu() ? 'ru' : 'en';
+    if(next !== lang){
+      lang = next;
+      const hasUsr = $('angel-msgs').querySelector('.am-usr');
+      renderLang(!hasUsr);
+    }
+  };
+  document.addEventListener('click', () => setTimeout(syncSiteLang, 80));
+  document.addEventListener('change', () => setTimeout(syncSiteLang, 80));
+  const hTarget = document.querySelector('h1, h2') || document.body;
+  new MutationObserver(() => setTimeout(syncSiteLang, 50)).observe(hTarget, {childList:true, subtree:true, characterData:true});
+
   $('angel-inp-row').onsubmit = (e) => {
     e.preventDefault();
     const v = $('angel-inp').value.trim();

@@ -651,7 +651,7 @@ footer ul a:hover .fic{color:#60a5fa}
 <script>
 (function(){
   const syncNote = () => {
-    const ru = (localStorage.getItem('ms_lang') || document.documentElement.lang || 'en').toLowerCase().startsWith('ru');
+    const ru = /[А-Яа-яЁё]{3,}/.test((document.querySelector('h1, h2') || document.body).textContent);
     const t = document.getElementById('cwnTitle'), b = document.getElementById('cwnBody'), a = document.getElementById('cwnBtn');
     if(!t||!b||!a) return;
     if(ru){
@@ -665,7 +665,8 @@ footer ul a:hover .fic{color:#60a5fa}
     }
   };
   syncNote();
-  document.addEventListener('click', () => setTimeout(syncNote, 60));
+  document.addEventListener('click', () => setTimeout(syncNote, 80));
+  document.addEventListener('change', () => setTimeout(syncNote, 80));
 })();
 </script>
 
