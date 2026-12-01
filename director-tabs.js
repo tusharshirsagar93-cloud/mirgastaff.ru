@@ -1,5 +1,10 @@
 (function(){
-  const isRu = () => /[А-Яа-яЁё]{3,}/.test((document.querySelector('nav, header, h1, h2') || document.body).textContent);
+  const isRu = () => {
+    const sel = Array.from(document.querySelectorAll('select')).find(x => /Русский/i.test(x.textContent) && /English/i.test(x.textContent));
+    if(sel) return /ru|рус/i.test((sel.value||'') + ' ' + (sel.options[sel.selectedIndex]?.text||''));
+    const lnk = document.querySelector('header a, nav a');
+    return lnk ? /[А-Яа-яЁё]{3,}/.test(lnk.textContent) : false;
+  };
   let activeTab = 'jobs', busy = false;
 
   const RU_MAP = [
@@ -25,7 +30,7 @@
     ['SALARY', 'ЗАРПЛАТА'],
     ['STATUS', 'СТАТУС'],
     ['ACTION', 'ДЕЙСТВИЕ'],
-    ['TITLE', 'ВАКАНСИЯ'],
+    ['TITLE', 'ВАКАНСИЯ'],['Title', 'Вакансия'],['Location', 'Город'],['Salary', 'Зарплата'],['Action', 'Действие'],['Candidate', 'Кандидат'],['Company', 'Компания'],['Status', 'Статус'],['City', 'Город'],
     ['CITY', 'ГОРОД'],
     ['JOB', 'ВАКАНСИЯ'],
     ['pending', 'ожидает'],
@@ -37,14 +42,18 @@
   ];
 
   function translateDir(root){
-    if(!root || !isRu()) return;
+    if(!root) return;
+    const ruMode = isRu();
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     let n;
     while(n = walk.nextNode()){
       if(n.parentElement && n.parentElement.closest('#dirTabBar')) continue;
       let t = n.nodeValue;
       if(!t || !t.trim()) continue;
-      for(const [en, ru] of RU_MAP){ if(t.includes(en)) t = t.split(en).join(ru); }
+      for(const [en, ru] of RU_MAP){
+        const from = ruMode ? en : ru, to = ruMode ? ru : en;
+        if(t.includes(from)) t = t.split(from).join(to);
+      }
       if(t !== n.nodeValue) n.nodeValue = t;
     }
   }
