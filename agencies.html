@@ -541,6 +541,40 @@ let lang = "en", pubFilter = "all";
 const tabState = {};
 let list = window.WM_AGENCIES ? window.WM_AGENCIES.getAll() : [];
 
+const FTR_PAIRS = [
+  ["GET IN TOUCH", "КОНТАКТЫ"],
+  ["PLATFORM", "ПЛАТФОРМА"],
+  ["SUPPORT", "ПОДДЕРЖКА"],
+  ["LEGAL", "ПРАВОВАЯ ИНФОРМАЦИЯ"],
+  ["Browse Workers", "Найти работников"],
+  ["Register as Worker", "Регистрация работника"],
+  ["For Employers", "Работодателям"],
+  ["Pricing", "Тарифы"],
+  ["Our Team", "Наша команда"],
+  ["Crypto Payments", "Крипто-оплата"],
+  ["Help Center", "Центр помощи"],
+  ["Verification", "Проверка"],
+  ["Migration Guide", "Гид по миграции"],
+  ["Contact Us", "Связаться с нами"],
+  ["Privacy Policy", "Политика конфиденциальности"],
+  ["Terms of Service", "Условия использования"],
+  ["Migration & Foreign Workforce Legal Clearance Partner", "Партнёр по легальному трудоустройству иностранных работников"],
+  ["Official Address: Moscow, Pererva Street, House 16, Room 16P", "Официальный адрес: Москва, ул. Перерва, д. 16, пом. 16П"]
+];
+
+function ruCardText(str){
+  return String(str || "")
+    .replace(/Partner Agency/g, "Партнёрское агентство")
+    .replace(/New Delhi/g, "Нью-Дели")
+    .replace(/Mumbai/g, "Мумбаи")
+    .replace(/Gujarat/g, "Гуджарат")
+    .replace(/India/g, "Индия")
+    .replace(/English/g, "Английский")
+    .replace(/Hindi/g, "Хинди")
+    .replace(/Russian/g, "Русский")
+    .replace(/MEA Verified/g, "Лицензия MEA подтверждена");
+}
+
 const NAV_TR = {
   ru: { nav_home:"Найти работников", nav_browse:"Кандидаты", nav_reg:"Регистрация", nav_emp:"Работодателям", nav_price:"Тарифы", nav_agencies:"Агентства", nav_team:"О нас", nav_crypto_hdr:"Крипто-оплата" },
   en: { nav_home:"Find Workers", nav_browse:"Browse Talent", nav_reg:"Register", nav_emp:"For Employers", nav_price:"Pricing", nav_agencies:"Agencies", nav_team:"Our Team", nav_crypto_hdr:"Crypto Pay" }
@@ -557,6 +591,14 @@ function applyLang(l){
   });
   document.querySelectorAll("[data-ru]").forEach(el => {
     el.textContent = el.getAttribute("data-" + lang);
+  });
+  document.querySelectorAll("footer a, footer h4, footer h5, footer p, footer span, footer div").forEach(el => {
+    if(el.children.length > 0) return;
+    const t = el.textContent.trim();
+    for(const [en, ru] of FTR_PAIRS){
+      if(lang === "ru" && t === en) { el.textContent = ru; break; }
+      if(lang === "en" && t === ru) { el.textContent = en; break; }
+    }
   });
   render();
 }
@@ -625,8 +667,8 @@ function render(){
         <div class="ov-grid">
           <div class="ov-item"><div class="ov-lbl">${ru?"Дата регистрации":"Reg. Date"}</div><div class="ov-val">${a.regDate}</div></div>
           <div class="ov-item"><div class="ov-lbl">${ru?"Офис и центр (м²)":"Office & Lab (㎡)"}</div><div class="ov-val">${a.areaM2} ${ru?"м²":"㎡"}</div></div>
-          <div class="ov-item"><div class="ov-lbl">${ru?"Языки":"Languages"}</div><div class="ov-val">${a.langs}</div></div>
-          <div class="ov-item"><div class="ov-lbl">${ru?"Гос. лицензия":"License"}</div><div class="ov-val">${a.license}</div></div>
+          <div class="ov-item"><div class="ov-lbl">${ru?"Языки":"Languages"}</div><div class="ov-val">${ru ? ruCardText(a.langs) : a.langs}</div></div>
+          <div class="ov-item"><div class="ov-lbl">${ru?"Гос. лицензия":"License"}</div><div class="ov-val">${ru ? ruCardText(a.license) : a.license}</div></div>
           <div class="ov-item"><div class="ov-lbl">${ru?"Специальности":"Trades"}</div><div class="ov-val">${ru?a.tradesRu:a.tradesEn}</div></div>
           <div class="ov-item"><div class="ov-lbl">${ru?"Всего направлено":"Total Placed"}</div><div class="ov-val">${a.placed}</div></div>
         </div>
@@ -641,7 +683,7 @@ function render(){
         <div class="ali-head">
           <div class="ali-brand">
             <div class="logo-box">${a.code}</div>
-            <div><div class="ali-title">${a.name}</div><div class="ali-sub">${a.location} · ${ru?"Контакты защищены через МИГРАСТАФФ":"Contacts protected via MIGRASTAFF"}</div></div>
+            <div><div class="ali-title">${ru ? ruCardText(a.name) : a.name}</div><div class="ali-sub">${ru ? ruCardText(a.location) : a.location} · ${ru?"Контакты защищены через МИГРАСТАФФ":"Contacts protected via MIGRASTAFF"}</div></div>
           </div>
           <span class="badge ${isVer?"badge-verified":"badge-pending"}">${isVer?(ru?"✅ Проверено МИГРАСТАФФ":"✅ Verified by MIGRASTAFF"):(ru?"⏳ На проверке":"⏳ Under Verification")}</span>
         </div>
