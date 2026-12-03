@@ -724,5 +724,41 @@ function render(){
 })();
 </script>
 <script src="angel-bot.js"></script>
+<script id="agMenuScript">
+
+(function(){
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  const desktopMenuPop = document.getElementById('desktopMenuPop');
+  function closeDesktopMenu(){
+    if(desktopMenuPop) desktopMenuPop.classList.remove('open');
+    if(hamburger) hamburger.setAttribute('aria-expanded', 'false');
+  }
+  if(hamburger && navLinks){
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(window.innerWidth <= 960){
+        closeDesktopMenu();
+        const isOpen = navLinks.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      } else {
+        navLinks.classList.remove('open');
+        const isOpen = desktopMenuPop ? desktopMenuPop.classList.toggle('open') : false;
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if(desktopMenuPop && desktopMenuPop.classList.contains('open') && !desktopMenuPop.contains(e.target) && (!hamburger || !hamburger.contains(e.target))){
+      closeDesktopMenu();
+    }
+    if(navLinks && navLinks.classList.contains('open') && !navLinks.contains(e.target) && (!hamburger || !hamburger.contains(e.target))){
+      navLinks.classList.remove('open');
+      if(hamburger) hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+</script>
 </body>
 </html>
