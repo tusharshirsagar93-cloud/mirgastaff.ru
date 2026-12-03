@@ -28,12 +28,17 @@
     }
 
     const ru = isRu();
+    if(window.renderMvdDocsCard) window.renderMvdDocsCard(dir, ru);
+    if(window.renderAgenciesDirCard) window.renderAgenciesDirCard(dir, ru);
+    cards = Array.from(dir.children).filter(el => el.tagName === 'DIV' && el.id !== 'dirTabBar' && el.textContent.trim().length > 20 && !/Authorize Director Email|Company Email Routing|director@company\.com/i.test(el.textContent));
     const defs = [
-      {id:'jobs',  lbl: ru ? '📢 Вакансии' : '📢 Jobs'},
-      {id:'apps',  lbl: ru ? '📋 Отклики' : '📋 Job Applications'},
-      {id:'emps',  lbl: ru ? '🏢 Работодатели' : '🏢 Employers'},
-      {id:'bl',    lbl: ru ? '🚫 Чёрный список' : '🚫 Blacklist'},
-      {id:'cands', lbl: ru ? '👥 Кандидаты' : '👥 Candidates'}
+      {id:'jobs',     lbl: ru ? '📢 Вакансии' : '📢 Jobs'},
+      {id:'apps',     lbl: ru ? '📋 Отклики' : '📋 Job Applications'},
+      {id:'emps',     lbl: ru ? '🏢 Работодатели' : '🏢 Employers'},
+      {id:'bl',       lbl: ru ? '🚫 Чёрный список' : '🚫 Blacklist'},
+      {id:'cands',    lbl: ru ? '👥 Кандидаты' : '👥 Candidates'},
+      {id:'mvd',      lbl: ru ? '📄 Документы РФ' : '📄 MVD Docs'},
+      {id:'agencies', lbl: ru ? '🏢 Агентства' : '🏢 Agencies'}
     ];
 
     let bar = document.getElementById('dirTabBar');
