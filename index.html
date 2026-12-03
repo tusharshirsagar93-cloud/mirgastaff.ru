@@ -903,7 +903,8 @@ footer ul a:hover .fic{color:#60a5fa}
         </div>
         <div class="frow">
           <div class="field"><label data-i18n="reg_passno">Passport / ID number</label><input id="rPassportNo" type="text" placeholder="e.g. P1234567" data-i18n-ph="reg_passno_ph" /></div>
-          <div class="field"><label><span data-i18n="reg_prof">Profession</span> <span class="req">*</span></label><select id="rProf" required><option value="">Select...</option></select></div>
+          <div class="field"><label><span data-i18n="reg_prof">Profession</span> <span class="req">*</span></label><select id="rProf" required><option value="">Select...</option></select>
+<input id="rProfOther" type="text" style="display:none;margin-top:8px;" placeholder="Enter your profession (e.g. Waiter, Tailor)" data-i18n-ph="reg_prof_other_ph"></div>
         </div>
         <div class="frow">
           <div class="field"><label><span data-i18n="reg_exp">Years of experience</span> <span class="req">*</span></label><input id="rExp" type="number" min="0" placeholder="e.g. 5" data-i18n-ph="reg_exp_ph" required /></div>
@@ -1488,7 +1489,7 @@ const PROFS = ['Welder','Cook','Driver','Nurse','Construction Worker','Electrici
 const PROF_RU = {
   'Welder':'Сварщик','Cook':'Повар','Driver':'Водитель','Nurse':'Медсестра / Медбрат',
   'Construction Worker':'Строитель','Electrician':'Электрик','Warehouse Worker':'Работник склада',
-  'Mason':'Каменщик','Housekeeper':'Горничная','Mechanic':'Механик','IT Support':'IT-поддержка','Farmer':'Фермер',
+  'Mason':'Каменщик','Housekeeper':'Горничная','Mechanic':'Механик','IT Support':'IT-поддержка','Farmer':'Фермер','Other':'Другое',
   'Construction':'Строительство','Warehouse':'Склад'
 };
 const SKILL_RU = {
@@ -1734,7 +1735,7 @@ const I18N={
     hero_eyebrow:'Cross-Border Employment Platform',
     hero_title:'Global talent, <span class="grad">Russian jobs</span>.<br/>Find your next worker — anywhere.',
     hero_sub:'Verified workers from 40+ countries post resumes & work photos. Employers in Russia search, filter, and hire directly.',
-    hero_search_ph:'Profession, e.g. Welder, Cook, Driver',all_countries:'All countries',all_opt:'All',select_opt:'Select...',
+    hero_search_ph:'Profession, e.g. Welder, Cook, Driver',all_countries:'All countries',all_opt:'All',reg_prof_other_ph:"Enter your profession (e.g. Waiter, Tailor)",select_opt:'Select...',
     search_btn:'Search',
     tag_welder:'Welder',tag_cook:'Cook',tag_driver:'Driver',tag_nurse:'Nurse',tag_const:'Construction',tag_elec:'Electrician',
     st_workers:'Verified Workers',st_countries:'Countries',st_emp:'Russian Employers',st_hires:'Successful Hires',
@@ -1891,7 +1892,7 @@ const I18N={
     hero_eyebrow:'Международная платформа занятости',
     hero_title:'Таланты мира, <span class="grad">работа в России</span>.<br/>Найдите нужного специалиста — где угодно.',
     hero_sub:'Проверенные рабочие из 40+ стран размещают резюме и фото работ. Работодатели России ищут, фильтруют и нанимают напрямую.',
-    hero_search_ph:'Профессия, напр. Сварщик, Повар, Водитель',all_countries:'Все страны',all_opt:'Все',select_opt:'Выберите...',
+    hero_search_ph:'Профессия, напр. Сварщик, Повар, Водитель',all_countries:'Все страны',all_opt:'Все',reg_prof_other_ph:"Укажите профессию (напр. Официант, Портной)",select_opt:'Выберите...',
     search_btn:'Найти',
     tag_welder:'Сварщик',tag_cook:'Повар',tag_driver:'Водитель',tag_nurse:'Медсестра',tag_const:'Строительство',tag_elec:'Электрик',
     st_workers:'Проверенных рабочих',st_countries:'Стран',st_emp:'Работодателей РФ',st_hires:'Успешных наймов',
@@ -2373,11 +2374,12 @@ function fillSelects(){
   initSearchableSelect($('rCountry'),{getPlaceholder:()=>curLang==='ru'?'Поиск страны...':'Search country...'});
   updateHeroCountryIcon();
   const pr=PROFS.map(p=>`<option value="${p}">${profName(p)}</option>`).join('');
+  if($('rProf')&&!$('rProf').dataset.otherWired){$('rProf').dataset.otherWired='1';$('rProf').addEventListener('change',()=>{const o=$('rProfOther');if(!o)return;const isO=$('rProf').value==='Other';o.style.display=isO?'block':'none';o.required=isO;if(isO)o.focus();});}
   ['fProf','rProf'].forEach(id=>{
     const s=$(id);if(!s)return;
     const prev=s.value;
     const defLabel=id==='rProf'?t('select_opt'):t('all_opt');
-    s.innerHTML=`<option value="">${defLabel}</option>`+pr;
+    s.innerHTML=`<option value="">${defLabel}</option>`+pr+(id==='rProf'?`<option value="Other">${curLang==='ru'?'Другое':'Other'}</option>`:'');
     s.value=prev;
   });
 }
@@ -2840,7 +2842,7 @@ $('regForm').addEventListener('submit',async e=>{
   const authState=window.MS_AUTH&&window.MS_AUTH.getState?window.MS_AUTH.getState():{};
   const reuseSignedInUid=!!(authState.user&&!authState.profile&&!authState.isDirector);
   const email=(cleanEmailInput($('rEmail').value)||credEmail||cleanEmailInput(authState.user&&authState.user.email)||'');
-  const surname=$('rSurname').value.trim(),firstName=$('rFirstName').value.trim(),countryCode=$('rCountry').value,prof=$('rProf').value,exp=$('rExp').value,skills=$('rSkills').value.trim();
+  const surname=$('rSurname').value.trim(),firstName=$('rFirstName').value.trim(),countryCode=$('rCountry').value,prof=($('rProf').value==='Other'?(($('rProfOther')&&$('rProfOther').value.trim())||'Other'):$('rProf').value),exp=$('rExp').value,skills=$('rSkills').value.trim();
 
   const authEmail=(credEmail||email||'').toLowerCase();
   if(!reuseSignedInUid){
