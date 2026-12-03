@@ -383,8 +383,8 @@
       <li class="nav-mobile-reg"><a href="index.html#register" data-i18n="nav_reg">Register</a></li>
       <li><a href="index.html#employers" data-i18n="nav_emp">For Employers</a></li>
       <li><a href="index.html#pricing" data-i18n="nav_price">Pricing</a></li>
-      <li class="nav-desktop-ext"><a href="agencies.html" class="active" data-i18n="nav_agencies">Agencies</a>
-      <a href="team.html" class="on" data-i18n="nav_team">Our Team</a></li>
+      <li class="nav-desktop-ext"><a href="agencies.html" class="on" data-i18n="nav_agencies">Agencies</a>
+      <a href="team.html" data-i18n="nav_team">Our Team</a></li>
       <li class="nav-desktop-ext"><a href="crypto.html" data-i18n="nav_crypto_hdr">Crypto Pay</a></li>
       <li class="nav-mobile-only"><a href="index.html#profile"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="nav_profile_login">Profile Login</span></a></li>
       <li class="nav-mobile-only"><a href="index.html#director"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="nav_director_login">Director Login</span></a></li>
@@ -401,7 +401,7 @@
       <li class="nav-mobile-only"><a href="/legal" data-i18n="hm_11">⚖️ Legal & Privacy</a></li>
     </ul>
     <nav class="header-quick" aria-label="Featured Pages">
-      <a href="team.html" class="on" data-i18n="nav_team">Our Team</a>
+      <a href="team.html" data-i18n="nav_team">Our Team</a>
       <a href="crypto.html" data-i18n="nav_crypto_hdr">Crypto Pay</a>
     </nav>
     <div class="nav-cta">
@@ -538,30 +538,29 @@
 <script src="agencies-data.js"></script>
 <script>
 let lang = "en", pubFilter = "all";
-function detectHeaderLang(){
-  const sel = document.querySelector("header select, nav select");
-  if(!sel) return "en";
-  const v = (sel.value || "").toLowerCase();
-  const txt = (sel.options[sel.selectedIndex]?.textContent || "").toLowerCase();
-  return (v.includes("ru") || txt.includes("рус") || txt.includes("ru")) ? "ru" : "en";
-}
-function applyLang(l){
-  lang = l;
-  document.querySelectorAll("[data-ru]").forEach(el => { el.textContent = el.getAttribute("data-"+lang); });
-  (function(){
-  const sel = document.querySelector("header select, nav select");
-  if(sel){ sel.addEventListener("change", () => applyLang(detectHeaderLang())); }
-  applyLang(detectHeaderLang());
-})();
-}
 const tabState = {};
-let list = window.WM_AGENCIES.getAll();
+let list = window.WM_AGENCIES ? window.WM_AGENCIES.getAll() : [];
 
-function toggleLang(){
-  lang = lang === "ru" ? "en" : "ru";
-  document.querySelectorAll("[data-ru]").forEach(el => { el.textContent = el.getAttribute("data-"+lang); });
+const NAV_TR = {
+  ru: { nav_home:"Найти работников", nav_browse:"Кандидаты", nav_reg:"Регистрация", nav_emp:"Работодателям", nav_price:"Тарифы", nav_agencies:"Агентства", nav_team:"О нас", nav_crypto_hdr:"Крипто-оплата" },
+  en: { nav_home:"Find Workers", nav_browse:"Browse Talent", nav_reg:"Register", nav_emp:"For Employers", nav_price:"Pricing", nav_agencies:"Agencies", nav_team:"Our Team", nav_crypto_hdr:"Crypto Pay" }
+};
+
+function applyLang(l){
+  lang = (l === "ru") ? "ru" : "en";
+  try { localStorage.setItem("ms_lang", lang); localStorage.setItem("lang", lang); } catch(_){}
+  const sel = document.getElementById("langSelect");
+  if(sel && sel.value !== lang) sel.value = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if(NAV_TR[lang][k]) el.textContent = NAV_TR[lang][k];
+  });
+  document.querySelectorAll("[data-ru]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + lang);
+  });
   render();
 }
+
 function setFilter(f, btn){
   pubFilter = f;
   btn.parentElement.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -579,7 +578,7 @@ function submitAgency(){
   const tr = document.getElementById("aTrades").value.trim() || "Welders";
   const cStr = document.getElementById("aCountries").value.trim();
   const countries = cStr ? cStr.split(",").map(p => {
-    const [k, v] = p.split(":").map(s => (s||"").trim());
+    const [k, v] = p.split(":").map(x => (x||"").trim());
     return { nameRu: k || "Страна", nameEn: k || "Country", count: parseInt(v,10) || 0 };
   }) : [];
   const nextNum = String(list.length + 1).padStart(2, "0");
@@ -603,7 +602,7 @@ function submitAgency(){
     officeProofRu: document.getElementById("aMedia").value.trim() ? "📹 Видео/фото загружены (на проверке)" : "⏳ Ожидается видео офиса и центра",
     officeProofEn: document.getElementById("aMedia").value.trim() ? "📹 Media submitted (under review)" : "⏳ Awaiting office video"
   });
-  window.WM_AGENCIES.saveAll(list);
+  if(window.WM_AGENCIES) window.WM_AGENCIES.saveAll(list);
   closeModal("applyModal");
   render();
 }
@@ -625,7 +624,7 @@ function render(){
       body = `
         <div class="ov-grid">
           <div class="ov-item"><div class="ov-lbl">${ru?"Дата регистрации":"Reg. Date"}</div><div class="ov-val">${a.regDate}</div></div>
-          <div class="ov-item"><div class="ov-lbl">${ru?"Офис и центр (м²)":"Office & Lab (㎡)"}</div><div class="ov-val">${a.areaM2} м²</div></div>
+          <div class="ov-item"><div class="ov-lbl">${ru?"Офис и центр (м²)":"Office & Lab (㎡)"}</div><div class="ov-val">${a.areaM2} ${ru?"м²":"㎡"}</div></div>
           <div class="ov-item"><div class="ov-lbl">${ru?"Языки":"Languages"}</div><div class="ov-val">${a.langs}</div></div>
           <div class="ov-item"><div class="ov-lbl">${ru?"Гос. лицензия":"License"}</div><div class="ov-val">${a.license}</div></div>
           <div class="ov-item"><div class="ov-lbl">${ru?"Специальности":"Trades"}</div><div class="ov-val">${ru?a.tradesRu:a.tradesEn}</div></div>
@@ -666,7 +665,21 @@ function render(){
       </div>`;
   }).join("");
 }
-render();
+
+(function(){
+  const sel = document.getElementById("langSelect");
+  let initLang = "en";
+  try {
+    const saved = localStorage.getItem("ms_lang") || localStorage.getItem("lang");
+    if(saved === "ru" || saved === "en") initLang = saved;
+    else if(sel && sel.value === "ru") initLang = "ru";
+  } catch(_){}
+  if(sel){
+    sel.value = initLang;
+    sel.addEventListener("change", () => applyLang(sel.value));
+  }
+  applyLang(initLang);
+})();
 </script>
 <script src="angel-bot.js"></script>
 </body>
