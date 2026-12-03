@@ -383,7 +383,8 @@
       <li class="nav-mobile-reg"><a href="index.html#register" data-i18n="nav_reg">Register</a></li>
       <li><a href="index.html#employers" data-i18n="nav_emp">For Employers</a></li>
       <li><a href="index.html#pricing" data-i18n="nav_price">Pricing</a></li>
-      <li class="nav-desktop-ext"><a href="agencies.html" style="color:#1d4ed8;font-weight:700;">Agencies</a><a href="team.html" class="on" data-i18n="nav_team">Our Team</a></li>
+      <li class="nav-desktop-ext"><a href="agencies.html" class="active" data-i18n="nav_agencies">Agencies</a>
+      <a href="team.html" class="on" data-i18n="nav_team">Our Team</a></li>
       <li class="nav-desktop-ext"><a href="crypto.html" data-i18n="nav_crypto_hdr">Crypto Pay</a></li>
       <li class="nav-mobile-only"><a href="index.html#profile"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="nav_profile_login">Profile Login</span></a></li>
       <li class="nav-mobile-only"><a href="index.html#director"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="nav_director_login">Director Login</span></a></li>
@@ -400,7 +401,7 @@
       <li class="nav-mobile-only"><a href="/legal" data-i18n="hm_11">⚖️ Legal & Privacy</a></li>
     </ul>
     <nav class="header-quick" aria-label="Featured Pages">
-      <a href="agencies.html" style="color:#1d4ed8;font-weight:700;">Agencies</a><a href="team.html" class="on" data-i18n="nav_team">Our Team</a>
+      <a href="team.html" class="on" data-i18n="nav_team">Our Team</a>
       <a href="crypto.html" data-i18n="nav_crypto_hdr">Crypto Pay</a>
     </nav>
     <div class="nav-cta">
@@ -444,7 +445,6 @@
     <button class="btn-primary" onclick="openModal('applyModal')" data-ru="+ Подать заявку агентства" data-en="+ Register Agency">+ Подать заявку агентства</button>
   </div>
 
-  <div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button class="filter-btn" onclick="toggleLang()">RU ⇄ EN</button></div>
   <div class="filters">
     <div class="tab-group">
       <button class="filter-btn active" onclick="setFilter('all',this)" id="fAll">Все</button>
@@ -537,7 +537,23 @@
 
 <script src="agencies-data.js"></script>
 <script>
-let lang = "ru", pubFilter = "all";
+let lang = "en", pubFilter = "all";
+function detectHeaderLang(){
+  const sel = document.querySelector("header select, nav select");
+  if(!sel) return "en";
+  const v = (sel.value || "").toLowerCase();
+  const txt = (sel.options[sel.selectedIndex]?.textContent || "").toLowerCase();
+  return (v.includes("ru") || txt.includes("рус") || txt.includes("ru")) ? "ru" : "en";
+}
+function applyLang(l){
+  lang = l;
+  document.querySelectorAll("[data-ru]").forEach(el => { el.textContent = el.getAttribute("data-"+lang); });
+  (function(){
+  const sel = document.querySelector("header select, nav select");
+  if(sel){ sel.addEventListener("change", () => applyLang(detectHeaderLang())); }
+  applyLang(detectHeaderLang());
+})();
+}
 const tabState = {};
 let list = window.WM_AGENCIES.getAll();
 
