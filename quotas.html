@@ -287,6 +287,46 @@
     header.ms-exact-hdr .nav-links{display:none}
   }
 </style>
+<style id="msDirectorQuotasCss">
+  #directorQuotasMgr{display:none;max-width:1160px;margin:24px auto 40px;padding:0 20px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+  #directorQuotasMgr.open{display:block}
+  .dq-banner{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);margin-bottom:18px}
+  .dq-banner h2{font-family:'Sora','Inter',sans-serif;font-size:20px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .dq-banner p{font-size:13px;color:#cbd5e1;margin:0}
+  .dq-b-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .dq-btn{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+  .dq-btn-light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)}
+  .dq-btn-light:hover{background:rgba(255,255,255,.22)}
+  .dq-btn-primary{background:#1a73e8;color:#fff}
+  .dq-btn-primary:hover{background:#185abc}
+  .dq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid #dadce0;padding-bottom:12px}
+  .dq-tab{padding:8px 15px;border-radius:10px;border:1px solid #dadce0;background:#fff;color:#3c4043;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+  .dq-tab.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
+  .dq-panel{display:none}
+  .dq-panel.active{display:block}
+  .dq-card{background:#fff;border:1px solid #dadce0;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .dq-filters{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:10px;margin-bottom:14px}
+  .dq-filters select,.dq-filters input{height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font-size:13.5px;font-family:inherit;background:#fff;color:#202124}
+  .dq-org{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .dq-org-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .dq-org-name{font-size:15px;font-weight:800;color:#0f172a}
+  .dq-org-w{background:#e8f0fe;color:#1a73e8;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .dq-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;background:#f8fafc;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:8px}
+  .dq-meta b{color:#475569;display:block;font-size:11px;text-transform:uppercase;margin-bottom:2px}
+  .dq-copy{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;color:#1a73e8;cursor:pointer;margin-left:6px}
+  .dq-pos-list{display:flex;flex-wrap:wrap;gap:6px}
+  .dq-pos-chip{background:#f1f5f9;color:#334155;font-size:12px;padding:4px 9px;border-radius:8px}
+  .dq-table{width:100%;border-collapse:collapse;font-size:13px}
+  .dq-table th,.dq-table td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0}
+  .dq-table th{background:#f8fafc;font-size:11.5px;text-transform:uppercase;color:#64748b}
+  .dq-grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 16px}
+  .dq-grid-form label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px}
+  .dq-grid-form input,.dq-grid-form select{width:100%;height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 10px;font-size:13.5px}
+  .dq-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .dq-badge-green{background:#dcfce7;color:#15803d}
+  .dq-badge-amber{background:#fef3c7;color:#b45309}
+  @media (max-width:780px){ .dq-filters{grid-template-columns:1fr} }
+</style>
 </head>
 <body>
 <div id="msSharedPromoBar" style="display:none;background:linear-gradient(90deg,#fef3c7,#fde68a);border-bottom:1.5px solid #f59e0b;color:#92400e;padding:8px 16px;text-align:center;font-size:13px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
@@ -395,6 +435,91 @@
     </div>
   </div>
 </header>
+  <!-- 👑 DIRECTOR QUOTAS MANAGER (Opens ONLY via quotas.html#director) -->
+  <section id="directorQuotasMgr" aria-label="Director Quotas Manager">
+    <div class="dq-banner">
+      <div>
+        <h2>👑 Director Quotas Manager</h2>
+        <p id="dqSummarySub">Full unblurred 106-country database (3,325 organizations • 264,302 workers), pricing &amp; countdown timer, unlock orders, and Hiring Support leads.</p>
+      </div>
+      <div class="dq-b-actions">
+        <a href="index.html#director" class="dq-btn dq-btn-light">← Back to Director Panel</a>
+        <button type="button" class="dq-btn dq-btn-primary" onclick="window.msExitDirectorQuotas()">Customer View</button>
+      </div>
+    </div>
+
+    <div class="dq-tabs">
+      <button type="button" class="dq-tab active" data-dqtab="db" onclick="window.msDqTab('db')">👑 Full Database (Unblurred)</button>
+      <button type="button" class="dq-tab" data-dqtab="pricing" onclick="window.msDqTab('pricing')">💳 Pricing &amp; Countdown Timer</button>
+      <button type="button" class="dq-tab" data-dqtab="orders" onclick="window.msDqTab('orders')">🔓 Unlock Orders (<span id="dqOrdersCnt">0</span>)</button>
+      <button type="button" class="dq-tab" data-dqtab="leads" onclick="window.msDqTab('leads')">⚖️ Hiring Support Leads (<span id="dqLeadsCnt">0</span>)</button>
+    </div>
+
+    <!-- TAB 1: FULL UNBLURRED 106-COUNTRY DATABASE -->
+    <div class="dq-panel active" id="dqPanel_db">
+      <div class="dq-card">
+        <div class="dq-filters">
+          <select id="dqCountrySel" onchange="window.msDqRenderDb(true)"></select>
+          <select id="dqSpecSel" onchange="window.msDqRenderDb(true)"></select>
+          <input id="dqSearchInp" type="text" placeholder="Search Organization Name, INN, Address, Region, Profession..." oninput="window.msDqRenderDb(true)" />
+        </div>
+        <div id="dqDbStats" style="font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:10px;"></div>
+        <div id="dqDbList"></div>
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" id="dqLoadMoreBtn" class="dq-btn dq-btn-primary" style="display:none" onclick="window.msDqLoadMore()">Load More Organizations</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PRICING & COUNTDOWN DISCOUNT TIMER -->
+    <div class="dq-panel" id="dqPanel_pricing">
+      <div class="dq-card">
+        <h3 style="font-size:16px;font-weight:800;margin:0 0 4px;">Specialty Pack Price &amp; Time-Limited Discount Timer</h3>
+        <p style="font-size:13px;color:#64748b;margin:0 0 12px;">Changes sync immediately with the Homepage Step 1 banner and Quotas page.</p>
+        <div class="dq-grid-form">
+          <div><label>Standard Price (₽)</label><input type="number" id="dqmBaseRub" value="2500" /></div>
+          <div><label>Standard Price (USDT)</label><input type="number" id="dqmBaseUsdt" value="25" /></div>
+          <div><label>Countdown Discount Timer</label><select id="dqmEnabled"><option value="0">OFF (Standard Price)</option><option value="1">ON (Promo Active)</option></select></div>
+          <div><label>Promo Price (₽)</label><input type="number" id="dqmPromoRub" value="1900" /></div>
+          <div><label>Promo Price (USDT)</label><input type="number" id="dqmPromoUsdt" value="19" /></div>
+          <div><label>Timer Duration (Hours)</label><input type="number" id="dqmHours" value="12" min="1" max="168" /></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="dq-btn dq-btn-primary" onclick="window.msDqSavePricing()">Save Pricing &amp; Timer</button>
+          <span id="dqmSaveMsg" style="font-size:13px;font-weight:700;color:#16a34a;"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: UNLOCK ORDERS -->
+    <div class="dq-panel" id="dqPanel_orders">
+      <div class="dq-card" style="overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:16px;font-weight:800;margin:0;">Specialty Pack &amp; Archive Unlock Orders</h3>
+          <button type="button" class="dq-btn" style="background:#f1f5f9;color:#334155;" onclick="window.msDqRenderOrders()">↻ Refresh</button>
+        </div>
+        <table class="dq-table">
+          <thead><tr><th>Date</th><th>Country</th><th>Specialty / Pack</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="dqOrdersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: HIRING SUPPORT LEADS -->
+    <div class="dq-panel" id="dqPanel_leads">
+      <div class="dq-card" style="overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:16px;font-weight:800;margin:0;">Hiring Support &amp; Legal Assistance Leads</h3>
+          <button type="button" class="dq-btn" style="background:#f1f5f9;color:#334155;" onclick="window.msDqRenderLeads()">↻ Refresh</button>
+        </div>
+        <table class="dq-table">
+          <thead><tr><th>Date</th><th>Candidate</th><th>Contact</th><th>Organization / Pack</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="dqLeadsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 
   <!-- Hero: Первая сводная -->
   <section id="top" class="hero">
@@ -1235,11 +1360,13 @@
       if (state.payTarget === 'archive') {
         closePayModal();
         showToast(state.lang === 'ru' ? '✓ Оплата Архива (2 500 ₽ / 25 USDT) принята (Демо).' : '✓ Archive pack unlocked for 2,500 ₽ / 25 USDT (Demo).');
+        try{var arr=JSON.parse(localStorage.getItem('ms_quota_orders_v1')||'[]');arr.unshift({id:Date.now(),ts:new Date().toLocaleString(),country:(DATA.countries.find(x=>x.id===state.country)||{}).en||state.country,spec:'Paid Archive (2024-2025)',amount:'2 500 ₽ / 25 USDT',status:'Unlocked'});localStorage.setItem('ms_quota_orders_v1',JSON.stringify(arr));}catch(e){}
       } else {
         state.unlocked.add(currentPackKey());
         closePayModal();
         render();
         showToast(state.lang === 'ru' ? '✓ Пакет открыт внутри кабинета (2 500 ₽ / 25 USDT).' : '✓ Specialty pack unlocked in account (2,500 ₽ / 25 USDT).');
+        try{var arr=JSON.parse(localStorage.getItem('ms_quota_orders_v1')||'[]');arr.unshift({id:Date.now(),ts:new Date().toLocaleString(),country:(DATA.countries.find(x=>x.id===state.country)||{}).en||state.country,spec:catName(state.category),amount:'2 500 ₽ / 25 USDT',status:'Unlocked'});localStorage.setItem('ms_quota_orders_v1',JSON.stringify(arr));}catch(e){}
       }
     });
 
@@ -1249,6 +1376,15 @@
     document.getElementById('btnCloseSupModal').addEventListener('click', closeSupportModal);
     document.getElementById('supportForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      try {
+        var orgVal = (document.getElementById('supInputOrg')||{}).value || '';
+        var inputs = Array.from(document.getElementById('supportForm').querySelectorAll('input:not([readonly])'));
+        var nameVal = (inputs[0] && inputs[0].value) || 'Candidate';
+        var contactVal = (inputs[1] && inputs[1].value) || '—';
+        var leads = JSON.parse(localStorage.getItem('ms_support_leads_v1') || '[]');
+        leads.unshift({ id: Date.now(), ts: new Date().toLocaleString(), name: nameVal, contact: contactVal, org: orgVal, status: 'New' });
+        localStorage.setItem('ms_support_leads_v1', JSON.stringify(leads));
+      } catch(err) {}
       closeSupportModal();
       document.getElementById('supportForm').reset();
       showToast(state.lang === 'ru' ? '✓ Заявка на «Сопровождение найма» принята.' : '✓ Hiring Support request submitted.');
@@ -1275,6 +1411,212 @@ document.addEventListener('click', function(e){
     pop.classList.remove('open');
   }
 });
+</script>
+
+
+<script id="msDirectorQuotasJs">
+(function(){
+  var dqLimit = 25;
+  var dqFiltered = [];
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function initDirectorSelects() {
+    var cSel = document.getElementById('dqCountrySel');
+    var sSel = document.getElementById('dqSpecSel');
+    if (!cSel || !sSel || cSel.options.length > 0) return;
+    if (typeof DATA === 'undefined' || !DATA.countries) return;
+    cSel.innerHTML = DATA.countries.map(function(c){
+      return '<option value="' + esc(c.id) + '">' + esc((c.flag||'') + ' ' + c.en + ' / ' + c.ru + ' (' + Number(c.o||0).toLocaleString() + ' orgs • ' + Number(c.w||0).toLocaleString() + ' workers)') + '</option>';
+    }).join('');
+    // Default to India (356) if present
+    if (DATA.countries.some(function(c){ return c.id === '356'; })) cSel.value = '356';
+
+    var specOpts = '<option value="all">All Specialties</option>';
+    Object.keys(DATA.catMeta || {}).forEach(function(k){
+      var m = DATA.catMeta[k];
+      specOpts += '<option value="' + esc(k) + '">' + esc(m[1] + ' / ' + m[0]) + '</option>';
+    });
+    sSel.innerHTML = specOpts;
+  }
+
+  window.msDqRenderDb = function(resetLimit) {
+    if (resetLimit) dqLimit = 25;
+    if (typeof DATA === 'undefined') return;
+    var cId = (document.getElementById('dqCountrySel')||{}).value;
+    var spec = (document.getElementById('dqSpecSel')||{}).value || 'all';
+    var qStr = ((document.getElementById('dqSearchInp')||{}).value || '').trim().toLowerCase();
+    var c = DATA.countries.find(function(x){ return x.id === cId; }) || DATA.countries[0];
+    var list = (c && c.orgs) ? c.orgs : [];
+    dqFiltered = list.filter(function(o){
+      if (spec !== 'all') {
+        var hasSpec = (o.p || []).some(function(p){ return p[1] === spec; });
+        if (!hasSpec) return false;
+      }
+      if (qStr) {
+        var hay = ((o.n||'') + ' ' + (o.i||'') + ' ' + (o.a||'') + ' ' + (o.r||[]).join(' ') + ' ' + (o.p||[]).map(function(p){return p[0]+' '+p[2];}).join(' ')).toLowerCase();
+        if (hay.indexOf(qStr) === -1) return false;
+      }
+      return true;
+    });
+
+    var statsEl = document.getElementById('dqDbStats');
+    if (statsEl) {
+      statsEl.textContent = (c.flag||'') + ' ' + c.en + ': Showing ' + Math.min(dqLimit, dqFiltered.length) + ' of ' + dqFiltered.length + ' unblurred organizations (Full Name, INN & Legal Address visible)';
+    }
+    var box = document.getElementById('dqDbList');
+    if (!box) return;
+    if (!dqFiltered.length) {
+      box.innerHTML = '<div style="padding:24px;text-align:center;color:#64748b;">No organizations match this filter.</div>';
+      document.getElementById('dqLoadMoreBtn').style.display = 'none';
+      return;
+    }
+    box.innerHTML = dqFiltered.slice(0, dqLimit).map(function(o, idx){
+      var posHtml = (o.p||[]).slice(0, 8).map(function(p){
+        return '<span class="dq-pos-chip"><b>' + esc(p[0]) + '</b> · ' + esc(p[2]) + ' (' + esc(p[4]) + ')</span>';
+      }).join('');
+      var innVal = o.i || '—';
+      return '<div class="dq-org">' +
+        '<div class="dq-org-top">' +
+          '<div class="dq-org-name">#' + (idx+1) + ' ' + esc(o.n) + '</div>' +
+          '<div class="dq-org-w">' + Number(o.w||0).toLocaleString() + ' workers</div>' +
+        '</div>' +
+        '<div class="dq-meta">' +
+          '<div><b>INN</b><span style="font-family:monospace;font-weight:700;">' + esc(innVal) + '</span>' +
+            '<button type="button" class="dq-copy" data-inn="' + esc(innVal) + '" onclick="window.msDqCopyInn(this)">Copy</button></div>' +
+          '<div><b>Regions</b>' + esc((o.r||[]).join(', ')) + '</div>' +
+          '<div><b>Legal Address</b>' + esc(o.a || '—') + '</div>' +
+        '</div>' +
+        '<div class="dq-pos-list">' + posHtml + '</div>' +
+      '</div>';
+    }).join('');
+    document.getElementById('dqLoadMoreBtn').style.display = dqFiltered.length > dqLimit ? 'inline-flex' : 'none';
+  };
+
+  window.msDqCopyInn = function(btn) {
+    var val = btn.getAttribute('data-inn') || '';
+    if (navigator.clipboard && val) navigator.clipboard.writeText(val);
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = 'Copy'; }, 1200);
+  };
+  window.msDqLoadMore = function() {
+    dqLimit += 30;
+    window.msDqRenderDb(false);
+  };
+
+  window.msDqRenderPricing = function() {
+    try {
+      var cfg = JSON.parse(localStorage.getItem('ms_quota_promo_v1') || '{}');
+      document.getElementById('dqmBaseRub').value = cfg.baseRub || 2500;
+      document.getElementById('dqmBaseUsdt').value = cfg.baseUsdt || 25;
+      document.getElementById('dqmEnabled').value = (cfg.enabled && cfg.endsAt > Date.now()) ? '1' : '0';
+      document.getElementById('dqmPromoRub').value = cfg.promoRub || 1900;
+      document.getElementById('dqmPromoUsdt').value = cfg.promoUsdt || 19;
+    } catch(e) {}
+  };
+
+  window.msDqSavePricing = function() {
+    var baseRub = Number(document.getElementById('dqmBaseRub').value) || 2500;
+    var baseUsdt = Number(document.getElementById('dqmBaseUsdt').value) || 25;
+    var enabled = document.getElementById('dqmEnabled').value === '1';
+    var promoRub = Number(document.getElementById('dqmPromoRub').value) || 1900;
+    var promoUsdt = Number(document.getElementById('dqmPromoUsdt').value) || 19;
+    var hours = Math.max(1, Number(document.getElementById('dqmHours').value) || 12);
+    var cfg = { enabled: enabled, baseRub: baseRub, baseUsdt: baseUsdt, promoRub: promoRub, promoUsdt: promoUsdt, endsAt: enabled ? (Date.now() + hours * 3600 * 1000) : 0 };
+    try { localStorage.setItem('ms_quota_promo_v1', JSON.stringify(cfg)); } catch(e) {}
+    var msg = document.getElementById('dqmSaveMsg');
+    if (msg) {
+      msg.textContent = enabled ? '✓ Saved! Promo countdown active for ' + hours + 'h (' + promoRub + ' ₽ / ' + promoUsdt + ' USDT)' : '✓ Saved! Standard price ' + baseRub + ' ₽ / ' + baseUsdt + ' USDT active';
+      setTimeout(function(){ msg.textContent = ''; }, 4000);
+    }
+  };
+
+  window.msDqRenderOrders = function() {
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem('ms_quota_orders_v1') || '[]'); } catch(e) {}
+    document.getElementById('dqOrdersCnt').textContent = arr.length;
+    var tb = document.getElementById('dqOrdersBody');
+    if (!tb) return;
+    if (!arr.length) {
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">No unlock orders yet. Orders appear here automatically when a candidate unlocks a specialty pack or Paid Archive.</td></tr>';
+      return;
+    }
+    tb.innerHTML = arr.map(function(o, i){
+      var cls = o.status === 'Unlocked' ? 'dq-badge-green' : 'dq-badge-amber';
+      return '<tr><td>' + esc(o.ts) + '</td><td>' + esc(o.country) + '</td><td><b>' + esc(o.spec) + '</b></td><td>' + esc(o.amount) + '</td><td><span class="dq-badge ' + cls + '">' + esc(o.status) + '</span></td><td><button type="button" class="dq-copy" onclick="window.msDqToggleOrder(' + i + ')">Toggle Status</button></td></tr>';
+    }).join('');
+  };
+
+  window.msDqToggleOrder = function(idx) {
+    try {
+      var arr = JSON.parse(localStorage.getItem('ms_quota_orders_v1') || '[]');
+      if (arr[idx]) {
+        arr[idx].status = arr[idx].status === 'Unlocked' ? 'Pending' : 'Unlocked';
+        localStorage.setItem('ms_quota_orders_v1', JSON.stringify(arr));
+        window.msDqRenderOrders();
+      }
+    } catch(e) {}
+  };
+
+  window.msDqRenderLeads = function() {
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem('ms_support_leads_v1') || '[]'); } catch(e) {}
+    document.getElementById('dqLeadsCnt').textContent = arr.length;
+    var tb = document.getElementById('dqLeadsBody');
+    if (!tb) return;
+    if (!arr.length) {
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">No Hiring Support leads yet. Requests submitted from "Request Hiring Support" appear here automatically.</td></tr>';
+      return;
+    }
+    tb.innerHTML = arr.map(function(l, i){
+      var cls = l.status === 'Contacted' ? 'dq-badge-green' : 'dq-badge-amber';
+      return '<tr><td>' + esc(l.ts) + '</td><td><b>' + esc(l.name) + '</b></td><td>' + esc(l.contact) + '</td><td>' + esc(l.org) + '</td><td><span class="dq-badge ' + cls + '">' + esc(l.status) + '</span></td><td><button type="button" class="dq-copy" onclick="window.msDqToggleLead(' + i + ')">Mark ' + (l.status==='Contacted'?'New':'Contacted') + '</button></td></tr>';
+    }).join('');
+  };
+
+  window.msDqToggleLead = function(idx) {
+    try {
+      var arr = JSON.parse(localStorage.getItem('ms_support_leads_v1') || '[]');
+      if (arr[idx]) {
+        arr[idx].status = arr[idx].status === 'Contacted' ? 'New' : 'Contacted';
+        localStorage.setItem('ms_support_leads_v1', JSON.stringify(arr));
+        window.msDqRenderLeads();
+      }
+    } catch(e) {}
+  };
+
+  window.msDqTab = function(tab) {
+    document.querySelectorAll('.dq-tab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-dqtab') === tab); });
+    document.querySelectorAll('.dq-panel').forEach(function(p){ p.classList.toggle('active', p.id === 'dqPanel_' + tab); });
+    if (tab === 'db') window.msDqRenderDb(false);
+    if (tab === 'pricing') window.msDqRenderPricing();
+    if (tab === 'orders') window.msDqRenderOrders();
+    if (tab === 'leads') window.msDqRenderLeads();
+  };
+
+  window.msExitDirectorQuotas = function() {
+    window.location.hash = '';
+    checkDirectorHash();
+  };
+
+  function checkDirectorHash() {
+    var isDir = window.location.hash === '#director';
+    var mgr = document.getElementById('directorQuotasMgr');
+    var mainEl = document.querySelector('main');
+    if (mgr) mgr.classList.toggle('open', isDir);
+    if (mainEl) mainEl.style.display = isDir ? 'none' : '';
+    if (isDir) {
+      initDirectorSelects();
+      window.msDqRenderDb(true);
+      window.msDqRenderPricing();
+      window.msDqRenderOrders();
+      window.msDqRenderLeads();
+    }
+  }
+
+  window.addEventListener('hashchange', checkDirectorHash);
+  checkDirectorHash();
+})();
 </script>
 
 </body>
