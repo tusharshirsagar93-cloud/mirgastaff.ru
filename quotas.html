@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MigraStaff — База квот РФ 2026 (106 стран • 2 500 ₽ / 25 USDT)</title>
+  <title>MigraStaff — Official Russian Work Quotas (106 Countries • 2 500 ₽ / 25 USDT)</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -238,7 +238,7 @@
 
 
   <!-- Compact Control Bar -->
-  <div class="review-bar">
+  <div class="review-bar" style="display:none !important;">
     <div class="container review-inner">
       <div style="display:flex;align-items:center;gap:8px;">
         <span class="review-badge" id="badgePreview">Финальная версия • 106 стран • 2 500 ₽ / 25 USDT</span>
@@ -257,7 +257,7 @@
   <!-- MigraStaff Header -->
   <header>
     <div class="container nav-bar">
-      <a href="#top" class="logo">
+      <a href="index.html" class="logo">
         <div class="logo-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
@@ -609,7 +609,7 @@
         footerNote: "База квот (106 стран) • 2 500 ₽ / 25 USDT за пакет"
       },
       en: {
-        badgePreview: "Production Ready • 106 Countries • 1,500 ₽ / 25 USDT",
+        badgePreview: "Production Ready • 106 Countries • 2,500 ₽ / 25 USDT",
         previewHint: "Option 2 • Paid Archive • Anti-Leak (No Export)",
         stepGuest: "Step 1: Before Signup",
         stepUser: "Step 2: After Signup",
@@ -623,13 +623,13 @@
         hdrSupport: "Support",
         heroBadge: "Ministry of Labor Order № 413 (10.09.2026) • All 106 Countries",
         heroTitleHtml: 'Official Quotas in Russia — <span class="grad">3,325 Organizations Hiring</span>',
-        heroDesc: "Register to view quota statistics for your nationality and profession, and unlock specialty packs inside your account for 1,500 ₽ / 25 USDT.",
+        heroDesc: "Register to view quota statistics for your nationality and profession, and unlock specialty packs inside your account for 2,500 ₽ / 25 USDT.",
         sumOrgsLbl: "companies in Russia received quotas",
         sumOrgsSub: "Official organizations across 78 Russian regions",
         sumWorkersLbl: "workers will come to Russia for jobs",
         sumWorkersSub: "Approved quotas across 106 nationalities",
         sumProfsLbl: "professions in the database",
-        sumProfsSub: "1 specialty pack — 1,500 ₽ / 25 USDT",
+        sumProfsSub: "1 specialty pack — 2,500 ₽ / 25 USDT",
         regEyebrow: "Step 1 • Free Registration",
         regTitle: "See quota statistics for your country and profession",
         regSub: "Select your nationality (all 106 countries available) and specialty to unlock personalized statistics and organization packs.",
@@ -641,7 +641,7 @@
         pOrgsLbl: "organizations received quotas",
         pSpecOrgsLbl: (specName) => `companies for "${specName}"`,
         pRegionsLbl: "Russian regions ready to hire",
-        secPacksTitle: "Organization Packs by Specialty (1,500 ₽ / 25 USDT)",
+        secPacksTitle: "Organization Packs by Specialty (2,500 ₽ / 25 USDT)",
         secPacksSub: "Access unlocks strictly one specialty pack at a time inside your account (anti-leak protection).",
         distFilterLabel: "Filter by Russian Region (Federal Districts):",
         allDists: "All Russian Regions",
@@ -651,24 +651,24 @@
         workersUnit: "workers",
         termUnit: "mo.",
         showingCount: (shown, total, isOpen) => isOpen ? `Showing: ${shown} of ${total} companies` : `Preview: ${shown} of ${total} companies (details locked)`,
-        unlockPack: "🔓 Unlock Pack — 1,500 ₽ / 25 USDT",
+        unlockPack: "🔓 Unlock Pack — 2,500 ₽ / 25 USDT",
         unlockedPack: "✓ Pack Unlocked",
         copyInn: "Copy INN",
         innCopied: (inn) => `INN ${inn} copied`,
         btnSupportCard: "Hiring Support",
         paywallTitle: "Organization names, INNs & addresses are locked",
-        paywallDesc: (cName, specName, cnt) => `Before payment only regions, professions, and quota counts are shown (${cName} • ${specName}). Unlock full details for all ${cnt} companies for 1,500 ₽ / 25 USDT.`,
+        paywallDesc: (cName, specName, cnt) => `Before payment only regions, professions, and quota counts are shown (${cName} • ${specName}). Unlock full details for all ${cnt} companies for 2,500 ₽ / 25 USDT.`,
         antiLeak: "🛡️ In-account viewing only • No bulk export",
-        paywallUnlockBtn: "Unlock Pack — 1,500 ₽ / 25 USDT",
+        paywallUnlockBtn: "Unlock Pack — 2,500 ₽ / 25 USDT",
         paywallSupportBtn: "Request Hiring Support",
         upsellTitle: "We recommend working through us — we are in Russia, provide legal services, and will help if anything goes wrong with the employer",
         upsellCta: "Request Hiring Support →",
-        footerNote: "Quota Directory (106 Countries) • 1,500 ₽ / 25 USDT per pack"
+        footerNote: "Quota Directory (106 Countries) • 2,500 ₽ / 25 USDT per pack"
       }
     };
 
     const state = {
-      lang: 'ru',
+      lang: ((function(){try{var l=localStorage.getItem('migrastaff_lang')||localStorage.getItem('ms_lang')||localStorage.getItem('lang');return l==='ru'?'ru':'en';}catch(e){return 'en';}})()),
       view: 'registered',
       country: '356',
       category: 'construction',
@@ -1005,7 +1005,7 @@
     document.getElementById('btnUnlockArchive').addEventListener('click', () => openPayModal(true));
     document.getElementById('btnEditReg').addEventListener('click', () => { state.view = 'guest'; render(); });
 
-    document.getElementById('btnToggleLang').addEventListener('click', () => { state.lang = state.lang === 'ru' ? 'en' : 'ru'; render(); });
+    document.getElementById('btnToggleLang').addEventListener('click', () => { state.lang = state.lang === 'ru' ? 'en' : 'ru'; try{localStorage.setItem('migrastaff_lang',state.lang);localStorage.setItem('ms_lang',state.lang);localStorage.setItem('lang',state.lang);}catch(e){} render(); });
     document.getElementById('btnToggleAccess').addEventListener('click', () => {
       const k = currentPackKey();
       if (state.unlocked.has(k)) state.unlocked.delete(k); else state.unlocked.add(k);
@@ -1034,12 +1034,12 @@
     document.getElementById('btnConfirmDemoPay').addEventListener('click', () => {
       if (state.payTarget === 'archive') {
         closePayModal();
-        showToast(state.lang === 'ru' ? '✓ Оплата Архива (2 500 ₽ / 25 USDT) принята (Демо).' : '✓ Archive pack unlocked for 1,500 ₽ / 25 USDT (Demo).');
+        showToast(state.lang === 'ru' ? '✓ Оплата Архива (2 500 ₽ / 25 USDT) принята (Демо).' : '✓ Archive pack unlocked for 2,500 ₽ / 25 USDT (Demo).');
       } else {
         state.unlocked.add(currentPackKey());
         closePayModal();
         render();
-        showToast(state.lang === 'ru' ? '✓ Пакет открыт внутри кабинета (2 500 ₽ / 25 USDT).' : '✓ Specialty pack unlocked in account (1,500 ₽ / 25 USDT).');
+        showToast(state.lang === 'ru' ? '✓ Пакет открыт внутри кабинета (2 500 ₽ / 25 USDT).' : '✓ Specialty pack unlocked in account (2,500 ₽ / 25 USDT).');
       }
     });
 
