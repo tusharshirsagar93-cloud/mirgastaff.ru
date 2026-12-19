@@ -203,6 +203,34 @@
       .packs-grid { grid-template-columns: 1fr; }
     }
   </style>
+
+<style id="msLiveFooterCss">
+  footer.ms-site-footer{background:#0f172a;color:#e2e8f0;padding:28px 0 18px;margin-top:36px;border-top:1px solid rgba(255,255,255,.08);width:100%}
+  footer.ms-site-footer .fgrid{display:grid;grid-template-columns:minmax(240px,1.35fr) minmax(180px,1fr) repeat(3,minmax(120px,.75fr));gap:18px 28px;margin-bottom:18px;align-items:start}
+  footer.ms-site-footer .flogo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;margin-bottom:8px}
+  footer.ms-site-footer .flogo img{height:34px;width:34px;border-radius:50%;object-fit:contain}
+  footer.ms-site-footer .flogo-t{color:#fff;font-size:15.5px;font-weight:900;letter-spacing:.035em;line-height:1.1}
+  footer.ms-site-footer .flogo-s{color:#93c5fd;font-size:7.5px;font-weight:700;letter-spacing:.12em;margin-top:2px}
+  footer.ms-site-footer p{font-size:12px;color:#94a3b8;max-width:420px;line-height:1.45;margin:0}
+  footer.ms-site-footer .faddr{margin-top:6px;font-size:12px;color:#cbd5e1;line-height:1.45;display:flex;align-items:flex-start;gap:6px}
+  footer.ms-site-footer .faddr b{color:#fff;font-weight:600}
+  footer.ms-site-footer .fic{width:13px;height:13px;flex-shrink:0;color:#60a5fa;margin-top:2px}
+  footer.ms-site-footer h5{color:#f8fafc;font-size:10.5px;font-weight:700;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em}
+  footer.ms-site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  footer.ms-site-footer ul a{font-size:12px;color:#94a3b8;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.38;transition:color .15s}
+  footer.ms-site-footer ul a:hover{color:#fff}
+  footer.ms-site-footer .fbottom{border-top:1px solid rgba(255,255,255,.08);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#94a3b8}
+  footer.ms-site-footer .fbottom-lang{display:inline-flex;align-items:center;gap:5px;color:#cbd5e1;font-weight:600;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+  footer.ms-site-footer .fbottom-lang:hover{background:rgba(96,165,250,.18);border-color:rgba(96,165,250,.45);color:#fff}
+  @media (max-width:860px){
+    footer.ms-site-footer .fgrid{grid-template-columns:repeat(2,1fr);gap:16px}
+    footer.ms-site-footer .fgrid>div:first-child{grid-column:1 / -1}
+  }
+  @media (max-width:520px){
+    footer.ms-site-footer .fgrid{grid-template-columns:1fr;gap:14px}
+  }
+</style>
+
 </head>
 <body>
 <div id="msSharedPromoBar" style="display:none;background:linear-gradient(90deg,#fef3c7,#fde68a);border-bottom:1.5px solid #f59e0b;color:#92400e;padding:8px 16px;text-align:center;font-size:13px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
@@ -488,18 +516,74 @@
     </div>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
+  <footer class="ms-site-footer">
+  <div class="container">
+    <div class="fgrid">
       <div>
-        <div style="font-weight:800;color:var(--ink);font-size:13.5px;">MIGRASTAFF • workmigrapro.com</div>
-        <div style="margin-top:3px;">Moscow, Pererva Street, House 16, Room 16P • migrapro@imap.mail.ru</div>
+        <a class="flogo" href="index.html">
+          <img loading="lazy" decoding="async" src="assets/img_d8886b6eb7.webp" alt="MigraStaff International Recruitment" />
+          <div>
+            <div class="flogo-t">MIGRASTAFF</div>
+            <div class="flogo-s">INTERNATIONAL RECRUITMENT</div>
+          </div>
+        </a>
+        <p>Migration &amp; Foreign Workforce Legal Clearance Partner</p>
+        <div class="faddr">
+          <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><b>Official Address:</b> Moscow, Pererva Street, House 16, Room 16P</span>
+        </div>
       </div>
-      <div style="text-align:right;">
-        <div style="font-weight:700;color:var(--ink);" id="footerNote">База квот (106 стран) • 2 500 ₽ / 25 USDT за пакет</div>
-        <div style="margin-top:3px;" id="footerSource">Источник: Приказ Минтруда РФ № 413 от 10.09.2026</div>
+
+      <div>
+        <h5>Get In Touch</h5>
+        <ul>
+          <li><a href="mailto:migrapro@imap.mail.ru"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>migrapro@imap.mail.ru</span></a></li>
+          <li><a href="/contacts">📍 Contacts &amp; Map</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="index.html#browse">Browse Workers</a></li>
+          <li><a href="index.html#register">Register as Worker</a></li>
+          <li><a href="index.html#employers">For Employers</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="agencies.html">Agencies</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="crypto.html">Crypto Payments</a></li>
+          <li><a href="jobs.html">Job Listings</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="/faq">Help Center</a></li>
+          <li><a href="/guides">Migration Guide</a></li>
+          <li><a href="/blog">Blog &amp; Articles</a></li>
+          <li><a href="/about">About MigraStaff</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/legal">Privacy Policy</a></li>
+          <li><a href="/legal">Terms of Service</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+
+    <div class="fbottom">
+      <span>© 2026 MigraStaff • workmigrapro.com | INN: 1800020150 | KPP: 772345001 | All Rights Reserved | <span id="footerSource">Order № 413 (10.09.2026)</span><span id="footerNote" style="display:none"></span></span>
+      <button type="button" class="fbottom-lang" onclick="document.getElementById('btnToggleLang').click()" aria-label="Switch language">
+        <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>EN · RU</span>
+      </button>
+    </div>
+  </div>
+</footer>
 
   <!-- Modal 1: Payment Unlock (2 500 ₽ / 25 USDT) -->
   <div id="paymentModal" class="modal-bg">
@@ -887,7 +971,7 @@
       unlockBtn.textContent = unlocked ? t.unlockedPack : t.unlockPack;
       unlockBtn.className = unlocked ? 'btn btn-sm tag-verified' : 'btn btn-p btn-sm';
 
-      const visibleCount = unlocked ? filtered.length : Math.min(filtered.length, 6);
+      const visibleCount = unlocked ? filtered.length : Math.min(filtered.length, 4);
       const slice = filtered.slice(0, visibleCount);
       document.getElementById('orgCountBadge').textContent = t.showingCount(unlocked ? filtered.length : Math.min(3, filtered.length), activeCat[1], unlocked);
 
