@@ -255,31 +255,35 @@
   </div>
 
   <!-- MigraStaff Header -->
-  <header>
-    <div class="container nav-bar">
-      <a href="index.html" class="logo">
-        <div class="logo-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
-          </svg>
-        </div>
+  <header style="position:sticky;top:0;z-index:50;background:rgba(244,246,249,.96);backdrop-filter:blur(10px);border-bottom:1px solid #dadce0;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap;">
+      <a href="index.html" class="logo" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#202124;flex-shrink:0;">
+        <img src="assets/img_d8886b6eb7.webp" alt="MigraStaff International Recruitment" style="width:36px;height:36px;border-radius:50%;object-fit:contain;display:block;flex-shrink:0;" />
         <div>
-          <div class="logo-title">MIGRASTAFF</div>
-          <div class="logo-sub">INTERNATIONAL RECRUITMENT</div>
+          <div style="font-size:15px;font-weight:900;letter-spacing:.03em;line-height:1.1;color:#111827;">MIGRASTAFF</div>
+          <div style="font-size:8.5px;font-weight:700;letter-spacing:.11em;color:#5f6368;line-height:1.2;">INTERNATIONAL RECRUITMENT</div>
         </div>
       </a>
 
-      <nav class="nav-links">
-        <button id="navQuotasBtn" type="button" class="nav-btn on">Квоты на работу</button>
-        <button id="navArchiveBtn" type="button" class="nav-btn">📦 Архив (2 500 ₽)</button>
-        <a href="#upsellSection" id="navSupportLink" class="nav-btn">Сопровождение найма</a>
+      <nav style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:#3c4043;">
+        <a href="index.html#home" id="msNavHome" style="text-decoration:none;color:inherit;">Find Workers</a>
+        <a href="index.html#browse" id="msNavBrowse" style="text-decoration:none;color:inherit;">Browse Talent</a>
+        <button id="navQuotasBtn" type="button" style="border:none;background:#e8f0fe;color:#1a73e8;padding:6px 13px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;">Work Quotas</button>
+        <a href="index.html#employers" id="msNavEmp" style="text-decoration:none;color:inherit;">For Employers</a>
+        <a href="index.html#pricing" id="msNavPrice" style="text-decoration:none;color:inherit;">Pricing</a>
+        <a href="agencies.html" id="msNavAgencies" style="text-decoration:none;color:inherit;">Agencies</a>
+        <a href="team.html" id="msNavTeam" style="text-decoration:none;color:inherit;">Our Team</a>
+        <a href="crypto.html" id="msNavCrypto" style="text-decoration:none;color:inherit;">Crypto Pay</a>
+        <a href="jobs.html" id="msNavJobs" style="text-decoration:none;color:inherit;">Job Listings</a>
       </nav>
 
-      <div class="nav-actions">
-        <button id="btnHeaderArchiveMobile" type="button" class="btn btn-g btn-sm">📦 Архив</button>
-        <button id="btnToggleLang" type="button" class="btn btn-g btn-sm">English</button>
-        <button id="btnHeaderSupport" type="button" class="btn btn-p btn-sm">Сопровождение</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <button id="btnToggleLang" type="button" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #dadce0;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;color:#202124;cursor:pointer;font-family:inherit;">🌐 English</button>
+        <!-- Hidden legacy hooks so existing JS handlers stay 100% error-free -->
+        <button id="navArchiveBtn" type="button" style="display:none;"></button>
+        <a id="navSupportLink" href="#upsellSection" style="display:none;"></a>
+        <button id="btnHeaderArchiveMobile" type="button" style="display:none;"></button>
+        <button id="btnHeaderSupport" type="button" style="display:none;"></button>
       </div>
     </div>
   </header>
@@ -589,7 +593,7 @@
         distFilterLabel: "Фильтр по регионам России (округа РФ):",
         allDists: "Все регионы РФ",
         searchPh: "Поиск организации, специальности, региона или ИНН...",
-        contactsNotice: "ℹ️ <b>Реквизиты организаций (Вариант 2):</b> после оплаты открываются Регион, Наименование, Юридический адрес и ИНН (без выгрузки Excel). <b>Рекомендуем работать через MigraStaff:</b> мы находимся в России, оказываем юридические услуги и поможем Вам, если что-то не сложится с работодателем.",
+        contactsNotice: "ℹ️ <b>Реквизиты организаций:</b> после оплаты открываются Регион, Наименование, Юридический адрес и ИНН (без выгрузки Excel). <b>Рекомендуем работать через MigraStaff:</b> мы находимся в России, оказываем юридические услуги и поможем Вам, если что-то не сложится с работодателем.",
         orgsUnit: "фирм",
         workersUnit: "чел.",
         termUnit: "мес.",
@@ -615,7 +619,7 @@
         stepUser: "Step 2: After Signup",
         locked: "🔒 Before Payment",
         unlocked: "🔓 Paid (Unlocked)",
-        navQuotas: "2026 Quotas",
+        navQuotas: "Work Quotas",
         navArchive: "📦 Archive (25 USDT)",
         navSupport: "Hiring Support",
         hdrArchMob: "📦 Archive",
@@ -646,7 +650,7 @@
         distFilterLabel: "Filter by Russian Region (Federal Districts):",
         allDists: "All Russian Regions",
         searchPh: "Search organization, profession, region, or INN...",
-        contactsNotice: "ℹ️ <b>Official Details (Option 2):</b> after payment all Region, Organization Name, Legal Address, and INN details unlock (no Excel export). <b>We recommend working through MigraStaff:</b> we are based in Russia, provide legal services, and will help you if anything goes wrong with the employer.",
+        contactsNotice: "ℹ️ <b>Official Employer Details:</b> after payment all Region, Organization Name, Legal Address, and INN details unlock (no Excel export). <b>We recommend working through MigraStaff:</b> we are based in Russia, provide legal services, and will help you if anything goes wrong with the employer.",
         orgsUnit: "companies",
         workersUnit: "workers",
         termUnit: "mo.",
@@ -669,7 +673,7 @@
 
     const state = {
       lang: ((function(){try{var l=localStorage.getItem('migrastaff_lang')||localStorage.getItem('ms_lang')||localStorage.getItem('lang');return l==='ru'?'ru':'en';}catch(e){return 'en';}})()),
-      view: 'registered',
+      view: ((function(){try{var p=new URLSearchParams(location.search);if(p.get('step')==='2'||localStorage.getItem('ms_quotas_registered')==='1')return 'registered';}catch(e){}return 'guest';})()),
       country: '356',
       category: 'construction',
       district: 'all',
@@ -731,7 +735,22 @@
       document.getElementById('navArchiveBtn').textContent = t.navArchive;
       document.getElementById('navSupportLink').textContent = t.navSupport;
       document.getElementById('btnHeaderArchiveMobile').textContent = t.hdrArchMob;
-      document.getElementById('btnToggleLang').textContent = t.langBtn;
+      document.getElementById('btnToggleLang').textContent = state.lang === 'ru' ? '🌐 Русский' : '🌐 English';
+      (function(){
+        var ru = state.lang === 'ru';
+        var map = {
+          msNavHome: ru ? 'Найти рабочих' : 'Find Workers',
+          msNavBrowse: ru ? 'Каталог анкет' : 'Browse Talent',
+          navQuotasBtn: ru ? 'Квоты на работу' : 'Work Quotas',
+          msNavEmp: ru ? 'Работодателям' : 'For Employers',
+          msNavPrice: ru ? 'Тарифы' : 'Pricing',
+          msNavAgencies: ru ? 'Агентства' : 'Agencies',
+          msNavTeam: ru ? 'Команда' : 'Our Team',
+          msNavCrypto: ru ? 'Крипто-оплата' : 'Crypto Pay',
+          msNavJobs: ru ? 'Вакансии' : 'Job Listings'
+        };
+        Object.keys(map).forEach(function(id){ var el = document.getElementById(id); if (el) el.textContent = map[id]; });
+      })();
       document.getElementById('btnHeaderSupport').textContent = t.hdrSupport;
       document.getElementById('heroBadge').textContent = t.heroBadge;
       document.getElementById('heroTitle').innerHTML = t.heroTitleHtml;
@@ -761,7 +780,7 @@
 
       document.getElementById('btnStepGuest').className = 'seg-btn' + (state.view === 'guest' ? ' active' : '');
       document.getElementById('btnStepUser').className = 'seg-btn' + (state.view === 'registered' ? ' active-green' : '');
-      document.getElementById('navQuotasBtn').className = 'nav-btn' + (state.view !== 'archive' ? ' on' : '');
+      // keep Work Quotas active pill style intact
       document.getElementById('navArchiveBtn').className = 'nav-btn' + (state.view === 'archive' ? ' on' : '');
 
       const unlocked = isPackUnlocked();
@@ -997,7 +1016,7 @@
     // Wire events
     document.getElementById('btnStepGuest').addEventListener('click', () => { state.view = 'guest'; render(); });
     document.getElementById('btnStepUser').addEventListener('click', () => { state.view = 'registered'; render(); });
-    document.getElementById('navQuotasBtn').addEventListener('click', () => { state.view = 'registered'; render(); });
+    document.getElementById('navQuotasBtn').addEventListener('click', () => { var isReg = false; try{isReg = localStorage.getItem('ms_quotas_registered')==='1' || new URLSearchParams(location.search).get('step')==='2';}catch(e){} state.view = isReg ? 'registered' : 'guest'; render(); });
     document.getElementById('navArchiveBtn').addEventListener('click', () => { state.view = 'archive'; render(); });
     document.getElementById('btnHeaderArchiveMobile').addEventListener('click', () => { state.view = state.view === 'archive' ? 'registered' : 'archive'; render(); });
     document.getElementById('btnBackFromArchive').addEventListener('click', () => { state.view = 'registered'; render(); });
@@ -1018,6 +1037,7 @@
       state.country = document.getElementById('regCountry').value;
       state.category = document.getElementById('regProf').value;
       state.district = 'all';
+      try{localStorage.setItem('ms_quotas_registered','1');}catch(e){}
       state.view = 'registered';
       render();
       showToast(state.lang === 'ru' ? '✓ Регистрация выполнена! Показана статистика по вашей стране.' : '✓ Registered! Showing your country statistics.');
