@@ -305,8 +305,8 @@
   .dq-panel{display:none}
   .dq-panel.active{display:block}
   .dq-card{background:#fff;border:1px solid #dadce0;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-  .dq-filters{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:10px;margin-bottom:14px}
-  .dq-filters select,.dq-filters input{height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font-size:13.5px;font-family:inherit;background:#fff;color:#202124}
+  .dq-filters{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;margin-bottom:14px}
+  .dq-filters select,.dq-filters input{min-width:0;width:100%;max-width:100%;box-sizing:border-box;height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font-size:13.5px;font-family:inherit;background:#fff;color:#202124}
   .dq-org{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
   .dq-org-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
   .dq-org-name{font-size:15px;font-weight:800;color:#0f172a}
@@ -1427,10 +1427,9 @@ document.addEventListener('click', function(e){
     if (!cSel || !sSel || cSel.options.length > 0) return;
     if (typeof DATA === 'undefined' || !DATA.countries) return;
     cSel.innerHTML = DATA.countries.map(function(c){
-      return '<option value="' + esc(c.id) + '">' + esc((c.flag||'') + ' ' + c.en + ' / ' + c.ru + ' (' + Number(c.o||0).toLocaleString() + ' orgs • ' + Number(c.w||0).toLocaleString() + ' workers)') + '</option>';
+      return '<option value="' + esc(c.code) + '">' + esc((c.flag||'') + ' ' + c.en + ' / ' + c.ru + ' (' + Number(c.o||0).toLocaleString() + ' orgs • ' + Number(c.w||0).toLocaleString() + ' workers)') + '</option>';
     }).join('');
-    // Default to India (356) if present
-    if (DATA.countries.some(function(c){ return c.id === '356'; })) cSel.value = '356';
+    if (DATA.countries.some(function(c){ return c.code === '356'; })) cSel.value = '356';
 
     var specOpts = '<option value="all">All Specialties</option>';
     Object.keys(DATA.catMeta || {}).forEach(function(k){
@@ -1446,8 +1445,9 @@ document.addEventListener('click', function(e){
     var cId = (document.getElementById('dqCountrySel')||{}).value;
     var spec = (document.getElementById('dqSpecSel')||{}).value || 'all';
     var qStr = ((document.getElementById('dqSearchInp')||{}).value || '').trim().toLowerCase();
-    var c = DATA.countries.find(function(x){ return x.id === cId; }) || DATA.countries[0];
-    var list = (c && c.orgs) ? c.orgs : [];
+    var c = DATA.countries.find(function(x){ return x.code === cId; }) || DATA.countries[0];
+    var det = (DATA.details && c) ? DATA.details[c.code] : null;
+    var list = (det && det.orgs) ? det.orgs : [];
     dqFiltered = list.filter(function(o){
       if (spec !== 'all') {
         var hasSpec = (o.p || []).some(function(p){ return p[1] === spec; });
@@ -1603,8 +1603,10 @@ document.addEventListener('click', function(e){
     var isDir = window.location.hash === '#director';
     var mgr = document.getElementById('directorQuotasMgr');
     var mainEl = document.querySelector('main');
+    var heroEl = document.querySelector('section.hero');
     if (mgr) mgr.classList.toggle('open', isDir);
     if (mainEl) mainEl.style.display = isDir ? 'none' : '';
+    if (heroEl) heroEl.style.display = isDir ? 'none' : '';
     if (isDir) {
       initDirectorSelects();
       window.msDqRenderDb(true);
