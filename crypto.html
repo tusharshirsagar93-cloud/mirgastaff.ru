@@ -51,7 +51,7 @@
   @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* ---------- UNIFIED HEADER ---------- */
-  header { position: sticky; top: 0; z-index: 50; background: rgba(244,246,249,.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); width: 100%; }
+  header { position:relative; top: 0; z-index: 50; background: rgba(244,246,249,.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); width: 100%; }
   header .container { max-width: 100%; padding: 0 36px; }
   footer .container { max-width: 100%; padding: 0 36px; }
   .nav { display: flex; align-items: center; justify-content: flex-start; height: 72px; gap: 20px; }
@@ -717,11 +717,12 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html#home" data-i18n="nav_home">Find Workers</a></li>
       <li><a href="index.html#browse" data-i18n="nav_browse">Browse Talent</a></li>
+      <li><a href="quotas.html" class="ms-nav-wq">Work Quotas</a></li>
       <li class="nav-mobile-reg"><a href="index.html#register" data-i18n="nav_reg">Register</a></li>
       <li><a href="index.html#employers" data-i18n="nav_emp">For Employers</a></li>
-      <li><a href="index.html#pricing" data-i18n="nav_price">Pricing</a></li>
-      <li><a href="agencies.html" data-i18n="nav_agencies">Agencies</a></li><li class="nav-desktop-ext"><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+      <li class="nav-desktop-ext"><a href="agencies.html" data-i18n="nav_agencies">Agencies</a></li>
       <li class="nav-desktop-ext"><a href="crypto.html" class="on" data-i18n="nav_crypto_hdr">Crypto Pay</a></li>
+      <li class="nav-desktop-ext"><a href="jobs.html" data-i18n="nav_jobs">Job Listings</a></li>
       <li class="nav-mobile-only"><a href="index.html#profile"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="nav_profile_login">Profile Login</span></a></li>
       <li class="nav-mobile-only"><a href="index.html#director"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="nav_director_login">Director Login</span></a></li>
       <li class="nav-mobile-only"><a href="/business-setup" data-i18n="hm_bs">💼 Business Setup</a><a href="/employers" data-i18n="hm_1">🏢 Employers & Help</a></li>
@@ -731,13 +732,14 @@
       <li class="nav-mobile-only"><a href="/routes" data-i18n="hm_5">✈️ Hiring Routes</a></li>
       <li class="nav-mobile-only"><a href="/guides" data-i18n="hm_6">📘 Visa & Patent Guides</a></li>
       <li class="nav-mobile-only"><a href="/blog" data-i18n="hm_7">📰 Blog & Articles</a></li>
+      <li class="nav-mobile-only"><a href="index.html#pricing">💳 <span data-i18n="nav_price">Pricing</span></a></li>
+      <li class="nav-mobile-only"><a href="team.html">👥 <span data-i18n="nav_team">Our Team</span></a></li>
       <li class="nav-mobile-only"><a href="/about" data-i18n="hm_8">ℹ️ About MigraStaff</a></li>
       <li class="nav-mobile-only"><a href="/faq" data-i18n="hm_9">❓ FAQ</a></li>
       <li class="nav-mobile-only"><a href="/contacts" data-i18n="hm_10">📍 Contacts & Map</a></li>
       <li class="nav-mobile-only"><a href="/legal" data-i18n="hm_11">⚖️ Legal & Privacy</a></li>
     </ul>
     <nav class="header-quick" aria-label="Featured Pages">
-      <a href="team.html" data-i18n="nav_team">Our Team</a>
       <a href="crypto.html" class="on" data-i18n="nav_crypto_hdr">Crypto Pay</a>
     </nav>
     <div class="nav-cta">
@@ -758,6 +760,8 @@
         <a href="/routes" data-i18n="hm_5">✈️ Hiring Routes</a>
         <a href="/guides" data-i18n="hm_6">📘 Visa & Patent Guides</a>
         <a href="/blog" data-i18n="hm_7">📰 Blog & Articles</a>
+        <a href="index.html#pricing">💳 <span data-i18n="nav_price">Pricing</span></a>
+        <a href="team.html">👥 <span data-i18n="nav_team">Our Team</span></a>
         <a href="/about" data-i18n="hm_8">ℹ️ About MigraStaff</a>
         <a href="/faq" data-i18n="hm_9">❓ FAQ</a>
         <a href="/contacts" data-i18n="hm_10">📍 Contacts & Map</a>
@@ -1734,5 +1738,6 @@ window.saveCryptoPayment = async (refId, data) => {
 };
 </script>
 <script src="/angel-bot.js" defer></script>
+<script>(function(){function s(){var ru=(localStorage.getItem('migrastaff_lang')||localStorage.getItem('ms_lang')||'')==='ru'||/[А-Яа-яЁё]{3,}/.test((document.querySelector('h1')||document.body).textContent);document.querySelectorAll('.ms-nav-wq').forEach(function(a){a.textContent=ru?'Квоты на работу':'Work Quotas';});}s();setInterval(s,800);})();</script>
 </body>
 </html>
