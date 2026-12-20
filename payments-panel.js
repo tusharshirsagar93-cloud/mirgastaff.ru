@@ -31,6 +31,7 @@
       #msDirPayTabBtn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.2;transition:all .15s ease;white-space:nowrap}
       #msDirPayTabBtn:hover{border-color:#1a73e8;color:#1a73e8;background:#f8fafc}
       #msDirPayTabBtn.ms-pay-active{background:#1a73e8 !important;color:#fff !important;border-color:#1a73e8 !important;box-shadow:0 4px 12px rgba(26,115,232,.25)}
+      .msp-payments-open button:not(#msDirPayTabBtn){background:#fff !important;color:#334155 !important;border-color:#e2e8f0 !important;box-shadow:none !important}
       #msDirPaymentsPanel .msp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
       #msDirPaymentsPanel .msp-head h3{margin:0;font-size:17px;font-weight:800;color:#0f172a}
       #msDirPaymentsPanel .msp-sub{font-size:12.5px;color:#64748b;margin:3px 0 0}
@@ -344,16 +345,14 @@
   };
 
   function findAgenciesTabBtn() {
-    const buttons = Array.from(document.querySelectorAll('#dirDash button, #directorView button, [id*="dir"] button'));
+    const dash = document.getElementById('directorDashboard');
+    const scope = dash || document;
+    const buttons = Array.from(scope.querySelectorAll('button'));
     return buttons.find(function (b) {
       if (b.id === 'msDirPayTabBtn') return false;
       const t = (b.textContent || '').trim().toLowerCase();
       return t === 'agencies' || t.indexOf('agencies') !== -1 || t.indexOf('агентства') !== -1;
     }) || null;
-  }
-
-  function getDirDashRoot(el) {
-    return document.getElementById('dirDash') || (el && el.closest('#directorView')) || (el && el.parentElement && el.parentElement.parentElement);
   }
 
   function findDirectChild(root, descendant) {
@@ -366,25 +365,24 @@
 
   function mountPaymentsTab() {
     if (document.getElementById('msDirPayTabBtn')) return true;
+    const dirRoot = document.getElementById('directorDashboard');
     const agBtn = findAgenciesTabBtn();
-    if (!agBtn || !agBtn.parentElement) return false;
+    if (!dirRoot || !agBtn || !agBtn.parentElement) return false;
 
     injectCss();
     const tabBar = agBtn.parentElement;
-    const dirRoot = getDirDashRoot(tabBar);
-    const tabBarTopNode = dirRoot ? findDirectChild(dirRoot, tabBar) : tabBar;
+    const tabBarTopNode = findDirectChild(dirRoot, tabBar);
 
-    // Create Payments button styled identically to Agencies pill
     const payBtn = document.createElement('button');
     payBtn.type = 'button';
     payBtn.id = 'msDirPayTabBtn';
-    const agCls = (agBtn.className || '').replace(/\b(active|on|is-active|dt-active|dir-tab-active)\b/g, '').trim();
+    const agCls = (agBtn.className || '').replace(/\b(active|on|is-active|dt-active|dir-tab-active|selected)\b/g, '').trim();
     if (agCls) payBtn.className = agCls;
     payBtn.innerHTML = isRu() ? '💳 Оплаты' : '💳 Payments';
     agBtn.insertAdjacentElement('afterend', payBtn);
 
     let panel = document.getElementById('msDirPaymentsPanel');
-    if (!panel && dirRoot) {
+    if (!panel) {
       panel = document.createElement('div');
       panel.id = 'msDirPaymentsPanel';
       panel.className = 'dir-card';
@@ -397,7 +395,6 @@
     }
 
     function hideOtherTabPanels() {
-      if (!dirRoot || !tabBarTopNode) return;
       let sib = tabBarTopNode.nextElementSibling;
       while (sib) {
         if (sib.id !== 'msDirPaymentsPanel') {
@@ -406,48 +403,39 @@
         }
         sib = sib.nextElementSibling;
       }
-    }
-
-    function restoreOtherTabPanels() {
-      if (!dirRoot || !tabBarTopNode) return;
-      let sib = tabBarTopNode.nextElementSibling;
-      while (sib) {
-        if (sib.id !== 'msDirPaymentsPanel' && sib.dataset.mspHidden === '1') {
-          sib.style.removeProperty('display');
-          delete sib.dataset.mspHidden;
-        }
-        sib = sib.nextElementSibling;
+      // Explicitly hide Agencies card even if placed elsewhere inside directorDashboard
+      const agCard = document.getElementById('dirAgenciesCard');
+      if (agCard) {
+        agCard.dataset.mspHidden = '1';
+        agCard.style.setProperty('display', 'none', 'important');
       }
     }
 
-    payBtn.addEventListener('click', function () {
-      Array.from(tabBar.querySelectorAll('button')).forEach(function (b) {
-        if (b.id !== 'msDirPayTabBtn') {
-          b.classList.remove('active', 'on', 'is-active', 'dt-active', 'dir-tab-active');
-          b.setAttribute('aria-selected', 'false');
-          b.style.background = '';
-          b.style.color = '';
-          b.style.borderColor = '';
-        }
+    function restoreOtherTabPanels() {
+      Array.from(dirRoot.querySelectorAll('[data-msp-hidden="1"]')).forEach(function (el) {
+        el.style.removeProperty('display');
+        delete el.dataset.mspHidden;
       });
+    }
+
+    payBtn.addEventListener('click', function () {
+      tabBar.classList.add('msp-payments-open');
       payBtn.classList.add('ms-pay-active');
       payBtn.setAttribute('aria-selected', 'true');
 
       hideOtherTabPanels();
-      if (panel) {
-        panel.style.setProperty('display', 'block', 'important');
-        renderPaymentsUI();
-        window.msDirRefreshPayments(false);
-      }
+      panel.style.setProperty('display', 'block', 'important');
+      renderPaymentsUI();
+      window.msDirRefreshPayments(false);
     });
 
-    // Capture phase: when ANY other tab is clicked, hide Payments and clear our override before native tab handler runs
     tabBar.addEventListener('click', function (ev) {
       const clickedBtn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
       if (clickedBtn && clickedBtn.id !== 'msDirPayTabBtn') {
+        tabBar.classList.remove('msp-payments-open');
         payBtn.classList.remove('ms-pay-active', 'active', 'on');
         payBtn.setAttribute('aria-selected', 'false');
-        if (panel) panel.style.setProperty('display', 'none', 'important');
+        panel.style.setProperty('display', 'none', 'important');
         restoreOtherTabPanels();
       }
     }, true);
