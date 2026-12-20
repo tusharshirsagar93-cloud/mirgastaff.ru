@@ -325,7 +325,27 @@
   .dq-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
   .dq-badge-green{background:#dcfce7;color:#15803d}
   .dq-badge-amber{background:#fef3c7;color:#b45309}
-  @media (max-width:780px){ .dq-filters{grid-template-columns:1fr} }
+  .dq-rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+  .dq-rev-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
+  .dq-rev-card .k{font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;margin-bottom:4px}
+  .dq-rev-card .v{font-size:18px;font-weight:800;color:#0f172a}
+  .dq-rev-card .s{font-size:11.5px;color:#475569;margin-top:2px}
+  .pm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  .pm-tab{padding:10px 12px;border-radius:11px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;font-family:inherit;transition:.15s}
+  .pm-tab.active{border-color:#1a73e8;background:#e8f0fe;color:#1a73e8}
+  .pm-panel{display:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:13px 14px;margin-bottom:12px}
+  .pm-panel.active{display:block}
+  .pm-net-row{display:flex;gap:8px;margin-bottom:10px}
+  .pm-net-btn{flex:1;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;color:#334155;cursor:pointer;font-family:inherit}
+  .pm-net-btn.active{background:#0f172a;color:#fff;border-color:#0f172a}
+  .pm-addr-box{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px dashed #94a3b8;border-radius:9px;padding:9px 11px;margin:8px 0}
+  .pm-addr-code{font-family:monospace;font-size:12px;font-weight:700;color:#0f172a;word-break:break-all}
+  .pm-pending-box{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:10px}
+  .pm-field{display:flex;flex-direction:column;gap:4px;margin-top:9px}
+  .pm-field label{font-size:12px;font-weight:700;color:#475569}
+  .pm-field input{height:38px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:13px;font-family:inherit;background:#fff;color:#0f172a}
+  .pm-local-pill{display:inline-flex;align-items:center;gap:4px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700}
+  @media (max-width:780px){ .dq-filters{grid-template-columns:1fr} .pm-tabs{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -451,7 +471,7 @@
 
     <div class="dq-tabs">
       <button type="button" class="dq-tab active" data-dqtab="db" onclick="window.msDqTab('db')">👑 Full Database (Unblurred)</button>
-      <button type="button" class="dq-tab" data-dqtab="pricing" onclick="window.msDqTab('pricing')">💳 Pricing &amp; Countdown Timer</button>
+      <button type="button" class="dq-tab" data-dqtab="pricing" onclick="window.msDqTab('pricing')">💳 Pricing &amp; Payment Settings</button>
       <button type="button" class="dq-tab" data-dqtab="orders" onclick="window.msDqTab('orders')">🔓 Unlock Orders (<span id="dqOrdersCnt">0</span>)</button>
       <button type="button" class="dq-tab" data-dqtab="leads" onclick="window.msDqTab('leads')">⚖️ Hiring Support Leads (<span id="dqLeadsCnt">0</span>)</button>
     </div>
@@ -490,17 +510,46 @@
           <span id="dqmSaveMsg" style="font-size:13px;font-weight:700;color:#16a34a;"></span>
         </div>
       </div>
+
+      <div class="dq-card">
+        <h3 style="font-size:16px;font-weight:800;margin:0 0 4px;">💳 Payment Channels &amp; Official Wallets (RUB + USDT)</h3>
+        <p style="font-size:13px;color:#64748b;margin:0 0 12px;">Enter official company USDT wallets (International / 106 countries) and YooKassa / SBP link (Inside Russia). Leave blank until ready — checkout automatically displays a clean "Pending Setup" notice without exposing any personal account.</p>
+        <div class="dq-grid-form" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+          <div><label>USDT (TRC-20) Official Wallet</label><input type="text" id="dqmUsdtTrc20" placeholder="T... (paste when provided by Director)" /></div>
+          <div><label>USDT (TON) Official Wallet</label><input type="text" id="dqmUsdtTon" placeholder="UQ... / EQ... (optional)" /></div>
+          <div><label>YooKassa / SBP Payment URL (Russia)</label><input type="url" id="dqmYookassaUrl" placeholder="https://yookassa.ru/... (optional)" /></div>
+          <div><label>SBP / Bank Note (Russia, optional)</label><input type="text" id="dqmSbpNote" placeholder="SBP / Card instructions for Russia" /></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="dq-btn dq-btn-primary" onclick="window.msDqSavePayConfig()">Save Payment Settings</button>
+          <span id="dqmPaySaveMsg" style="font-size:13px;font-weight:700;color:#16a34a;"></span>
+        </div>
+      </div>
     </div>
 
-    <!-- TAB 3: UNLOCK ORDERS -->
+    <!-- TAB 3: UNLOCK ORDERS & COUNTRY-WISE REVENUE -->
     <div class="dq-panel" id="dqPanel_orders">
       <div class="dq-card" style="overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3 style="font-size:16px;font-weight:800;margin:0;">📊 Incoming Payments by Country (Расчёт поступлений по странам)</h3>
+            <p style="font-size:12.5px;color:#64748b;margin:3px 0 0;">Live breakdown of RUB (Russia) and USDT (International) unlock orders grouped by worker country.</p>
+          </div>
+          <button type="button" class="dq-btn" style="background:#f1f5f9;color:#334155;" onclick="window.MS_QUOTAS_FB ? window.MS_QUOTAS_FB.loadOrders(true) : window.msDqRenderOrders()">↻ Refresh Live</button>
+        </div>
+        <div class="dq-rev-grid" id="dqRevSummary"></div>
+        <table class="dq-table">
+          <thead><tr><th>Country</th><th>Orders</th><th>Confirmed RUB (₽)</th><th>Confirmed USDT</th><th>Pending</th></tr></thead>
+          <tbody id="dqRevCountryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="dq-card" style="overflow-x:auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <h3 style="font-size:16px;font-weight:800;margin:0;">Specialty Pack &amp; Archive Unlock Orders</h3>
-          <button type="button" class="dq-btn" style="background:#f1f5f9;color:#334155;" onclick="window.msDqRenderOrders()">↻ Refresh</button>
+          <h3 style="font-size:16px;font-weight:800;margin:0;">🔓 Specialty Pack &amp; Archive Unlock Orders</h3>
         </div>
         <table class="dq-table">
-          <thead><tr><th>Date</th><th>Country</th><th>Specialty / Pack</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Date</th><th>Country</th><th>Specialty / Pack</th><th>Channel &amp; Ref / Contact</th><th>Amount (Local)</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="dqOrdersBody"></tbody>
         </table>
       </div>
@@ -793,21 +842,50 @@
   </div>
 </footer>
 
-  <!-- Modal 1: Payment Unlock (2 500 ₽ / 25 USDT) -->
+  <!-- Modal 1: 2-Channel Payment Unlock (International USDT + Inside Russia RUB + Local Currency) -->
   <div id="paymentModal" class="modal-bg">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:500px;max-height:90vh;overflow-y:auto;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
         <div>
           <span class="eyebrow" style="margin-bottom:6px;" id="payModalTag">Оплата пакета • 2 500 ₽ / 25 USDT</span>
           <h3 id="payModalTitle" style="font-size:18px;font-weight:800;">Открытие доступа к организациям</h3>
         </div>
-        <button id="btnClosePayModal" type="button" style="border:none;background:none;font-size:18px;color:var(--muted);padding:4px 8px;">✕</button>
+        <button id="btnClosePayModal" type="button" style="border:none;background:none;font-size:18px;color:var(--muted);padding:4px 8px;cursor:pointer;">✕</button>
       </div>
-      <div id="payModalSummary" style="margin:14px 0;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;display:flex;flex-direction:column;gap:6px;"></div>
-      <p id="payModalNote" style="font-size:12px;color:var(--ink2);margin-bottom:16px;">
-        Доступ открывается только внутри вашего личного кабинета на workmigrapro.com (без выгрузки Excel) сразу после подтверждения оплаты (СБП / Карта / USDT).
+      <div id="payModalSummary" style="margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;display:flex;flex-direction:column;gap:6px;"></div>
+
+      <div class="pm-tabs" role="tablist">
+        <button type="button" id="pmTabIntl" class="pm-tab active" onclick="window.msPaySelectChannel('intl')">🌍 International (USDT)</button>
+        <button type="button" id="pmTabRu" class="pm-tab" onclick="window.msPaySelectChannel('ru')">🇷🇺 Inside Russia (₽ / SBP)</button>
+      </div>
+
+      <!-- International USDT Panel -->
+      <div id="pmPanelIntl" class="pm-panel active">
+        <div class="pm-net-row">
+          <button type="button" id="pmNetTrc20" class="pm-net-btn active" onclick="window.msPaySelectNet('trc20')">USDT (TRC-20)</button>
+          <button type="button" id="pmNetTon" class="pm-net-btn" onclick="window.msPaySelectNet('ton')">USDT (TON)</button>
+        </div>
+        <div id="pmIntlContent"></div>
+      </div>
+
+      <!-- Inside Russia RUB Panel -->
+      <div id="pmPanelRu" class="pm-panel">
+        <div id="pmRuContent"></div>
+      </div>
+
+      <div class="pm-field">
+        <label id="pmLblContact" for="pmInputContact">WhatsApp / Telegram / Email (for instant unlock confirmation)</label>
+        <input id="pmInputContact" type="text" placeholder="+91... / @username / email" />
+      </div>
+      <div class="pm-field" id="pmTxFieldWrap">
+        <label id="pmLblTx" for="pmInputTx">Transaction Hash / Payment Receipt Reference (optional if pending)</label>
+        <input id="pmInputTx" type="text" placeholder="TxID / Receipt number" />
+      </div>
+
+      <p id="payModalNote" style="font-size:12px;color:var(--ink2);margin:12px 0 14px;">
+        Доступ открывается только внутри вашего личного кабинета на workmigrapro.com (без выгрузки Excel) после проверки оплаты.
       </p>
-      <button id="btnConfirmDemoPay" type="button" class="btn btn-p" style="width:100%;padding:12px;">Подтвердить оплату 2 500 ₽ / 25 USDT (Демо)</button>
+      <button id="btnConfirmDemoPay" type="button" class="btn btn-p" style="width:100%;padding:12px;">Отправить подтверждение оплаты</button>
     </div>
   </div>
 
@@ -1137,12 +1215,13 @@
       document.getElementById('pStatRegionsLbl').textContent = state.lang === 'ru'
         ? 'регионов РФ по вашей специальности'
         : 'Russian regions for your specialty';
+      const _pr = window.MS_CURRENCY ? window.MS_CURRENCY.getPrice(state.country) : { rub: 2500, usdt: 25, localFormatted: '' };
       document.getElementById('pStatSpecOrgs').textContent = unlocked
         ? (state.lang === 'ru' ? '✓ Открыт' : '✓ Open')
-        : '2 500 ₽';
+        : `${fmt(_pr.rub)} ₽`;
       document.getElementById('pStatSpecOrgsLbl').textContent = state.lang === 'ru'
-        ? 'ваш пакет (25 USDT • только ваша специальность)'
-        : 'your specialty pack (25 USDT)';
+        ? `ваш пакет (${_pr.usdt} USDT${_pr.localFormatted ? ' • ≈ ' + _pr.localFormatted : ''})`
+        : `your pack (${_pr.usdt} USDT${_pr.localFormatted ? ' • ≈ ' + _pr.localFormatted : ''})`;
 
       // Show ONLY the user's registered specialty pack (strictly specialty-scoped per Albert Sir)
       const packsGrid = document.getElementById('packsGrid');
@@ -1152,7 +1231,7 @@
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="pack-name" style="font-size:16px;">${specName}</span>
-              <span class="price-pill ${isCatOpen ? 'open' : ''}">${isCatOpen ? (state.lang === 'ru' ? '✓ Пакет открыт в кабинете' : '✓ Pack Unlocked') : '2 500 ₽ / 25 USDT'}</span>
+              <span class="price-pill ${isCatOpen ? 'open' : ''}">${isCatOpen ? (state.lang === 'ru' ? '✓ Пакет открыт в кабинете' : '✓ Pack Unlocked') : `${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT${_pr.localFormatted ? ' · ≈ ' + _pr.localFormatted : ''}`}</span>
             </div>
             <div style="font-size:13px;color:var(--ink2);margin-top:5px;">
               ${state.lang === 'ru'
@@ -1297,17 +1376,133 @@
       }
     }
 
+    state.payChannel = 'intl';
+    state.payNet = 'trc20';
+
+    function renderPayModalChannels() {
+      const ru = state.lang === 'ru';
+      const pr = window.MS_CURRENCY ? window.MS_CURRENCY.getPrice(state.country) : { rub: 2500, usdt: 25, curCode: 'USD', localAmt: 25, localFormatted: '$25 USD' };
+      const payCfg = (window.MS_CURRENCY && window.MS_CURRENCY.getPayConfig) ? window.MS_CURRENCY.getPayConfig() : {};
+
+      const tIntl = document.getElementById('pmTabIntl');
+      const tRu = document.getElementById('pmTabRu');
+      if (tIntl) {
+        tIntl.textContent = ru ? `🌍 Зарубежье (${pr.usdt} USDT)` : `🌍 International (${pr.usdt} USDT)`;
+        tIntl.classList.toggle('active', state.payChannel === 'intl');
+      }
+      if (tRu) {
+        tRu.textContent = ru ? `🇷🇺 В России (${fmt(pr.rub)} ₽ / СБП)` : `🇷🇺 Inside Russia (${fmt(pr.rub)} ₽ / SBP)`;
+        tRu.classList.toggle('active', state.payChannel === 'ru');
+      }
+      const pIntl = document.getElementById('pmPanelIntl');
+      const pRu = document.getElementById('pmPanelRu');
+      if (pIntl) pIntl.classList.toggle('active', state.payChannel === 'intl');
+      if (pRu) pRu.classList.toggle('active', state.payChannel === 'ru');
+
+      const nTrc = document.getElementById('pmNetTrc20');
+      const nTon = document.getElementById('pmNetTon');
+      if (nTrc) nTrc.classList.toggle('active', state.payNet === 'trc20');
+      if (nTon) nTon.classList.toggle('active', state.payNet === 'ton');
+
+      // International USDT content
+      const intlBox = document.getElementById('pmIntlContent');
+      if (intlBox) {
+        const wallet = state.payNet === 'ton' ? (payCfg.usdtTon || '').trim() : (payCfg.usdtTrc20 || '').trim();
+        const netLabel = state.payNet === 'ton' ? 'USDT (TON)' : 'USDT (TRC-20)';
+        if (wallet) {
+          intlBox.innerHTML = `
+            <div style="font-size:12.5px;color:#334155;margin-bottom:4px;">${ru ? `Отправьте ровно <b>${pr.usdt} USDT</b> (${netLabel}) на официальный кошелёк:` : `Send exactly <b>${pr.usdt} USDT</b> (${netLabel}) to the official wallet:`}</div>
+            <div class="pm-addr-box">
+              <span class="pm-addr-code">${wallet.replace(/</g,'&lt;')}</span>
+              <button type="button" class="dq-copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('${wallet.replace(/'/g,"\'")}');this.textContent='${ru ? 'Скопировано!' : 'Copied!'}';setTimeout(()=>this.textContent='${ru ? 'Копировать' : 'Copy'}',1400)">${ru ? 'Копировать' : 'Copy'}</button>
+            </div>
+            <div style="font-size:11.5px;color:#64748b;">${ru ? `Эквивалент в вашей валюте: <b>≈ ${pr.localFormatted}</b> (ориентировочно по курсу ЦБ/рынка).` : `Approx. local equivalent: <b>≈ ${pr.localFormatted}</b> (indicative live FX rate).`}</div>
+          `;
+        } else {
+          intlBox.innerHTML = `
+            <div class="pm-pending-box">
+              <b>${ru ? '⏳ Официальный крипто-кошелёк настраивается' : '⏳ Official USDT Wallet Pending Setup'}</b><br>
+              ${ru
+                ? `Администрация MigraStaff подключает официальный ${netLabel} кошелёк. Укажите ваш WhatsApp/Telegram ниже и нажмите кнопку — мы вышлем официальные реквизиты и откроем пакет.`
+                : `MigraStaff administration is finalizing the official ${netLabel} wallet. Enter your WhatsApp/Telegram/Email below and submit — we will send official payment details and unlock your pack.`}
+            </div>
+            <div style="font-size:11.5px;color:#64748b;">${ru ? `Стоимость: <b>${pr.usdt} USDT</b> (≈ ${pr.localFormatted}).` : `Price: <b>${pr.usdt} USDT</b> (≈ ${pr.localFormatted}).`}</div>
+          `;
+        }
+      }
+
+      // Inside Russia RUB content
+      const ruBox = document.getElementById('pmRuContent');
+      if (ruBox) {
+        const yUrl = (payCfg.yookassaUrl || '').trim();
+        const sbpNote = (payCfg.sbpNote || '').trim();
+        if (yUrl || sbpNote) {
+          let h = `<div style="font-size:12.5px;color:#334155;margin-bottom:8px;">${ru ? `Для пользователей в РФ (карты Мир / РФ и СБП): <b>${fmt(pr.rub)} ₽</b>` : `For users inside Russia (Mir / Russian cards & SBP): <b>${fmt(pr.rub)} ₽</b>`}</div>`;
+          if (yUrl) {
+            h += `<a href="${yUrl.replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer" class="btn btn-p btn-sm" style="display:inline-flex;margin-bottom:8px;text-decoration:none;">${ru ? `Оплатить ${fmt(pr.rub)} ₽ через ЮKassa / СБП →` : `Pay ${fmt(pr.rub)} ₽ via YooKassa / SBP →`}</a>`;
+          }
+          if (sbpNote) {
+            h += `<div class="pm-addr-box"><span class="pm-addr-code" style="font-family:inherit;font-weight:600;">${sbpNote.replace(/</g,'&lt;')}</span></div>`;
+          }
+          ruBox.innerHTML = h;
+        } else {
+          ruBox.innerHTML = `
+            <div class="pm-pending-box">
+              <b>${ru ? '⏳ Оплата по РФ (ЮKassa / СБП) настраивается' : '⏳ Russia Payment (YooKassa / SBP) Pending Setup'}</b><br>
+              ${ru
+                ? `Платёжная ссылка ЮKassa / СБП подключается администрацией. Оставьте ваш контакт ниже — мы вышлем официальный счёт на ${fmt(pr.rub)} ₽ и откроем доступ.`
+                : `Official YooKassa / SBP link is being finalized. Leave your contact below and submit — we will send the official ${fmt(pr.rub)} ₽ invoice and unlock access.`}
+            </div>
+          `;
+        }
+      }
+
+      const lblC = document.getElementById('pmLblContact');
+      const lblT = document.getElementById('pmLblTx');
+      const btnSubmit = document.getElementById('btnConfirmDemoPay');
+      if (lblC) lblC.textContent = ru ? 'Ваш WhatsApp / Telegram / Email (для подтверждения доступа) *' : 'Your WhatsApp / Telegram / Email (for unlock confirmation) *';
+      if (lblT) lblT.textContent = ru ? 'Хэш транзакции (TxHash) или номер чека (если уже оплатили)' : 'Transaction Hash (TxHash) or Receipt Ref (if already paid)';
+      const hasConfigured = state.payChannel === 'ru'
+        ? Boolean((payCfg.yookassaUrl || '').trim() || (payCfg.sbpNote || '').trim())
+        : Boolean((state.payNet === 'ton' ? payCfg.usdtTon : payCfg.usdtTrc20 || '').trim());
+      if (btnSubmit) {
+        if (hasConfigured) {
+          btnSubmit.textContent = ru
+            ? `Отправить оплату на проверку (${state.payChannel === 'ru' ? fmt(pr.rub) + ' ₽' : pr.usdt + ' USDT'})`
+            : `Submit Payment for Verification (${state.payChannel === 'ru' ? fmt(pr.rub) + ' ₽' : pr.usdt + ' USDT'})`;
+        } else {
+          btnSubmit.textContent = ru
+            ? `Запросить официальные реквизиты (${state.payChannel === 'ru' ? fmt(pr.rub) + ' ₽' : pr.usdt + ' USDT'})`
+            : `Request Official Payment Details (${state.payChannel === 'ru' ? fmt(pr.rub) + ' ₽' : pr.usdt + ' USDT'})`;
+        }
+      }
+    }
+
+    window.msPaySelectChannel = function(ch) { state.payChannel = ch; renderPayModalChannels(); };
+    window.msPaySelectNet = function(net) { state.payNet = net; renderPayModalChannels(); };
+
     function openPayModal(isArchive) {
       const c = getCountry(state.country);
       const cName = state.lang === 'ru' ? c.ru : c.en;
       const specName = catName(state.category);
+      const pr = window.MS_CURRENCY ? window.MS_CURRENCY.getPrice(state.country) : { rub: 2500, usdt: 25, localFormatted: '' };
       state.payTarget = isArchive ? 'archive' : 'pack';
+      state.payChannel = state.country === '643' ? 'ru' : 'intl';
+      const tagEl = document.getElementById('payModalTag');
+      if (tagEl) tagEl.textContent = (state.lang === 'ru' ? 'Оплата пакета • ' : 'Pack Unlock • ') + `${fmt(pr.rub)} ₽ / ${pr.usdt} USDT`;
       document.getElementById('payModalSummary').innerHTML = `
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink2);">${state.lang === 'ru' ? 'Раздел:' : 'Section:'}</span><b>${isArchive ? (state.lang === 'ru' ? 'Архив приказов (2024–2025)' : 'Orders Archive (2024–2025)') : (state.lang === 'ru' ? 'Текущие квоты 2026' : '2026 Active Quotas')}</b></div>
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink2);">${state.lang === 'ru' ? 'Страна:' : 'Country:'}</span><b>${c.flag} ${cName}</b></div>
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink2);">${state.lang === 'ru' ? 'Специальность:' : 'Specialty:'}</span><b>${specName}</b></div>
-        <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px;margin-top:4px;"><span style="color:var(--ink2);">${state.lang === 'ru' ? 'Стоимость:' : 'Price:'}</span><b style="color:var(--brand);font-size:15px;">2 500 ₽ / 25 USDT</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:6px;margin-top:4px;">
+          <span style="color:var(--ink2);">${state.lang === 'ru' ? 'Стоимость:' : 'Price:'}</span>
+          <div style="text-align:right;">
+            <b style="color:var(--brand);font-size:15px;">${fmt(pr.rub)} ₽ / ${pr.usdt} USDT</b>
+            ${pr.localFormatted ? `<div style="margin-top:2px;"><span class="pm-local-pill">≈ ${pr.localFormatted}</span></div>` : ''}
+          </div>
+        </div>
       `;
+      renderPayModalChannels();
       document.getElementById('paymentModal').classList.add('open');
     }
 
@@ -1358,17 +1553,48 @@
     document.getElementById('btnPaywallUnlock').addEventListener('click', () => openPayModal(false));
     document.getElementById('btnClosePayModal').addEventListener('click', closePayModal);
     document.getElementById('btnConfirmDemoPay').addEventListener('click', () => {
-      if (state.payTarget === 'archive') {
-        closePayModal();
-        showToast(state.lang === 'ru' ? '✓ Оплата Архива (2 500 ₽ / 25 USDT) принята (Демо).' : '✓ Archive pack unlocked for 2,500 ₽ / 25 USDT (Demo).');
-        try{var arr=JSON.parse(localStorage.getItem('ms_quota_orders_v1')||'[]');var ordObj={id:Date.now(),ts:new Date().toLocaleString(),country:(DATA.countries.find(x=>x.code===state.country)||{}).en||state.country,spec:'Paid Archive (2024-2025)',amount:'2 500 ₽ / 25 USDT',status:'Unlocked'};arr.unshift(ordObj);localStorage.setItem('ms_quota_orders_v1',JSON.stringify(arr));if(window.MS_QUOTAS_FB)window.MS_QUOTAS_FB.addOrder(ordObj);}catch(e){}
-      } else {
-        state.unlocked.add(currentPackKey());
-        closePayModal();
-        render();
-        showToast(state.lang === 'ru' ? '✓ Пакет открыт внутри кабинета (2 500 ₽ / 25 USDT).' : '✓ Specialty pack unlocked in account (2,500 ₽ / 25 USDT).');
-        try{var arr=JSON.parse(localStorage.getItem('ms_quota_orders_v1')||'[]');var ordObj={id:Date.now(),ts:new Date().toLocaleString(),country:(DATA.countries.find(x=>x.code===state.country)||{}).en||state.country,countryCode:state.country,cat:state.category,spec:catName(state.category),amount:'2 500 ₽ / 25 USDT',status:'Unlocked'};arr.unshift(ordObj);localStorage.setItem('ms_quota_orders_v1',JSON.stringify(arr));if(window.MS_QUOTAS_FB)window.MS_QUOTAS_FB.addOrder(ordObj);}catch(e){}
+      const contact = ((document.getElementById('pmInputContact') || {}).value || '').trim();
+      const txRef = ((document.getElementById('pmInputTx') || {}).value || '').trim();
+      if (!contact) {
+        showToast(state.lang === 'ru' ? 'Пожалуйста, укажите ваш WhatsApp, Telegram или Email.' : 'Please enter your WhatsApp, Telegram, or Email.');
+        const inp = document.getElementById('pmInputContact');
+        if (inp) inp.focus();
+        return;
       }
+      const c = getCountry(state.country);
+      const pr = window.MS_CURRENCY ? window.MS_CURRENCY.getPrice(state.country) : { rub: 2500, usdt: 25, curCode: 'USD', localAmt: 25, localFormatted: '$25 USD' };
+      const channel = state.payChannel === 'ru' ? 'rub_yookassa' : (state.payNet === 'ton' ? 'usdt_ton' : 'usdt_trc20');
+      const isArch = state.payTarget === 'archive';
+      const ordObj = {
+        id: Date.now(),
+        ts: new Date().toLocaleString(),
+        country: c.en || state.country,
+        countryFlag: c.flag || '',
+        countryCode: state.country,
+        cat: isArch ? 'archive' : state.category,
+        spec: isArch ? 'Paid Archive (2024-2025)' : catName(state.category),
+        amount: `${pr.rub} ₽ / ${pr.usdt} USDT`,
+        amountRub: pr.rub,
+        amountUsdt: pr.usdt,
+        localCurrency: pr.curCode,
+        localAmount: pr.localAmt,
+        localFormatted: pr.localFormatted,
+        channel: channel,
+        contact: contact,
+        txRef: txRef || '—',
+        status: 'Pending Verification'
+      };
+      try {
+        var arr = JSON.parse(localStorage.getItem('ms_quota_orders_v1') || '[]');
+        arr.unshift(ordObj);
+        localStorage.setItem('ms_quota_orders_v1', JSON.stringify(arr));
+        if (window.MS_QUOTAS_FB) window.MS_QUOTAS_FB.addOrder(ordObj);
+      } catch(e) {}
+      if (document.getElementById('pmInputTx')) document.getElementById('pmInputTx').value = '';
+      closePayModal();
+      showToast(state.lang === 'ru'
+        ? '✓ Заявка на оплату отправлена! После проверки директором пакет откроется в кабинете.'
+        : '✓ Payment request submitted! Your pack will unlock once verified by Director.');
     });
 
     document.getElementById('btnHeaderSupport').addEventListener('click', () => openSupportModal(''));
@@ -1392,6 +1618,89 @@
       document.getElementById('supportForm').reset();
       showToast(state.lang === 'ru' ? '✓ Заявка на «Сопровождение найма» принята.' : '✓ Hiring Support request submitted.');
     });
+
+    // === PART 4A: LOCAL CURRENCY ENGINE (106 OKSM COUNTRIES + LIVE FX + FALLBACK) ===
+    window.MS_CURRENCY = (function(){
+      const OKSM_CUR = {
+        '356':['INR','₹'], '156':['CNY','¥'], '704':['VND','₫'], '795':['TMT','m'],
+        '050':['BDT','৳'], '144':['LKR','Rs'], '792':['TRY','₺'], '360':['IDR','Rp'],
+        '764':['THB','฿'], '688':['RSD','din'], '608':['PHP','₱'], '404':['KES','KSh'],
+        '524':['NPR','₨'], '800':['UGX','USh'], '104':['MMK','K'], '586':['PKR','₨'],
+        '120':['XAF','FCFA'], '231':['ETB','Br'], '834':['TZS','TSh'], '288':['GHS','₵'],
+        '192':['CUP','$'], '686':['XOF','CFA'], '180':['CDF','FC'], '450':['MGA','Ar'],
+        '818':['EGP','E£'], '070':['BAM','KM'], '760':['SYP','£S'], '504':['MAD','DH'],
+        '710':['ZAR','R'], '566':['NGN','₦'], '604':['PEN','S/'], '384':['XOF','CFA'],
+        '218':['USD','$'], '788':['TND','DT'], '076':['BRL','R$'], '466':['XOF','CFA'],
+        '894':['ZMW','ZK'], '516':['NAD','N$'], '716':['USD','$'], '458':['MYR','RM'],
+        '418':['LAK','₭'], '376':['ILS','₪'], '862':['VES','Bs'], '012':['DZD','DA'],
+        '170':['COP','COL$'], '116':['KHR','៛'], '032':['ARS','AR$'], '484':['MXN','MX$'],
+        '152':['CLP','CL$'], '191':['EUR','€'], '024':['AOA','Kz'], '499':['EUR','€'],
+        '364':['IRR','﷼'], '840':['USD','$'], '392':['JPY','¥'], '826':['GBP','£'],
+        '807':['MKD','ден'], '380':['EUR','€'], '496':['MNT','₮'], '276':['EUR','€'],
+        '233':['EUR','€'], '250':['EUR','€'], '158':['TWD','NT$'], '724':['EUR','€'],
+        '400':['JOD','JD'], '300':['EUR','€'], '440':['EUR','€'], '616':['PLN','zł'],
+        '203':['CZK','Kč'], '348':['HUF','Ft'], '410':['KRW','₩'], '368':['IQD','IQD'],
+        '428':['EUR','€'], '860':['UZS','soʻm'], '643':['RUB','₽']
+      };
+      const FALLBACK_RATES = {
+        USD:1, INR:86.5, CNY:7.25, VND:25400, TMT:3.5, BDT:121.5, LKR:298, TRY:36.5,
+        IDR:16300, THB:34.0, RSD:111, PHP:57.8, KES:129, NPR:138.4, UGX:3680, MMK:2100,
+        PKR:279, XAF:620, ETB:128, TZS:2620, GHS:15.4, CUP:24, XOF:620, CDF:2850,
+        MGA:4680, EGP:50.6, BAM:1.86, SYP:13000, MAD:9.95, ZAR:18.4, NGN:1540, PEN:3.72,
+        TND:3.15, BRL:5.85, ZMW:28.2, NAD:18.4, MYR:4.45, LAK:21800, ILS:3.62, VES:62,
+        DZD:134.5, COP:4150, KHR:4020, ARS:1060, MXN:20.4, CLP:955, EUR:0.95, AOA:915,
+        IRR:42000, JPY:152, GBP:0.79, MKD:58.5, MNT:3450, TWD:32.8, JOD:0.71, PLN:4.02,
+        CZK:23.8, HUF:388, KRW:1440, IQD:1310, UZS:12950, RUB:95
+      };
+      let liveRates = null;
+      try {
+        const cached = JSON.parse(localStorage.getItem('ms_fx_usd_v1') || 'null');
+        if (cached && cached.rates && (Date.now() - (cached.ts || 0)) < 43200000) {
+          liveRates = cached.rates;
+        }
+      } catch(e) {}
+
+      function refreshLiveFx() {
+        if (liveRates) return;
+        fetch('https://open.er-api.com/v6/latest/USD')
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            if (d && d.rates && d.rates.INR) {
+              liveRates = d.rates;
+              try { localStorage.setItem('ms_fx_usd_v1', JSON.stringify({ ts: Date.now(), rates: d.rates })); } catch(e) {}
+              if (typeof render === 'function') render();
+            }
+          }).catch(() => {});
+      }
+      refreshLiveFx();
+
+      function getPromoCfg() {
+        try { return JSON.parse(localStorage.getItem('ms_quota_promo_v1') || '{}') || {}; } catch(e) { return {}; }
+      }
+
+      function getPayConfig() {
+        const cfg = getPromoCfg();
+        return cfg.payConfig || { usdtTrc20: '', usdtTon: '', yookassaUrl: '', sbpNote: '' };
+      }
+
+      function getPrice(countryCode) {
+        const cfg = getPromoCfg();
+        const isPromo = Boolean(cfg.enabled && cfg.endsAt > Date.now());
+        const rub = Number(isPromo ? (cfg.promoRub || 1900) : (cfg.baseRub || 2500));
+        const usdt = Number(isPromo ? (cfg.promoUsdt || 19) : (cfg.baseUsdt || 25));
+        const code = String(countryCode || '356').padStart(3, '0');
+        const info = OKSM_CUR[code] || ['USD', '$'];
+        const curCode = info[0];
+        const curSym = info[1];
+        const rate = (liveRates && liveRates[curCode]) || FALLBACK_RATES[curCode] || 1;
+        const rawAmt = curCode === 'RUB' ? rub : usdt * rate;
+        const localAmt = rawAmt >= 100 ? Math.round(rawAmt) : Math.round(rawAmt * 10) / 10;
+        const localFormatted = `${curSym}${Number(localAmt).toLocaleString('en-US')} ${curCode}`;
+        return { rub, usdt, isPromo, curCode, curSym, localAmt, localFormatted };
+      }
+
+      return { getPrice, getPayConfig, getPromoCfg };
+    })();
 
     render();
   </script>
@@ -1516,17 +1825,24 @@ document.addEventListener('click', function(e){
       document.getElementById('dqmEnabled').value = (cfg.enabled && cfg.endsAt > Date.now()) ? '1' : '0';
       document.getElementById('dqmPromoRub').value = cfg.promoRub || 1900;
       document.getElementById('dqmPromoUsdt').value = cfg.promoUsdt || 19;
+      var pc = cfg.payConfig || {};
+      if (document.getElementById('dqmUsdtTrc20')) document.getElementById('dqmUsdtTrc20').value = pc.usdtTrc20 || '';
+      if (document.getElementById('dqmUsdtTon')) document.getElementById('dqmUsdtTon').value = pc.usdtTon || '';
+      if (document.getElementById('dqmYookassaUrl')) document.getElementById('dqmYookassaUrl').value = pc.yookassaUrl || '';
+      if (document.getElementById('dqmSbpNote')) document.getElementById('dqmSbpNote').value = pc.sbpNote || '';
     } catch(e) {}
   };
 
   window.msDqSavePricing = function() {
+    var existing = {};
+    try { existing = JSON.parse(localStorage.getItem('ms_quota_promo_v1') || '{}') || {}; } catch(e) {}
     var baseRub = Number(document.getElementById('dqmBaseRub').value) || 2500;
     var baseUsdt = Number(document.getElementById('dqmBaseUsdt').value) || 25;
     var enabled = document.getElementById('dqmEnabled').value === '1';
     var promoRub = Number(document.getElementById('dqmPromoRub').value) || 1900;
     var promoUsdt = Number(document.getElementById('dqmPromoUsdt').value) || 19;
     var hours = Math.max(1, Number(document.getElementById('dqmHours').value) || 12);
-    var cfg = { enabled: enabled, baseRub: baseRub, baseUsdt: baseUsdt, promoRub: promoRub, promoUsdt: promoUsdt, endsAt: enabled ? (Date.now() + hours * 3600 * 1000) : 0 };
+    var cfg = Object.assign({}, existing, { enabled: enabled, baseRub: baseRub, baseUsdt: baseUsdt, promoRub: promoRub, promoUsdt: promoUsdt, endsAt: enabled ? (Date.now() + hours * 3600 * 1000) : 0 });
     try { localStorage.setItem('ms_quota_promo_v1', JSON.stringify(cfg)); } catch(e) {}
     var msg = document.getElementById('dqmSaveMsg');
     if (msg) msg.textContent = 'Saving...';
@@ -1544,19 +1860,93 @@ document.addEventListener('click', function(e){
     }
   };
 
+  window.msDqSavePayConfig = function() {
+    var existing = {};
+    try { existing = JSON.parse(localStorage.getItem('ms_quota_promo_v1') || '{}') || {}; } catch(e) {}
+    var payConfig = {
+      usdtTrc20: ((document.getElementById('dqmUsdtTrc20') || {}).value || '').trim(),
+      usdtTon: ((document.getElementById('dqmUsdtTon') || {}).value || '').trim(),
+      yookassaUrl: ((document.getElementById('dqmYookassaUrl') || {}).value || '').trim(),
+      sbpNote: ((document.getElementById('dqmSbpNote') || {}).value || '').trim()
+    };
+    var cfg = Object.assign({}, existing, { payConfig: payConfig });
+    try { localStorage.setItem('ms_quota_promo_v1', JSON.stringify(cfg)); } catch(e) {}
+    var msg = document.getElementById('dqmPaySaveMsg');
+    if (msg) msg.textContent = 'Saving...';
+    if (window.MS_QUOTAS_FB && window.MS_QUOTAS_FB.savePromo) {
+      window.MS_QUOTAS_FB.savePromo(cfg).then(function(res){
+        if (msg) {
+          msg.textContent = res && res.ok ? '✓ Payment settings live synced across site!' : '✓ Saved locally (sign in as Director to sync live)';
+          setTimeout(function(){ msg.textContent = ''; }, 5000);
+        }
+      });
+    } else if (msg) {
+      msg.textContent = '✓ Payment settings saved locally.';
+      setTimeout(function(){ msg.textContent = ''; }, 4000);
+    }
+  };
+
   window.msDqRenderOrders = function() {
     var arr = [];
     try { arr = JSON.parse(localStorage.getItem('ms_quota_orders_v1') || '[]'); } catch(e) {}
     document.getElementById('dqOrdersCnt').textContent = arr.length;
+
+    // Country-wise & Channel Revenue Aggregation
+    var totRub = 0, totUsdt = 0, cntRub = 0, cntUsdt = 0, cntPending = 0;
+    var byCountry = {};
+    arr.forEach(function(o){
+      var cKey = (o.countryFlag ? o.countryFlag + ' ' : '') + (o.country || 'Unknown');
+      if (!byCountry[cKey]) byCountry[cKey] = { orders: 0, rub: 0, usdt: 0, pending: 0 };
+      byCountry[cKey].orders += 1;
+      var isUnlocked = o.status === 'Unlocked';
+      var isRub = o.channel === 'rub_yookassa';
+      var rAmt = Number(o.amountRub || 2500);
+      var uAmt = Number(o.amountUsdt || 25);
+      if (isUnlocked) {
+        if (isRub) { totRub += rAmt; cntRub += 1; byCountry[cKey].rub += rAmt; }
+        else { totUsdt += uAmt; cntUsdt += 1; byCountry[cKey].usdt += uAmt; }
+      } else {
+        cntPending += 1;
+        byCountry[cKey].pending += 1;
+      }
+    });
+
+    var revBox = document.getElementById('dqRevSummary');
+    if (revBox) {
+      revBox.innerHTML =
+        '<div class="dq-rev-card"><div class="k">Confirmed RUB (Russia)</div><div class="v">' + Number(totRub).toLocaleString('ru-RU') + ' ₽</div><div class="s">' + cntRub + ' confirmed order(s)</div></div>' +
+        '<div class="dq-rev-card"><div class="k">Confirmed USDT (Intl)</div><div class="v">' + Number(totUsdt).toLocaleString('en-US') + ' USDT</div><div class="s">' + cntUsdt + ' confirmed order(s)</div></div>' +
+        '<div class="dq-rev-card"><div class="k">Pending Verification</div><div class="v">' + cntPending + '</div><div class="s">Awaiting Director approval</div></div>' +
+        '<div class="dq-rev-card"><div class="k">Countries Active</div><div class="v">' + Object.keys(byCountry).length + '</div><div class="s">Out of 106 OKSM countries</div></div>';
+    }
+
+    var revTb = document.getElementById('dqRevCountryBody');
+    if (revTb) {
+      var cKeys = Object.keys(byCountry).sort(function(a, b){ return byCountry[b].orders - byCountry[a].orders; });
+      if (!cKeys.length) {
+        revTb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:14px;">No country payment data yet.</td></tr>';
+      } else {
+        revTb.innerHTML = cKeys.map(function(k){
+          var d = byCountry[k];
+          return '<tr><td><b>' + esc(k) + '</b></td><td>' + d.orders + '</td><td>' + Number(d.rub).toLocaleString('ru-RU') + ' ₽</td><td>' + Number(d.usdt).toLocaleString('en-US') + ' USDT</td><td>' + d.pending + '</td></tr>';
+        }).join('');
+      }
+    }
+
     var tb = document.getElementById('dqOrdersBody');
     if (!tb) return;
     if (!arr.length) {
-      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">No unlock orders yet. Orders appear here automatically when a candidate unlocks a specialty pack or Paid Archive.</td></tr>';
+      tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:20px;">No unlock orders yet. Orders appear here automatically when a candidate submits a specialty pack or Paid Archive payment.</td></tr>';
       return;
     }
+    var chNames = { usdt_trc20: 'USDT (TRC-20)', usdt_ton: 'USDT (TON)', rub_yookassa: 'RUB (YooKassa/SBP)' };
     tb.innerHTML = arr.map(function(o, i){
       var cls = o.status === 'Unlocked' ? 'dq-badge-green' : 'dq-badge-amber';
-      return '<tr><td>' + esc(o.ts) + '</td><td>' + esc(o.country) + '</td><td><b>' + esc(o.spec) + '</b></td><td>' + esc(o.amount) + '</td><td><span class="dq-badge ' + cls + '">' + esc(o.status) + '</span></td><td><button type="button" class="dq-copy" onclick="window.msDqToggleOrder(' + i + ')">Toggle Status</button></td></tr>';
+      var chLbl = chNames[o.channel] || o.channel || 'Standard';
+      var refInfo = '<b>' + esc(chLbl) + '</b>' + (o.contact ? '<br><span style="font-size:11.5px;color:#475569;">' + esc(o.contact) + '</span>' : '') + (o.txRef && o.txRef !== '—' ? '<br><span style="font-family:monospace;font-size:11px;color:#0f172a;">Ref: ' + esc(o.txRef) + '</span>' : '');
+      var amtInfo = esc(o.amount) + (o.localFormatted ? '<br><span style="font-size:11.5px;color:#047857;">≈ ' + esc(o.localFormatted) + '</span>' : '');
+      var btnTxt = o.status === 'Unlocked' ? 'Set Pending' : '✓ Approve & Unlock';
+      return '<tr><td>' + esc(o.ts) + '</td><td>' + esc((o.countryFlag ? o.countryFlag + ' ' : '') + o.country) + '</td><td><b>' + esc(o.spec) + '</b></td><td>' + refInfo + '</td><td>' + amtInfo + '</td><td><span class="dq-badge ' + cls + '">' + esc(o.status) + '</span></td><td><button type="button" class="dq-copy" onclick="window.msDqToggleOrder(' + i + ')">' + btnTxt + '</button></td></tr>';
     }).join('');
   };
 
@@ -1564,7 +1954,7 @@ document.addEventListener('click', function(e){
     try {
       var arr = JSON.parse(localStorage.getItem('ms_quota_orders_v1') || '[]');
       if (arr[idx]) {
-        arr[idx].status = arr[idx].status === 'Unlocked' ? 'Pending' : 'Unlocked';
+        arr[idx].status = arr[idx].status === 'Unlocked' ? 'Pending Verification' : 'Unlocked';
         localStorage.setItem('ms_quota_orders_v1', JSON.stringify(arr));
         if (window.MS_QUOTAS_FB) window.MS_QUOTAS_FB.updateOrderStatus(arr[idx].id, arr[idx].status);
         window.msDqRenderOrders();
