@@ -1026,7 +1026,8 @@ footer ul a:hover .fic{color:#60a5fa}
         <div id="empAuthPanel">
           <div class="dir-job-grid">
             <div class="field"><label data-i18n="emp_comp_l">Company Name</label><input id="empRegCompany" type="text" placeholder="e.g. Volga Logistics LLC" /></div>
-            <div class="field"><label data-i18n="emp_city_l">City (Russia)</label><input id="empRegCity" type="text" placeholder="e.g. Moscow / Kazan" /></div>
+            <div class="field"><label data-i18n="emp_city_l">City</label><input id="empRegCity" type="text" placeholder="e.g. Moscow / Bengaluru" /></div>
+            <div class="field"><label data-i18n="emp_country_l">Country</label><input id="empRegCountry" type="text" placeholder="e.g. Russia / India" /></div>
             <div class="field"><label data-i18n="emp_email_l">Work Email</label><input id="empAuthEmail" type="email" placeholder="hr@company.ru" /></div>
           </div>
           <div class="field" style="max-width:340px;margin-bottom:12px"><label>Account Type / Тип аккаунта</label><select id="empRegType" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;background:#fff"><option value="employer">🏢 Direct Employer (Прямой работодатель)</option><option value="agency">🤝 Recruiting Agency (Рекрутинговое агентство)</option></select></div>
@@ -1398,7 +1399,7 @@ footer ul a:hover .fic{color:#60a5fa}
         <h3 data-i18n="dir_emps_t">🏢 Registered Employers</h3>
         <div class="dir-table-wrap">
           <table class="dir-table">
-            <thead><tr><th data-i18n="th_comp">Company</th><th data-i18n="th_email">Email</th><th data-i18n="th_city">City</th><th data-i18n="th_status">Status</th><th data-i18n="th_act">Action</th></tr></thead>
+            <thead><tr><th data-i18n="th_comp">Company</th><th data-i18n="th_email">Email</th><th data-i18n="th_city">City</th><th data-i18n="th_country">Country</th><th data-i18n="th_datetime">Date &amp; Time</th><th data-i18n="th_status">Status</th><th data-i18n="th_act">Action</th></tr></thead>
             <tbody id="dirEmployersBody"></tbody>
           </table>
         </div>
@@ -1952,7 +1953,7 @@ const I18N={
     dir_mail_save:'Save 2nd RU Email',dir_mail_saved:'✅ 2nd Russian PDF email updated: ',
     dir_search_ph:'Search candidates, @username, job...',dir_empty_list:'No candidate applications yet.',
     dir_select_prompt:'Select a candidate from the list to review & verify their profile and answer their queries.',
-    cand_my_apps_t:'📋 My Job Applications',cand_browse_jobs:'Browse Jobs →',emp_portal_t:'🏢 Employer Portal — Post & Manage Jobs',emp_portal_d:'Sign in or register your company. Once approved by the Director, your jobs publish live to the website & Android app.',emp_logout:'Log Out',emp_comp_l:'Company Name',emp_city_l:'City (Russia)',emp_email_l:'Work Email',emp_pass_l:'Password (min 6 chars)',emp_signin_b:'Employer Sign In',emp_reg_b:'Register Company',emp_jtitle_l:'Job Title',emp_jsal_l:'Monthly Salary',emp_pub_b:'Publish Job Live →',emp_myjobs_th:'My Posted Jobs',emp_sal_th:'Salary',dir_apps_live_t:'📋 Job Applications (Live)',dir_emps_t:'🏢 Registered Employers',th_cand:'Candidate',th_job:'Job',th_loc:'Location',th_status:'Status',th_comp:'Company',th_email:'Email',th_city:'City',th_act:'Action',
+    cand_my_apps_t:'📋 My Job Applications',cand_browse_jobs:'Browse Jobs →',emp_portal_t:'🏢 Employer Portal — Post & Manage Jobs',emp_portal_d:'Sign in or register your company. Once approved by the Director, your jobs publish live to the website & Android app.',emp_logout:'Log Out',emp_comp_l:'Company Name',emp_city_l:'City',emp_country_l:'Country',emp_email_l:'Work Email',emp_pass_l:'Password (min 6 chars)',emp_signin_b:'Employer Sign In',emp_reg_b:'Register Company',emp_jtitle_l:'Job Title',emp_jsal_l:'Monthly Salary',emp_pub_b:'Publish Job Live →',emp_myjobs_th:'My Posted Jobs',emp_sal_th:'Salary',dir_apps_live_t:'📋 Job Applications (Live)',dir_emps_t:'🏢 Registered Employers',th_cand:'Candidate',th_job:'Job',th_loc:'Location',th_status:'Status',th_comp:'Company',th_email:'Email',th_city:'City',th_country:'Country',th_datetime:'Date & Time',th_act:'Action',
     dir_mark_ver:'✅ Mark Verified',dir_mark_pending:'⏳ Mark Pending',
     lbl_verified:'✅ Verified',lbl_locked:'🔒 Locked',lbl_pending:'⏳ Pending Review',lbl_candidate:'Candidate',
     lbl_email:'Email',lbl_phone:'Phone / WhatsApp',lbl_dob:'Date of birth',lbl_passno:'Passport / ID',lbl_country:'Citizenship',lbl_prof:'Profession',
@@ -2109,7 +2110,7 @@ const I18N={
     dir_mail_save:'Сохранить 2-й RU Email',dir_mail_saved:'✅ 2-й email для русских PDF сохранён: ',
     dir_search_ph:'Поиск по имени, @логину, профессии...',dir_empty_list:'Анкет кандидатов пока нет.',
     dir_select_prompt:'Выберите кандидата из списка слева, чтобы проверить его профиль, подтвердить верификацию и ответить на вопросы.',
-    cand_my_apps_t:'📋 Мои отклики на вакансии',cand_browse_jobs:'Смотреть вакансии →',emp_portal_t:'🏢 Кабинет работодателя — Публикация вакансий',emp_portal_d:'Войдите или зарегистрируйте компанию. После одобрения директором ваши вакансии появятся на сайте и в приложении.',emp_logout:'Выйти',emp_comp_l:'Название компании',emp_city_l:'Город (Россия)',emp_email_l:'Рабочий Email',emp_pass_l:'Пароль (мин. 6 символов)',emp_signin_b:'Войти в кабинет',emp_reg_b:'Регистрация компании',emp_jtitle_l:'Название вакансии',emp_jsal_l:'Зарплата в месяц',emp_pub_b:'Опубликовать вакансию →',emp_myjobs_th:'Мои вакансии',emp_sal_th:'Зарплата',dir_apps_live_t:'📋 Отклики на вакансии (Онлайн)',dir_emps_t:'🏢 Зарегистрированные компании',th_cand:'Кандидат',th_job:'Вакансия',th_loc:'Город',th_status:'Статус',th_comp:'Компания',th_email:'Email',th_city:'Город',th_act:'Действие',
+    cand_my_apps_t:'📋 Мои отклики на вакансии',cand_browse_jobs:'Смотреть вакансии →',emp_portal_t:'🏢 Кабинет работодателя — Публикация вакансий',emp_portal_d:'Войдите или зарегистрируйте компанию. После одобрения директором ваши вакансии появятся на сайте и в приложении.',emp_logout:'Выйти',emp_comp_l:'Название компании',emp_city_l:'Город',emp_country_l:'Страна',emp_email_l:'Рабочий Email',emp_pass_l:'Пароль (мин. 6 символов)',emp_signin_b:'Войти в кабинет',emp_reg_b:'Регистрация компании',emp_jtitle_l:'Название вакансии',emp_jsal_l:'Зарплата в месяц',emp_pub_b:'Опубликовать вакансию →',emp_myjobs_th:'Мои вакансии',emp_sal_th:'Зарплата',dir_apps_live_t:'📋 Отклики на вакансии (Онлайн)',dir_emps_t:'🏢 Зарегистрированные компании',th_cand:'Кандидат',th_job:'Вакансия',th_loc:'Город',th_status:'Статус',th_comp:'Компания',th_email:'Email',th_city:'Город',th_country:'Страна',th_datetime:'Дата и время',th_act:'Действие',
     dir_mark_ver:'✅ Подтвердить',dir_mark_pending:'⏳ На проверку',
     lbl_verified:'✅ Проверен',lbl_locked:'🔒 Закрыт',lbl_pending:'⏳ На проверке',lbl_candidate:'Кандидат',
     lbl_email:'Эл. почта',lbl_phone:'Телефон / WhatsApp',lbl_dob:'Дата рождения',lbl_passno:'Паспорт / ID',lbl_country:'Гражданство',lbl_prof:'Профессия',
@@ -3841,7 +3842,8 @@ function renderEmpPortal(){
   if(ban){
     ban.style.background=approved?"#ecfdf5":"#fef3c7";
     ban.style.color=approved?"#065f46":"#92400e";
-    ban.textContent=approved?(x()==="ru"?`✓ Одобрено: ${empProf.companyName}`:`✓ Approved Employer: ${empProf.companyName} (${empProf.city||""})`):(x()==="ru"?`⏳ На проверке директора: ${empProf.companyName}`:`⏳ Pending Director Approval: ${empProf.companyName}`);
+    const empLoc=[empProf.city,empProf.country].filter(Boolean).join(", ");
+    ban.textContent=approved?(x()==="ru"?`✓ Одобрено: ${empProf.companyName}${empLoc?" ("+empLoc+")":""}`:`✓ Approved Employer: ${empProf.companyName}${empLoc?" ("+empLoc+")":""}`):(x()==="ru"?`⏳ На проверке директора: ${empProf.companyName}`:`⏳ Pending Director Approval: ${empProf.companyName}`);
   }
   if(form) form.style.display=approved?"block":"none";
   if(tb){
@@ -3916,13 +3918,16 @@ function renderDirAdmin(){
   }
   const eb=o("dirEmployersBody");
   if(eb){
+    const fmtEmpDt=(ts)=>{try{let d=null;if(ts&&typeof ts.toDate==="function")d=ts.toDate();else if(ts&&typeof ts.seconds==="number")d=new Date(ts.seconds*1000);else if(typeof ts==="string"||typeof ts==="number")d=new Date(ts);if(!d||isNaN(d.getTime()))return "—";return d.toLocaleString(x()==="ru"?"ru-RU":"en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}catch{return "—";}};
     eb.innerHTML=allEmps.length?allEmps.map(em=>`<tr>
       <td><strong>${a(em.companyName||"Company")}</strong>${em.accountType==='agency'?' <span style="font-size:11px;padding:2px 6px;border-radius:6px;background:#e0f2fe;color:#0369a1;font-weight:700">🤝 Agency</span>':''}</td>
       <td>${a(em.email||"")}</td>
-      <td>${a(em.city||"")}</td>
+      <td>${a(em.city||"—")}</td>
+      <td>${a(em.country||"—")}</td>
+      <td style="white-space:nowrap;font-size:12.5px;color:var(--muted)">${a(fmtEmpDt(em.createdAt))}</td>
       <td><span style="padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:${em.status==='approved'?'#dcfce7':(em.status==='banned'?'#fee2e2':'#fef3c7')};color:${em.status==='approved'?'#166534':(em.status==='banned'?'#991b1b':'#92400e')}">${a(em.status||'pending')}</span></td>
       <td style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-p" style="padding:5px 10px;font-size:12px" onclick="window.MS_AUTH.dirToggleEmp('${a(em.uid)}','${em.status==='approved'?'pending':'approved'}')">${em.status==='approved'?'Suspend':'Approve'}</button><button type="button" class="btn btn-g" style="padding:5px 10px;font-size:12px;color:#dc2626" onclick="window.MS_AUTH.dirToggleEmp('${a(em.uid)}','banned')">Ban</button></td>
-    </tr>`).join(""):`<tr><td colspan="5" style="color:var(--muted)">No employers registered yet.</td></tr>`;
+    </tr>`).join(""):`<tr><td colspan="7" style="color:var(--muted)">No employers registered yet.</td></tr>`;
   }
   const bb=o("dirBlacklistBody");
   if(bb){
@@ -3941,15 +3946,17 @@ Object.assign(mt, {
     u("empPortalErr","");
     const comp=(o("empRegCompany")?.value||"").trim();
     const city=(o("empRegCity")?.value||"").trim();
+    const country=(o("empRegCountry")?.value||"").trim();
     const em=T(o("empAuthEmail")?.value||"").toLowerCase();
     const pw=o("empAuthPass")?.value||"";
     if(!P(em)){ u("empPortalErr","Enter a valid work email."); return; }
     if(pw.length<6){ u("empPortalErr","Password must be at least 6 characters."); return; }
     if(mode==="signup" && !comp){ u("empPortalErr","Enter your Company Name."); return; }
+    if(mode==="signup" && !country){ u("empPortalErr",x()==="ru"?"Укажите страну.":"Enter your Country."); return; }
     try{
       const cred = mode==="signup" ? await it(_,em,pw) : await J(_,em,pw);
       if(mode==="signup"){
-        const accType=o("empRegType")?.value||"employer"; const data={uid:cred.user.uid,companyName:comp,city,email:em,accountType:accType,status:"pending",createdAt:E()};
+        const accType=o("empRegType")?.value||"employer"; const data={uid:cred.user.uid,companyName:comp,city,country,email:em,accountType:accType,status:"pending",createdAt:E()};
         await R($(p,"employers",cred.user.uid),data);
         empProf=data;
       }else{
