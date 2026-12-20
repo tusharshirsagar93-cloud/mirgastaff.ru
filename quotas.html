@@ -1162,6 +1162,59 @@
       document.getElementById('upsellTitle').textContent = t.upsellTitle;
       document.getElementById('btnUpsellCta').textContent = t.upsellCta;
       document.getElementById('footerNote').textContent = t.footerNote;
+      (function(){
+        var ru = state.lang === 'ru';
+        var pr = window.MS_CURRENCY ? window.MS_CURRENCY.getPrice(state.country) : { rub: 2500, usdt: 25, localFormatted: '' };
+        var pTxt = fmt(pr.rub) + ' ₽ / ' + pr.usdt + ' USDT';
+        var locSuf = pr.localFormatted ? ' · ≈ ' + pr.localFormatted : '';
+        var qMap = {
+          // Step 1 Registration Form labels
+          lblRegCountry: ru ? 'Ваша страна (106 стран)' : 'Your Country (106 Countries)',
+          lblRegProf: ru ? 'Ваша специальность' : 'Your Specialty',
+          lblRegName: ru ? 'Ваше имя' : 'Your Name',
+          lblRegContact: ru ? 'WhatsApp / Телефон' : 'WhatsApp / Phone',
+          // Paid Archive View
+          archTag: ru ? ('Платный Архив • Те же цены (' + pTxt + ')') : ('Paid Archive • Same Pricing (' + pTxt + ')'),
+          archTitle: ru ? 'Архив прошлых приказов — для переговоров на перспективу' : 'Archive of Past Orders — For Future Negotiations',
+          archSub: ru ? ('Организации из прошлых приказов регулярно продлевают квоты. Доступ к архивным пакетам открывается на тех же условиях — ' + pTxt + ' за 1 пакет по специальности, только внутри личного кабинета.') : ('Organizations from past Ministry orders regularly renew their quotas. Archive packs unlock on the same terms — ' + pTxt + ' per specialty pack, strictly inside your account.'),
+          btnBackFromArchive: ru ? '← К текущим квотам 2026' : '← Back to 2026 Active Quotas',
+          archCurrentTag: ru ? ('Текущий приказ • ' + pTxt + ' за пакет') : ('Current Order • ' + pTxt + ' per pack'),
+          archCurrentDesc: ru ? '3 325 организаций • 264 302 квоты • 1 138 специальностей. Перейдёт в Архив сразу после выхода нового приказа.' : '3,325 organizations • 264,302 quotas • 1,138 professions. Moves to Archive once the next Ministry order is released.',
+          btnOpenCurrentFromArch: ru ? 'Открыть каталог →' : 'Open Catalog →',
+          archOldTag: ru ? ('Архив • Платный доступ (' + pTxt + ')') : ('Archive • Paid Access (' + pTxt + ')'),
+          archOldTitle: ru ? 'Архивные приказы Минтруда РФ (2024–2025)' : 'Archived Ministry of Labor Orders (2024–2025)',
+          archOldDesc: ru ? 'Полные реквизиты организаций (регион, адрес, ИНН, специальности) для переговоров на перспективу. Без скачивания Excel — просмотр внутри кабинета.' : 'Full organization details (region, legal address, INN, professions) for future outreach. No Excel export — view inside your account.',
+          btnUnlockArchive: ru ? ('🔓 Открыть пакет Архива (' + pTxt + locSuf + ')') : ('🔓 Unlock Archive Pack (' + pTxt + locSuf + ')'),
+          // Hiring Support Modal
+          supModalTag: ru ? 'Сопровождение найма' : 'Hiring Support',
+          supModalTitle: ru ? 'Оставить заявку' : 'Submit Support Request',
+          supLblOrg: ru ? 'Организация / Пакет' : 'Organization / Pack',
+          supLblName: ru ? 'Ваше имя' : 'Your Name',
+          supLblContact: ru ? 'WhatsApp / Telegram / Телефон' : 'WhatsApp / Telegram / Phone',
+          btnSubmitSupport: ru ? 'Отправить заявку' : 'Submit Request',
+          // Director Quotas Manager banner
+          dqSummarySub: ru ? 'Полная открытая база 106 стран (3 325 организаций • 264 302 квоты), тарифы и таймер, заказы на открытие и заявки на сопровождение.' : 'Full unblurred 106-country database (3,325 organizations • 264,302 workers), pricing & countdown timer, unlock orders, and Hiring Support leads.'
+        };
+        Object.keys(qMap).forEach(function(id){ var el = document.getElementById(id); if (el) el.textContent = qMap[id]; });
+        var rn = document.getElementById('regName'); if (rn) rn.placeholder = ru ? 'Например: Rajesh Kumar' : 'e.g. Rajesh Kumar';
+        var sn = document.getElementById('supInputName'); if (sn) sn.placeholder = ru ? 'Например: Rajesh / Агентство' : 'e.g. Rajesh / Agency';
+        var sc = document.getElementById('supInputContact'); if (sc) sc.placeholder = ru ? '+91 ... или @username' : '+91 ... or @username';
+        // Translate Director Quotas Manager tabs & banner buttons seamlessly
+        var dqH2 = document.querySelector('#directorQuotasMgr .dq-banner h2');
+        if (dqH2) dqH2.textContent = ru ? '👑 Менеджер квот (Директор)' : '👑 Director Quotas Manager';
+        var dqBack = document.querySelector('#directorQuotasMgr .dq-b-actions a');
+        if (dqBack) dqBack.textContent = ru ? '← В панель директора' : '← Back to Director Panel';
+        var dqCust = document.querySelector('#directorQuotasMgr .dq-b-actions button.dq-btn-primary');
+        if (dqCust) dqCust.textContent = ru ? 'Вид клиента' : 'Customer View';
+        var tDb = document.querySelector('.dq-tab[data-dqtab="db"]');
+        if (tDb) tDb.textContent = ru ? '👑 Полная база (открытая)' : '👑 Full Database (Unblurred)';
+        var tPr = document.querySelector('.dq-tab[data-dqtab="pricing"]');
+        if (tPr) tPr.textContent = ru ? '💳 Тарифы и платежи' : '💳 Pricing & Payment Settings';
+        var tOrd = document.querySelector('.dq-tab[data-dqtab="orders"]');
+        if (tOrd) { var oc = (document.getElementById('dqOrdersCnt')||{}).textContent || '0'; tOrd.innerHTML = (ru ? '🔓 Заказы и поступления (<span id="dqOrdersCnt">' : '🔓 Unlock Orders (<span id="dqOrdersCnt">') + oc + '</span>)'; }
+        var tLd = document.querySelector('.dq-tab[data-dqtab="leads"]');
+        if (tLd) { var lc = (document.getElementById('dqLeadsCnt')||{}).textContent || '0'; tLd.innerHTML = (ru ? '⚖️ Заявки на сопровождение (<span id="dqLeadsCnt">' : '⚖️ Hiring Support Leads (<span id="dqLeadsCnt">') + lc + '</span>)'; }
+      })();
 
       document.getElementById('btnStepGuest').className = 'seg-btn' + (state.view === 'guest' ? ' active' : '');
       document.getElementById('btnStepUser').className = 'seg-btn' + (state.view === 'registered' ? ' active-green' : '');

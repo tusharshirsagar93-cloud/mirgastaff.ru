@@ -1293,21 +1293,21 @@ footer ul a:hover .fic{color:#60a5fa}
       <div class="ms-dir-quota-card" id="dirQuotasPanel">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
           <div>
-            <div style="font-weight:800;font-size:15px;color:#0f172a">🏛 Work Quotas Pricing &amp; Countdown Discount Timer</div>
-            <div style="font-size:12.5px;color:#64748b">Control specialty pack price (default 2 500 ₽ / 25 USDT) and time-limited promo countdown on Homepage &amp; Quotas page.</div>
+            <div style="font-weight:800;font-size:15px;color:#0f172a" data-i18n="dq_card_t">🏛 Work Quotas Pricing &amp; Countdown Discount Timer</div>
+            <div style="font-size:12.5px;color:#64748b" data-i18n="dq_card_d">Control specialty pack price (default 2 500 ₽ / 25 USDT) and time-limited promo countdown on Homepage &amp; Quotas page.</div>
           </div>
-          <a href="quotas.html#director" style="background:#eff6ff;color:#1a73e8;border:1px solid #bfdbfe;padding:7px 13px;border-radius:8px;font-weight:700;font-size:12.5px;text-decoration:none">Open Quotas Manager →</a>
+          <a href="quotas.html#director" data-i18n="dq_open_mgr" style="background:#eff6ff;color:#1a73e8;border:1px solid #bfdbfe;padding:7px 13px;border-radius:8px;font-weight:700;font-size:12.5px;text-decoration:none">Open Quotas Manager →</a>
         </div>
         <div class="ms-dir-q-grid">
-          <div><label>Base Price (₽)</label><input type="number" id="dqBaseRub" value="2500" /></div>
-          <div><label>Base Price (USDT)</label><input type="number" id="dqBaseUsdt" value="25" /></div>
-          <div><label>Discount Timer</label><select id="dqEnabled"><option value="0">OFF (Standard Price)</option><option value="1">ON (Promo Active)</option></select></div>
-          <div><label>Promo Price (₽)</label><input type="number" id="dqPromoRub" value="1900" /></div>
-          <div><label>Promo Price (USDT)</label><input type="number" id="dqPromoUsdt" value="19" /></div>
-          <div><label>Duration (Hours)</label><input type="number" id="dqHours" value="12" min="1" max="168" /></div>
+          <div><label data-i18n="dq_base_rub">Base Price (₽)</label><input type="number" id="dqBaseRub" value="2500" /></div>
+          <div><label data-i18n="dq_base_usdt">Base Price (USDT)</label><input type="number" id="dqBaseUsdt" value="25" /></div>
+          <div><label data-i18n="dq_timer_lbl">Discount Timer</label><select id="dqEnabled"><option value="0" data-i18n="dq_timer_off">OFF (Standard Price)</option><option value="1" data-i18n="dq_timer_on">ON (Promo Active)</option></select></div>
+          <div><label data-i18n="dq_promo_rub">Promo Price (₽)</label><input type="number" id="dqPromoRub" value="1900" /></div>
+          <div><label data-i18n="dq_promo_usdt">Promo Price (USDT)</label><input type="number" id="dqPromoUsdt" value="19" /></div>
+          <div><label data-i18n="dq_dur_hrs">Duration (Hours)</label><input type="number" id="dqHours" value="12" min="1" max="168" /></div>
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          <button type="button" onclick="window.msSaveQuotaPromo()" style="background:#1a73e8;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">Save Quotas &amp; Timer Settings</button>
+          <button type="button" onclick="window.msSaveQuotaPromo()" data-i18n="dq_save_btn" style="background:#1a73e8;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">Save Quotas &amp; Timer Settings</button>
           <span id="dqSaveStatus" style="font-size:12.5px;font-weight:600;color:#16a34a"></span>
         </div>
       </div>
@@ -1399,11 +1399,11 @@ footer ul a:hover .fic{color:#60a5fa}
 
       <!-- Dedicated Blacklist Card -->
       <div class="dir-card">
-        <h3>🚫 Blacklist / Чёрный список</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Заблокированные или приостановленные компании. Нажмите «Восстановить», чтобы вернуть доступ.</p>
+        <h3 data-i18n="dir_bl_t">🚫 Blacklist</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px" data-i18n="dir_bl_d">Blocked or suspended accounts. Click "Restore" to reinstate access.</p>
         <div class="dir-table-wrap">
           <table class="dir-table">
-            <thead><tr><th>Company / Name</th><th>Email &amp; Type</th><th>Status</th><th>Action</th></tr></thead>
+            <thead><tr><th data-i18n="dir_bl_col1">Company / Name</th><th data-i18n="dir_bl_col2">Email &amp; Type</th><th data-i18n="th_status">Status</th><th data-i18n="th_act">Action</th></tr></thead>
             <tbody id="dirBlacklistBody"></tbody>
           </table>
         </div>
@@ -1817,7 +1817,7 @@ const I18N={
     step1_t:'100% Free & Direct Hiring',step1_d:'Create your profile free in 2 minutes with work photos & skills. Apply directly to jobs with zero agency fees.',
     step2_t:'Visa Support & Legal Clearance',step2_d:'Check Visa Sponsorship on every job. MigraStaff supports lawful work invitations, patents, and contracts.',
     step3_t:'Locked Privacy & EN ⇄ RU Chat',step3_d:'Your passport & contacts stay private. Message the Director directly with automatic EN ⇄ RU translation.',
-    rt_strip_t:'Popular Hiring Routes & Guides',rt_strip_all:'All Routes →',rt_c_ru:'🇷🇺 Jobs in Russia',rt_emp:'🏢 For Employers & Help',rt_js:'🧳 Relocation Checklist',rt_gd:'📘 Visa & Patent Guides',hm_1:"🏢 Employers & Help",hm_2:"🧳 Jobseekers & Checklist",hm_3:"👥 Candidates (Employers)",hm_4:"🌍 Countries",hm_5:"✈️ Hiring Routes",hm_6:"📘 Visa & Patent Guides",hm_7:"📰 Blog & Articles",hm_8:"ℹ️ About MigraStaff",hm_9:"❓ FAQ",hm_10:"📍 Contacts & Map",hm_11:"⚖️ Legal & Privacy",cat_eyebrow:'Categories',cat_title:'Browse by profession',cat_workers:'workers',
+    rt_strip_t:'Popular Hiring Routes & Guides',rt_strip_all:'All Routes →',rt_c_ru:'🇷🇺 Jobs in Russia',rt_emp:'🏢 For Employers & Help',rt_js:'🧳 Relocation Checklist',rt_gd:'📘 Visa & Patent Guides',hm_bs:"💼 Business Setup",dq_card_t:"🏛 Work Quotas Pricing & Countdown Discount Timer",dq_card_d:"Control specialty pack price (default 2 500 ₽ / 25 USDT) and time-limited promo countdown on Homepage & Quotas page.",dq_open_mgr:"Open Quotas Manager →",dq_base_rub:"Base Price (₽)",dq_base_usdt:"Base Price (USDT)",dq_timer_lbl:"Discount Timer",dq_timer_off:"OFF (Standard Price)",dq_timer_on:"ON (Promo Active)",dq_promo_rub:"Promo Price (₽)",dq_promo_usdt:"Promo Price (USDT)",dq_dur_hrs:"Duration (Hours)",dq_save_btn:"Save Quotas & Timer Settings",dir_bl_t:"🚫 Blacklist",dir_bl_d:"Blocked or suspended accounts. Click Restore to reinstate access.",dir_bl_col1:"Company / Name",dir_bl_col2:"Email & Type",hm_1:"🏢 Employers & Help",hm_2:"🧳 Jobseekers & Checklist",hm_3:"👥 Candidates (Employers)",hm_4:"🌍 Countries",hm_5:"✈️ Hiring Routes",hm_6:"📘 Visa & Patent Guides",hm_7:"📰 Blog & Articles",hm_8:"ℹ️ About MigraStaff",hm_9:"❓ FAQ",hm_10:"📍 Contacts & Map",hm_11:"⚖️ Legal & Privacy",cat_eyebrow:'Categories',cat_title:'Browse by profession',cat_workers:'workers',
     feat_eyebrow:'Featured',feat_title:'Verified talent, ready to hire',feat_sub:'Hand-picked verified workers with proven experience and work portfolios.',
     jobs_eyebrow:'Open Vacancies',jobs_title:'Live Job Vacancies in Russia',jobs_sub:'Direct openings posted by MigraStaff Director. Register your profile or log in to apply and ask questions.',
     jobs_apply:'Apply / Message Director →',jobs_empty:'No open job vacancies listed right now. Check back soon or register your profile.',
@@ -1974,7 +1974,7 @@ const I18N={
     step1_t:'Бесплатно и без посредников',step1_d:'Создайте анкету с фото работ за 2 минуты бесплатно и откликайтесь напрямую без скрытых комиссий.',
     step2_t:'Виза, патент и законность',step2_d:'Проверяйте визовую поддержку в вакансиях. MigraStaff сопровождает легальное оформление в РФ.',
     step3_t:'Защита данных и чат EN ⇄ RU',step3_d:'Паспорт и контакты защищены. Прямой чат с директором и автоматическим переводом EN ⇄ RU.',
-    rt_strip_t:'Популярные направления и гайды',rt_strip_all:'Все направления →',rt_c_ru:'🇷🇺 Работа в России',rt_emp:'🏢 Работодателям и помощь',rt_js:'🧳 Чек-лист релокации',rt_gd:'📘 Гайды по визе и патенту',hm_1:"🏢 Работодателям и помощь",hm_2:"🧳 Соискателям и чек-лист",hm_3:"👥 Кандидаты",hm_4:"🌍 Страны",hm_5:"✈️ Направления",hm_6:"📘 Гайды по визе",hm_7:"📰 Блог и статьи",hm_8:"ℹ️ О компании",hm_9:"❓ Частые вопросы",hm_10:"📍 Контакты и карта",hm_11:"⚖️ Правовая информация",cat_eyebrow:'Категории',cat_title:'Поиск по профессии',cat_workers:'чел.',
+    rt_strip_t:'Популярные направления и гайды',rt_strip_all:'Все направления →',rt_c_ru:'🇷🇺 Работа в России',rt_emp:'🏢 Работодателям и помощь',rt_js:'🧳 Чек-лист релокации',rt_gd:'📘 Гайды по визе и патенту',hm_bs:"💼 Открытие бизнеса",dq_card_t:"🏛 Тарифы на квоты и таймер скидки",dq_card_d:"Управление ценой пакета по специальности (2 500 ₽ / 25 USDT) и акционным таймером на главной и странице квот.",dq_open_mgr:"Менеджер квот →",dq_base_rub:"Базовая цена (₽)",dq_base_usdt:"Базовая цена (USDT)",dq_timer_lbl:"Таймер скидки",dq_timer_off:"ВЫКЛ (Стандартная цена)",dq_timer_on:"ВКЛ (Акция активна)",dq_promo_rub:"Цена по акции (₽)",dq_promo_usdt:"Цена по акции (USDT)",dq_dur_hrs:"Длительность (часов)",dq_save_btn:"Сохранить тарифы и таймер",dir_bl_t:"🚫 Чёрный список",dir_bl_d:"Заблокированные или приостановленные аккаунты. Нажмите «Восстановить», чтобы вернуть доступ.",dir_bl_col1:"Компания / Имя",dir_bl_col2:"Email и тип",hm_1:"🏢 Работодателям и помощь",hm_2:"🧳 Соискателям и чек-лист",hm_3:"👥 Кандидаты",hm_4:"🌍 Страны",hm_5:"✈️ Направления",hm_6:"📘 Гайды по визе",hm_7:"📰 Блог и статьи",hm_8:"ℹ️ О компании",hm_9:"❓ Частые вопросы",hm_10:"📍 Контакты и карта",hm_11:"⚖️ Правовая информация",cat_eyebrow:'Категории',cat_title:'Поиск по профессии',cat_workers:'чел.',
     feat_eyebrow:'Рекомендуемые',feat_title:'Проверенные специалисты',feat_sub:'Отобранные проверенные рабочие с подтверждённым опытом и портфолио.',
     jobs_eyebrow:'Открытые вакансии',jobs_title:'Актуальные вакансии в России',jobs_sub:'Прямые вакансии от директора MigraStaff. Зарегистрируйтесь или войдите, чтобы откликнуться и задать вопрос.',
     jobs_apply:'Откликнуться / Написать директору →',jobs_empty:'Открытых вакансий пока нет. Загляните позже или создайте профиль.',
