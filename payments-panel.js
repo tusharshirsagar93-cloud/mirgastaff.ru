@@ -1,18 +1,13 @@
-/* MigraStaff Director Panel — Payments & Country Revenue Tab (Side-by-Side RUB/USDT + User Local Currency) */
+/* MigraStaff Director Panel — Native Payments & Country Revenue Card (dirPaymentsCard) */
 (function () {
-  if (window.__MS_PAYMENTS_PANEL_INIT__) return;
-  window.__MS_PAYMENTS_PANEL_INIT__ = true;
+  let cachedOrders = [];
+  let statusFilter = 'all';
 
   function isRu() {
-    try {
-      if (typeof curLang !== 'undefined') return curLang === 'ru';
-    } catch (e) {}
-    try {
-      const l = localStorage.getItem('migrastaff_lang') || localStorage.getItem('ms_lang') || localStorage.getItem('lang');
-      if (l === 'ru') return true;
-      if (l === 'en') return false;
-    } catch (e) {}
-    return /[А-Яа-яЁё]{3,}/.test((document.querySelector('h1') || document.body).textContent);
+    const sel = document.getElementById('langSelect');
+    if (sel && (sel.value === 'ru' || sel.value === 'en')) return sel.value === 'ru';
+    const navLinks = Array.from(document.querySelectorAll('header a, nav a')).slice(1, 5);
+    return navLinks.some(a => /[А-Яа-яЁё]{3,}/.test(a.textContent));
   }
 
   function esc(s) {
@@ -28,41 +23,34 @@
     const st = document.createElement('style');
     st.id = 'msDirPayCss';
     st.textContent = `
-      #msDirPayTabBtn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.2;transition:all .15s ease;white-space:nowrap}
-      #msDirPayTabBtn:hover{border-color:#1a73e8;color:#1a73e8;background:#f8fafc}
-      #msDirPayTabBtn.ms-pay-active{background:#1a73e8 !important;color:#fff !important;border-color:#1a73e8 !important;box-shadow:0 4px 12px rgba(26,115,232,.25)}
-      .msp-payments-open button:not(#msDirPayTabBtn){background:#fff !important;color:#334155 !important;border-color:#e2e8f0 !important;box-shadow:none !important}
-      #msDirPaymentsPanel .msp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-      #msDirPaymentsPanel .msp-head h3{margin:0;font-size:17px;font-weight:800;color:#0f172a}
-      #msDirPaymentsPanel .msp-sub{font-size:12.5px;color:#64748b;margin:3px 0 0}
-      #msDirPaymentsPanel .msp-ref-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:12px;font-weight:700;color:#0f172a !important;background:#f8fafc !important;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;font-family:inherit}
-      #msDirPaymentsPanel .msp-ref-btn:hover{background:#e2e8f0 !important;border-color:#94a3b8}
-      #msDirPaymentsPanel .msp-qlink{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:12px;font-weight:700;color:#1e40af !important;background:#eff6ff !important;border:1px solid #bfdbfe;border-radius:8px;text-decoration:none}
-      #msDirPaymentsPanel .msp-qlink:hover{background:#dbeafe !important}
-      #msDirPaymentsPanel .msp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
-      #msDirPaymentsPanel .msp-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
-      #msDirPaymentsPanel .msp-kpi .k{font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;margin-bottom:4px}
-      #msDirPaymentsPanel .msp-kpi .v{font-size:18px;font-weight:800;color:#0f172a}
-      #msDirPaymentsPanel .msp-kpi .s{font-size:11.5px;color:#475569;margin-top:2px}
-      #msDirPaymentsPanel .msp-side-ru{display:inline-block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:8px;padding:3px 8px;font-weight:800;font-size:12.5px;white-space:nowrap}
-      #msDirPaymentsPanel .msp-side-loc{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:8px;padding:3px 8px;font-weight:800;font-size:12.5px;white-space:nowrap}
-      #msDirPaymentsPanel .msp-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
-      #msDirPaymentsPanel .msp-badge-ok{background:#dcfce7;color:#15803d}
-      #msDirPaymentsPanel .msp-badge-pend{background:#fef3c7;color:#b45309}
-      #msDirPaymentsPanel .msp-act-btn{background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#1a73e8;cursor:pointer;white-space:nowrap}
-      #msDirPaymentsPanel .msp-act-btn:hover{background:#eff6ff;border-color:#1a73e8}
-      #msDirPaymentsPanel .msp-sec-title{font-size:14.5px;font-weight:800;color:#0f172a;margin:18px 0 8px}
-      #msDirPaymentsPanel .msp-cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 12px}
-      #msDirPaymentsPanel .msp-cfg-grid label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px}
-      #msDirPaymentsPanel .msp-cfg-grid input{width:100%;height:38px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:13px;box-sizing:border-box}
-      #msDirPaymentsPanel .msp-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-      #msDirPaymentsPanel .msp-filter-row select{height:34px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font-size:12.5px;background:#fff;color:#0f172a}
+      #dirPaymentsCard .msp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+      #dirPaymentsCard .msp-head h3{margin:0;font-size:17px;font-weight:800;color:#0f172a}
+      #dirPaymentsCard .msp-sub{font-size:12.5px;color:#64748b;margin:3px 0 0}
+      #dirPaymentsCard .msp-ref-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:12px;font-weight:700;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;font-family:inherit}
+      #dirPaymentsCard .msp-ref-btn:hover{background:#e2e8f0;border-color:#94a3b8}
+      #dirPaymentsCard .msp-qlink{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:12px;font-weight:700;color:#1e40af;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;text-decoration:none}
+      #dirPaymentsCard .msp-qlink:hover{background:#dbeafe}
+      #dirPaymentsCard .msp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+      #dirPaymentsCard .msp-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
+      #dirPaymentsCard .msp-kpi .k{font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;margin-bottom:4px}
+      #dirPaymentsCard .msp-kpi .v{font-size:18px;font-weight:800;color:#0f172a}
+      #dirPaymentsCard .msp-kpi .s{font-size:11.5px;color:#475569;margin-top:2px}
+      #dirPaymentsCard .msp-side-ru{display:inline-block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:8px;padding:3px 8px;font-weight:800;font-size:12.5px;white-space:nowrap}
+      #dirPaymentsCard .msp-side-loc{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:8px;padding:3px 8px;font-weight:800;font-size:12.5px;white-space:nowrap}
+      #dirPaymentsCard .msp-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+      #dirPaymentsCard .msp-badge-ok{background:#dcfce7;color:#15803d}
+      #dirPaymentsCard .msp-badge-pend{background:#fef3c7;color:#b45309}
+      #dirPaymentsCard .msp-act-btn{background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#1a73e8;cursor:pointer;white-space:nowrap}
+      #dirPaymentsCard .msp-act-btn:hover{background:#eff6ff;border-color:#1a73e8}
+      #dirPaymentsCard .msp-sec-title{font-size:14.5px;font-weight:800;color:#0f172a;margin:18px 0 8px}
+      #dirPaymentsCard .msp-cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 12px}
+      #dirPaymentsCard .msp-cfg-grid label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px}
+      #dirPaymentsCard .msp-cfg-grid input{width:100%;height:38px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:13px;box-sizing:border-box}
+      #dirPaymentsCard .msp-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+      #dirPaymentsCard .msp-filter-row select{height:34px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font-size:12.5px;background:#fff;color:#0f172a}
     `;
     document.head.appendChild(st);
   }
-
-  let cachedOrders = [];
-  let statusFilter = 'all';
 
   function readLocalOrders() {
     try {
@@ -82,17 +70,10 @@
     }
   }
 
-  function renderPaymentsUI() {
-    const panel = document.getElementById('msDirPaymentsPanel');
-    if (!panel) return;
-    const ru = isRu();
+  function drawPaymentsCard(box, ru) {
+    if (!box) return;
     const arr = cachedOrders.length ? cachedOrders : readLocalOrders();
     const pc = readPayConfig();
-
-    const tabBtn = document.getElementById('msDirPayTabBtn');
-    if (tabBtn) {
-      tabBtn.innerHTML = ru ? '💳 Оплаты' : '💳 Payments';
-    }
 
     let totRub = 0, totUsdt = 0, cntRub = 0, cntUsdt = 0, cntPending = 0;
     const byCountry = {};
@@ -185,7 +166,7 @@
           </tr>`;
         }).join('');
 
-    panel.innerHTML = `
+    box.innerHTML = `
       <div class="msp-head">
         <div>
           <h3>${ru ? '💳 Поступления и оплаты (Рубли / USDT ⇄ Валюта работника)' : '💳 Incoming Payments (RUB / USDT ⇄ User Currency)'}</h3>
@@ -276,11 +257,32 @@
         <span id="mspCfgMsg" style="font-size:12.5px;font-weight:700;color:#16a34a"></span>
       </div>
     `;
+    box.dataset.mspRendered = '1';
+    box.dataset.mspLang = ru ? 'ru' : 'en';
   }
+
+  // Native hook called by director-tabs.js (identical to renderAgenciesDirCard)
+  window.renderPaymentsDirCard = function (dir, ru) {
+    if (!dir) return;
+    injectCss();
+    let box = document.getElementById('dirPaymentsCard');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'dirPaymentsCard';
+      box.className = 'dir-card';
+      box.style.display = 'none';
+      dir.appendChild(box);
+    }
+    const langKey = ru ? 'ru' : 'en';
+    if (!box.dataset.mspRendered || box.dataset.mspLang !== langKey) {
+      drawPaymentsCard(box, ru);
+    }
+  };
 
   window.msDirSetPayFilter = function (val) {
     statusFilter = val || 'all';
-    renderPaymentsUI();
+    const box = document.getElementById('dirPaymentsCard');
+    if (box) drawPaymentsCard(box, isRu());
   };
 
   window.msDirRefreshPayments = async function (force) {
@@ -297,7 +299,8 @@
         await window.MS_AUTH.loadQuotaPromo(!!force);
       }
     } catch (e) {}
-    renderPaymentsUI();
+    const box = document.getElementById('dirPaymentsCard');
+    if (box) drawPaymentsCard(box, isRu());
   };
 
   window.msDirTogglePayOrder = async function (btn) {
@@ -315,7 +318,8 @@
         await window.MS_AUTH.updateQuotaOrderStatus(id, nextSt);
       }
     } catch (e) {}
-    renderPaymentsUI();
+    const box = document.getElementById('dirPaymentsCard');
+    if (box) drawPaymentsCard(box, isRu());
   };
 
   window.msDirSavePaySettings = async function () {
@@ -343,129 +347,4 @@
       setTimeout(function () { msg.textContent = ''; }, 5000);
     }
   };
-
-  function findAgenciesTabBtn() {
-    const dash = document.getElementById('directorDashboard');
-    const scope = dash || document;
-    const buttons = Array.from(scope.querySelectorAll('button'));
-    return buttons.find(function (b) {
-      if (b.id === 'msDirPayTabBtn') return false;
-      const t = (b.textContent || '').trim().toLowerCase();
-      return t === 'agencies' || t.indexOf('agencies') !== -1 || t.indexOf('агентства') !== -1;
-    }) || null;
-  }
-
-  function findDirectChild(root, descendant) {
-    let cur = descendant;
-    while (cur && cur.parentElement && cur.parentElement !== root) {
-      cur = cur.parentElement;
-    }
-    return (cur && cur.parentElement === root) ? cur : descendant;
-  }
-
-  function mountPaymentsTab() {
-    if (document.getElementById('msDirPayTabBtn')) return true;
-    const dirRoot = document.getElementById('directorDashboard');
-    const agBtn = findAgenciesTabBtn();
-    if (!dirRoot || !agBtn || !agBtn.parentElement) return false;
-
-    injectCss();
-    const tabBar = agBtn.parentElement;
-    const tabBarTopNode = findDirectChild(dirRoot, tabBar);
-
-    const payBtn = document.createElement('button');
-    payBtn.type = 'button';
-    payBtn.id = 'msDirPayTabBtn';
-    const agCls = (agBtn.className || '').replace(/\b(active|on|is-active|dt-active|dir-tab-active|selected)\b/g, '').trim();
-    if (agCls) payBtn.className = agCls;
-    payBtn.innerHTML = isRu() ? '💳 Оплаты' : '💳 Payments';
-    agBtn.insertAdjacentElement('afterend', payBtn);
-
-    let panel = document.getElementById('msDirPaymentsPanel');
-    if (!panel) {
-      panel = document.createElement('div');
-      panel.id = 'msDirPaymentsPanel';
-      panel.className = 'dir-card';
-      panel.style.display = 'none';
-      if (tabBarTopNode && tabBarTopNode.parentElement === dirRoot) {
-        tabBarTopNode.insertAdjacentElement('afterend', panel);
-      } else {
-        dirRoot.appendChild(panel);
-      }
-    }
-
-    function hideOtherTabPanels() {
-      let sib = tabBarTopNode.nextElementSibling;
-      while (sib) {
-        if (sib.id !== 'msDirPaymentsPanel') {
-          sib.dataset.mspHidden = '1';
-          sib.style.setProperty('display', 'none', 'important');
-        }
-        sib = sib.nextElementSibling;
-      }
-      // Explicitly hide Agencies card even if placed elsewhere inside directorDashboard
-      const agCard = document.getElementById('dirAgenciesCard');
-      if (agCard) {
-        agCard.dataset.mspHidden = '1';
-        agCard.style.setProperty('display', 'none', 'important');
-      }
-    }
-
-    function restoreOtherTabPanels() {
-      Array.from(dirRoot.querySelectorAll('[data-msp-hidden="1"]')).forEach(function (el) {
-        el.style.removeProperty('display');
-        delete el.dataset.mspHidden;
-      });
-    }
-
-    payBtn.addEventListener('click', function () {
-      tabBar.classList.add('msp-payments-open');
-      payBtn.classList.add('ms-pay-active');
-      payBtn.setAttribute('aria-selected', 'true');
-
-      hideOtherTabPanels();
-      panel.style.setProperty('display', 'block', 'important');
-      renderPaymentsUI();
-      window.msDirRefreshPayments(false);
-    });
-
-    tabBar.addEventListener('click', function (ev) {
-      const clickedBtn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
-      if (clickedBtn && clickedBtn.id !== 'msDirPayTabBtn') {
-        tabBar.classList.remove('msp-payments-open');
-        payBtn.classList.remove('ms-pay-active', 'active', 'on');
-        payBtn.setAttribute('aria-selected', 'false');
-        panel.style.setProperty('display', 'none', 'important');
-        restoreOtherTabPanels();
-      }
-    }, true);
-
-    return true;
-  }
-
-  let tries = 0;
-  const iv = setInterval(function () {
-    tries += 1;
-    if (mountPaymentsTab() || tries > 60) {
-      clearInterval(iv);
-    }
-  }, 250);
-
-  const obs = new MutationObserver(function () {
-    if (document.getElementById('msDirPayTabBtn')) return;
-    mountPaymentsTab();
-  });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-
-  let lastRu = isRu();
-  setInterval(function () {
-    const nowRu = isRu();
-    if (nowRu !== lastRu) {
-      lastRu = nowRu;
-      const p = document.getElementById('msDirPaymentsPanel');
-      if (p && p.style.display !== 'none') renderPaymentsUI();
-      const b = document.getElementById('msDirPayTabBtn');
-      if (b) b.innerHTML = nowRu ? '💳 Оплаты' : '💳 Payments';
-    }
-  }, 800);
 })();

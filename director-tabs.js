@@ -11,6 +11,7 @@
     if(!el || el.tagName !== 'DIV' || el.id === 'dirTabBar') return '';
     if(el.id === 'dirMvdCard') return 'mvd';
     if(el.id === 'dirAgenciesCard') return 'agencies';
+    if(el.id === 'dirPaymentsCard') return 'payments';
     if(/Authorize Director Email|Company Email Routing|director@company\.com/i.test(el.textContent)) return '';
     if(/Director Control Panel|Панель управления директора/i.test(el.textContent) && !el.querySelector('#dirAppsTitle')) return '';
     if(el.querySelector('[data-i18n="dir_job_post_t"], [data-i18n="dir_job_list_t"]')) return 'jobs';
@@ -34,6 +35,7 @@
     const ru = isRu();
     if(window.renderMvdDocsCard) window.renderMvdDocsCard(dir, ru);
     if(window.renderAgenciesDirCard) window.renderAgenciesDirCard(dir, ru);
+    if(window.renderPaymentsDirCard) window.renderPaymentsDirCard(dir, ru);
 
     const cards = [];
     Array.from(dir.children).forEach(el => {
@@ -46,13 +48,14 @@
     if(!cards.length) return;
 
     const defs = [
-      {id:'jobs',     lbl: ru ? '📢 Вакансии' : '📢 Jobs'},
+      {id:'jobs',     lbl: ru ? '💼 Вакансии' : '💼 Jobs'},
       {id:'apps',     lbl: ru ? '📋 Отклики' : '📋 Job Applications'},
       {id:'emps',     lbl: ru ? '🏢 Работодатели' : '🏢 Employers'},
       {id:'bl',       lbl: ru ? '🚫 Чёрный список' : '🚫 Blacklist'},
       {id:'cands',    lbl: ru ? '👥 Кандидаты' : '👥 Candidates'},
       {id:'mvd',      lbl: ru ? '📄 Документы РФ' : '📄 MVD Docs'},
-      {id:'agencies', lbl: ru ? '🏢 Агентства' : '🏢 Agencies'}
+      {id:'agencies', lbl: ru ? '🏢 Агентства' : '🏢 Agencies'},
+      {id:'payments', lbl: ru ? '💳 Оплаты' : '💳 Payments'}
     ];
 
     let bar = document.getElementById('dirTabBar');
@@ -63,7 +66,11 @@
       defs.forEach(d => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.onclick = () => { activeTab = d.id; applyDirectorTabs(); };
+        b.onclick = () => {
+          activeTab = d.id;
+          applyDirectorTabs();
+          if(d.id === 'payments' && window.msDirRefreshPayments) window.msDirRefreshPayments(false);
+        };
         bar.appendChild(b);
       });
       const firstBodyCard = cards.find(c => c.dataset.dirGroup === 'jobs');
