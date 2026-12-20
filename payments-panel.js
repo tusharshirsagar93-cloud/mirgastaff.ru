@@ -28,9 +28,16 @@
     const st = document.createElement('style');
     st.id = 'msDirPayCss';
     st.textContent = `
+      #msDirPayTabBtn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.2;transition:all .15s ease;white-space:nowrap}
+      #msDirPayTabBtn:hover{border-color:#1a73e8;color:#1a73e8;background:#f8fafc}
+      #msDirPayTabBtn.ms-pay-active{background:#1a73e8 !important;color:#fff !important;border-color:#1a73e8 !important;box-shadow:0 4px 12px rgba(26,115,232,.25)}
       #msDirPaymentsPanel .msp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
       #msDirPaymentsPanel .msp-head h3{margin:0;font-size:17px;font-weight:800;color:#0f172a}
       #msDirPaymentsPanel .msp-sub{font-size:12.5px;color:#64748b;margin:3px 0 0}
+      #msDirPaymentsPanel .msp-ref-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:12px;font-weight:700;color:#0f172a !important;background:#f8fafc !important;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;font-family:inherit}
+      #msDirPaymentsPanel .msp-ref-btn:hover{background:#e2e8f0 !important;border-color:#94a3b8}
+      #msDirPaymentsPanel .msp-qlink{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:12px;font-weight:700;color:#1e40af !important;background:#eff6ff !important;border:1px solid #bfdbfe;border-radius:8px;text-decoration:none}
+      #msDirPaymentsPanel .msp-qlink:hover{background:#dbeafe !important}
       #msDirPaymentsPanel .msp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
       #msDirPaymentsPanel .msp-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
       #msDirPaymentsPanel .msp-kpi .k{font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;margin-bottom:4px}
@@ -48,7 +55,7 @@
       #msDirPaymentsPanel .msp-cfg-grid label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px}
       #msDirPaymentsPanel .msp-cfg-grid input{width:100%;height:38px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:13px;box-sizing:border-box}
       #msDirPaymentsPanel .msp-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-      #msDirPaymentsPanel .msp-filter-row select{height:34px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font-size:12.5px;background:#fff}
+      #msDirPaymentsPanel .msp-filter-row select{height:34px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font-size:12.5px;background:#fff;color:#0f172a}
     `;
     document.head.appendChild(st);
   }
@@ -81,7 +88,6 @@
     const arr = cachedOrders.length ? cachedOrders : readLocalOrders();
     const pc = readPayConfig();
 
-    // Update tab label language
     const tabBtn = document.getElementById('msDirPayTabBtn');
     if (tabBtn) {
       tabBtn.innerHTML = ru ? '💳 Оплаты' : '💳 Payments';
@@ -185,8 +191,8 @@
           <div class="msp-sub">${ru ? 'Слева — сумма в рублях / USDT, справа — сколько работник оплатил в своей национальной валюте.' : 'One side shows Ruble / USDT received; the other side shows what the worker paid in their own local currency.'}</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button type="button" id="mspRefreshBtn" class="btn-light" style="padding:7px 12px;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer" onclick="window.msDirRefreshPayments(true)">🔄 ${ru ? 'Обновить' : 'Refresh Live'}</button>
-          <a href="quotas.html#director" class="btn-light" style="padding:7px 12px;font-size:12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:8px;text-decoration:none;font-weight:700">${ru ? 'Менеджер квот →' : 'Quotas Manager →'}</a>
+          <button type="button" id="mspRefreshBtn" class="msp-ref-btn" onclick="window.msDirRefreshPayments(true)">🔄 ${ru ? 'Обновить' : 'Refresh Live'}</button>
+          <a href="quotas.html#director" class="msp-qlink">${ru ? 'Менеджер квот →' : 'Quotas Manager →'}</a>
         </div>
       </div>
 
@@ -346,6 +352,18 @@
     }) || null;
   }
 
+  function getDirDashRoot(el) {
+    return document.getElementById('dirDash') || (el && el.closest('#directorView')) || (el && el.parentElement && el.parentElement.parentElement);
+  }
+
+  function findDirectChild(root, descendant) {
+    let cur = descendant;
+    while (cur && cur.parentElement && cur.parentElement !== root) {
+      cur = cur.parentElement;
+    }
+    return (cur && cur.parentElement === root) ? cur : descendant;
+  }
+
   function mountPaymentsTab() {
     if (document.getElementById('msDirPayTabBtn')) return true;
     const agBtn = findAgenciesTabBtn();
@@ -353,61 +371,90 @@
 
     injectCss();
     const tabBar = agBtn.parentElement;
+    const dirRoot = getDirDashRoot(tabBar);
+    const tabBarTopNode = dirRoot ? findDirectChild(dirRoot, tabBar) : tabBar;
 
-    // Create Payments button cloning Agencies button's exact class
+    // Create Payments button styled identically to Agencies pill
     const payBtn = document.createElement('button');
     payBtn.type = 'button';
     payBtn.id = 'msDirPayTabBtn';
-    payBtn.className = (agBtn.className || '').replace(/\b(active|on)\b/g, '').trim();
+    const agCls = (agBtn.className || '').replace(/\b(active|on|is-active|dt-active|dir-tab-active)\b/g, '').trim();
+    if (agCls) payBtn.className = agCls;
     payBtn.innerHTML = isRu() ? '💳 Оплаты' : '💳 Payments';
     agBtn.insertAdjacentElement('afterend', payBtn);
 
-    // Find container for tab panels (parent of .dir-card siblings after tabBar)
-    const cardsHost = tabBar.parentElement || document.getElementById('dirDash');
     let panel = document.getElementById('msDirPaymentsPanel');
-    if (!panel && cardsHost) {
+    if (!panel && dirRoot) {
       panel = document.createElement('div');
       panel.id = 'msDirPaymentsPanel';
       panel.className = 'dir-card';
       panel.style.display = 'none';
-      cardsHost.appendChild(panel);
+      if (tabBarTopNode && tabBarTopNode.parentElement === dirRoot) {
+        tabBarTopNode.insertAdjacentElement('afterend', panel);
+      } else {
+        dirRoot.appendChild(panel);
+      }
     }
 
-    // Clicking our Payments tab activates it and hides sibling tab cards
-    payBtn.addEventListener('click', function () {
-      Array.from(tabBar.querySelectorAll('button')).forEach(function (b) {
-        b.classList.remove('active', 'on');
-      });
-      payBtn.classList.add('active');
-
-      // Hide all sibling panel cards after the tabBar (keep header banner, promo card, and tabBar visible)
-      let sib = tabBar.nextElementSibling;
+    function hideOtherTabPanels() {
+      if (!dirRoot || !tabBarTopNode) return;
+      let sib = tabBarTopNode.nextElementSibling;
       while (sib) {
         if (sib.id !== 'msDirPaymentsPanel') {
-          sib.style.display = 'none';
+          sib.dataset.mspHidden = '1';
+          sib.style.setProperty('display', 'none', 'important');
         }
         sib = sib.nextElementSibling;
       }
+    }
+
+    function restoreOtherTabPanels() {
+      if (!dirRoot || !tabBarTopNode) return;
+      let sib = tabBarTopNode.nextElementSibling;
+      while (sib) {
+        if (sib.id !== 'msDirPaymentsPanel' && sib.dataset.mspHidden === '1') {
+          sib.style.removeProperty('display');
+          delete sib.dataset.mspHidden;
+        }
+        sib = sib.nextElementSibling;
+      }
+    }
+
+    payBtn.addEventListener('click', function () {
+      Array.from(tabBar.querySelectorAll('button')).forEach(function (b) {
+        if (b.id !== 'msDirPayTabBtn') {
+          b.classList.remove('active', 'on', 'is-active', 'dt-active', 'dir-tab-active');
+          b.setAttribute('aria-selected', 'false');
+          b.style.background = '';
+          b.style.color = '';
+          b.style.borderColor = '';
+        }
+      });
+      payBtn.classList.add('ms-pay-active');
+      payBtn.setAttribute('aria-selected', 'true');
+
+      hideOtherTabPanels();
       if (panel) {
-        panel.style.display = 'block';
+        panel.style.setProperty('display', 'block', 'important');
         renderPaymentsUI();
         window.msDirRefreshPayments(false);
       }
     });
 
-    // Clicking any other tab hides our Payments panel cleanly
+    // Capture phase: when ANY other tab is clicked, hide Payments and clear our override before native tab handler runs
     tabBar.addEventListener('click', function (ev) {
       const clickedBtn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
       if (clickedBtn && clickedBtn.id !== 'msDirPayTabBtn') {
-        payBtn.classList.remove('active', 'on');
-        if (panel) panel.style.display = 'none';
+        payBtn.classList.remove('ms-pay-active', 'active', 'on');
+        payBtn.setAttribute('aria-selected', 'false');
+        if (panel) panel.style.setProperty('display', 'none', 'important');
+        restoreOtherTabPanels();
       }
     }, true);
 
     return true;
   }
 
-  // Mount as soon as Agencies tab appears (director-tabs.js + agencies-panel.js are deferred)
   let tries = 0;
   const iv = setInterval(function () {
     tries += 1;
@@ -422,7 +469,6 @@
   });
   obs.observe(document.documentElement, { childList: true, subtree: true });
 
-  // Sync language toggle seamlessly
   let lastRu = isRu();
   setInterval(function () {
     const nowRu = isRu();
