@@ -1367,7 +1367,7 @@
         closePayModal();
         render();
         showToast(state.lang === 'ru' ? '✓ Пакет открыт внутри кабинета (2 500 ₽ / 25 USDT).' : '✓ Specialty pack unlocked in account (2,500 ₽ / 25 USDT).');
-        try{var arr=JSON.parse(localStorage.getItem('ms_quota_orders_v1')||'[]');var ordObj={id:Date.now(),ts:new Date().toLocaleString(),country:(DATA.countries.find(x=>x.code===state.country)||{}).en||state.country,spec:catName(state.category),amount:'2 500 ₽ / 25 USDT',status:'Unlocked'};arr.unshift(ordObj);localStorage.setItem('ms_quota_orders_v1',JSON.stringify(arr));if(window.MS_QUOTAS_FB)window.MS_QUOTAS_FB.addOrder(ordObj);}catch(e){}
+        try{var arr=JSON.parse(localStorage.getItem('ms_quota_orders_v1')||'[]');var ordObj={id:Date.now(),ts:new Date().toLocaleString(),country:(DATA.countries.find(x=>x.code===state.country)||{}).en||state.country,countryCode:state.country,cat:state.category,spec:catName(state.category),amount:'2 500 ₽ / 25 USDT',status:'Unlocked'};arr.unshift(ordObj);localStorage.setItem('ms_quota_orders_v1',JSON.stringify(arr));if(window.MS_QUOTAS_FB)window.MS_QUOTAS_FB.addOrder(ordObj);}catch(e){}
       }
     });
 
@@ -1449,6 +1449,7 @@ document.addEventListener('click', function(e){
     var spec = (document.getElementById('dqSpecSel')||{}).value || 'all';
     var qStr = ((document.getElementById('dqSearchInp')||{}).value || '').trim().toLowerCase();
     var c = DATA.countries.find(function(x){ return x.code === cId; }) || DATA.countries[0];
+    if (c && window.MS_QUOTAS_FB && window.MS_QUOTAS_FB.ensureCountryLoaded) { window.MS_QUOTAS_FB.ensureCountryLoaded(c.code); }
     var det = (DATA.details && c) ? DATA.details[c.code] : null;
     var list = (det && det.orgs) ? det.orgs : [];
     dqFiltered = list.filter(function(o){
@@ -1482,7 +1483,7 @@ document.addEventListener('click', function(e){
       return '<div class="dq-org">' +
         '<div class="dq-org-top">' +
           '<div class="dq-org-name">#' + (idx+1) + ' ' + esc(o.n) + '</div>' +
-          '<div class="dq-org-w">' + Number(o.w||0).toLocaleString() + ' workers</div>' +
+          '<div class="dq-org-w">' + Number(o.t||o.w||0).toLocaleString() + ' workers</div>' +
         '</div>' +
         '<div class="dq-meta">' +
           '<div><b>INN</b><span style="font-family:monospace;font-weight:700;">' + esc(innVal) + '</span>' +
@@ -1746,9 +1747,42 @@ window.MS_QUOTAS_FB = {
       await updateDoc(doc(db, "quotaSupportLeads", String(id)), { status, updatedAt: serverTimestamp() });
     } catch (e) {}
   },
+  _srvLoaded: {},
+  _srvPending: {},
+  async ensureCountryLoaded(countryCode, cat = "all") {
+    const code = String(countryCode || "356").padStart(3, "0");
+    const cacheKey = code + ":" + cat;
+    if (this._srvLoaded[cacheKey] || this._srvPending[cacheKey] || !curUser) return;
+    this._srvPending[cacheKey] = true;
+    try {
+      const token = await curUser.getIdToken();
+      const resp = await fetch(`/api/quotas?country=${encodeURIComponent(code)}&cat=${encodeURIComponent(cat)}`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok && Array.isArray(data.orgs) && typeof DATA !== "undefined") {
+          if (!DATA.details) DATA.details = {};
+          if (!DATA.details[code]) DATA.details[code] = {};
+          DATA.details[code].orgs = data.orgs;
+          this._srvLoaded[cacheKey] = true;
+          if (window.location.hash === "#director" && window.msDqRenderDb) {
+            window.msDqRenderDb(false);
+          } else if (typeof render === "function") {
+            render();
+          }
+        }
+      }
+    } catch (e) {} finally {
+      delete this._srvPending[cacheKey];
+    }
+  },
   async syncAll(force = false) {
     setSyncBtnText("Syncing...");
-    await Promise.all([this.loadPromo(force), this.loadOrders(force), this.loadLeads(force)]);
+    const cSel = document.getElementById("dqCountrySel");
+    const cCode = (cSel && cSel.value) || "356";
+    if (force) { this._srvLoaded = {}; }
+    await Promise.all([this.loadPromo(force), this.loadOrders(force), this.loadLeads(force), this.ensureCountryLoaded(cCode, "all")]);
     setSyncBtnText("✓ Synced");
     setTimeout(() => setSyncBtnText("🔄 Sync Live"), 2000);
   }
