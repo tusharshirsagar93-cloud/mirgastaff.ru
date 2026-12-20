@@ -667,7 +667,8 @@
               <input id="regContact" type="text" placeholder="+91 ..." value="+91 98765 43210" required />
             </div>
           </div>
-          <div style="margin-top:18px;text-align:center;">
+          <div id="regLocalPriceBar" style="margin-top:14px;text-align:center;"></div>
+          <div style="margin-top:14px;text-align:center;">
             <button type="submit" id="btnRegSubmit" class="btn btn-p" style="padding:13px 28px;font-size:15px;">
               Зарегистрироваться и показать статистику →
             </button>
@@ -1177,7 +1178,20 @@
       document.getElementById('archiveView').classList.toggle('hidden', state.view !== 'archive');
 
       populateSelectors();
+      updateStep1LocalPrice();
       if (state.view === 'registered') renderRegisteredDashboard();
+    }
+
+    function updateStep1LocalPrice() {
+      const bar = document.getElementById('regLocalPriceBar');
+      if (!bar || !window.MS_CURRENCY) return;
+      const c = getCountry(state.country);
+      const cName = state.lang === 'ru' ? c.ru : c.en;
+      const pr = window.MS_CURRENCY.getPrice(state.country);
+      const txt = state.lang === 'ru'
+        ? `💳 1 пакет (${c.flag} ${cName}): <b>${fmt(pr.rub)} ₽ / ${pr.usdt} USDT</b>${pr.localFormatted ? ` · <span class="pm-local-pill">≈ ${pr.localFormatted}</span>` : ''}`
+        : `💳 1 Specialty Pack (${c.flag} ${cName}): <b>${fmt(pr.rub)} ₽ / ${pr.usdt} USDT</b>${pr.localFormatted ? ` · <span class="pm-local-pill">≈ ${pr.localFormatted}</span>` : ''}`;
+      bar.innerHTML = `<div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13px;color:var(--ink);">${txt}</div>`;
     }
 
     function renderRegisteredDashboard() {
@@ -1240,7 +1254,7 @@
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            ${!isCatOpen ? `<button type="button" id="btnActivePackUnlock" class="btn btn-p btn-sm">${t.unlockPack}</button>` : ''}
+            ${!isCatOpen ? `<button type="button" id="btnActivePackUnlock" class="btn btn-p btn-sm">${state.lang === 'ru' ? `🔓 Открыть пакет — ${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT` : `🔓 Unlock Pack — ${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT`}${_pr.localFormatted ? ` (≈ ${_pr.localFormatted})` : ''}</button>` : ''}
             <button type="button" id="btnSwitchSpecFromPack" class="btn btn-g btn-sm">${state.lang === 'ru' ? 'Изменить специальность в анкете' : 'Change Specialty in Profile'}</button>
           </div>
         </div>
@@ -1271,7 +1285,8 @@
       });
 
       const unlockBtn = document.getElementById('btnUnlockPack');
-      unlockBtn.textContent = unlocked ? t.unlockedPack : t.unlockPack;
+      const _unlLbl = (state.lang === 'ru' ? `🔓 Открыть пакет — ${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT` : `🔓 Unlock Pack — ${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT`) + (_pr.localFormatted ? ` (≈ ${_pr.localFormatted})` : '');
+      unlockBtn.textContent = unlocked ? t.unlockedPack : _unlLbl;
       unlockBtn.className = unlocked ? 'btn btn-sm tag-verified' : 'btn btn-p btn-sm';
 
       const visibleCount = unlocked ? filtered.length : Math.min(filtered.length, 4);
@@ -1369,7 +1384,7 @@
         paywall.classList.remove('hidden');
         document.getElementById('paywallTitle').textContent = t.paywallTitle;
         document.getElementById('paywallDesc').textContent = t.paywallDesc(cName, specName, activeCat[1]);
-        document.getElementById('btnPaywallUnlock').textContent = t.paywallUnlockBtn;
+        document.getElementById('btnPaywallUnlock').textContent = (state.lang === 'ru' ? `Открыть пакет за ${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT` : `Unlock Pack for ${fmt(_pr.rub)} ₽ / ${_pr.usdt} USDT`) + (_pr.localFormatted ? ` (≈ ${_pr.localFormatted})` : '');
         document.getElementById('btnPaywallSupport').textContent = t.paywallSupportBtn;
       } else {
         paywall.classList.add('hidden');
@@ -1490,6 +1505,12 @@
       state.payChannel = state.country === '643' ? 'ru' : 'intl';
       const tagEl = document.getElementById('payModalTag');
       if (tagEl) tagEl.textContent = (state.lang === 'ru' ? 'Оплата пакета • ' : 'Pack Unlock • ') + `${fmt(pr.rub)} ₽ / ${pr.usdt} USDT`;
+      const titleEl = document.getElementById('payModalTitle');
+      if (titleEl) titleEl.textContent = state.lang === 'ru' ? 'Открытие доступа к организациям' : 'Unlock Organization Details';
+      const noteEl = document.getElementById('payModalNote');
+      if (noteEl) noteEl.textContent = state.lang === 'ru'
+        ? 'Доступ открывается только внутри вашего личного кабинета на workmigrapro.com (без выгрузки Excel) после проверки оплаты.'
+        : 'Access unlocks strictly inside your account on workmigrapro.com (no Excel export) after payment verification.';
       document.getElementById('payModalSummary').innerHTML = `
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink2);">${state.lang === 'ru' ? 'Раздел:' : 'Section:'}</span><b>${isArchive ? (state.lang === 'ru' ? 'Архив приказов (2024–2025)' : 'Orders Archive (2024–2025)') : (state.lang === 'ru' ? 'Текущие квоты 2026' : '2026 Active Quotas')}</b></div>
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink2);">${state.lang === 'ru' ? 'Страна:' : 'Country:'}</span><b>${c.flag} ${cName}</b></div>
@@ -1532,7 +1553,7 @@
       render();
     });
 
-    document.getElementById('regCountry').addEventListener('change', (e) => { state.country = e.target.value; populateSelectors(); });
+    document.getElementById('regCountry').addEventListener('change', (e) => { state.country = e.target.value; populateSelectors(); updateStep1LocalPrice(); });
     document.getElementById('regForm').addEventListener('submit', (e) => {
       e.preventDefault();
       state.country = document.getElementById('regCountry').value;
