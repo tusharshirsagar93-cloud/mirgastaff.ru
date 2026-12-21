@@ -352,7 +352,7 @@
 <div id="msSharedPromoBar" style="display:none;background:linear-gradient(90deg,#fef3c7,#fde68a);border-bottom:1.5px solid #f59e0b;color:#92400e;padding:8px 16px;text-align:center;font-size:13px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
   <span id="msSharedPromoText">🔥 Special Offer: 1 specialty pack for 1 900 ₽ / 19 USDT (instead of 2 500 ₽)</span>
   <span id="msSharedPromoClock" style="margin-left:8px;background:#dc2626;color:#fff;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums">11:59:59</span>
-  <a href="index.html" style="margin-left:14px;color:#1e3a8a;text-decoration:underline;font-weight:700">← WorkMigraPro Home</a>
+  <a id="qBackHomeLink" href="index.html" style="margin-left:14px;color:#1e3a8a;text-decoration:underline;font-weight:700">← WorkMigraPro Home</a>
 </div>
 <script>
 (function(){
@@ -622,7 +622,7 @@
         <div class="archive-item">
           <div>
             <span class="tag-verified" id="archCurrentTag">Текущий приказ • 2 500 ₽ / 25 USDT за пакет</span>
-            <h3 style="font-size:15px;font-weight:700;margin-top:6px;">Приказ Минтруда РФ № 413 от 10.09.2026 (78 регионов, 106 стран)</h3>
+            <h3 id="archCurrentTitle" style="font-size:15px;font-weight:700;margin-top:6px;">Приказ Минтруда РФ № 413 от 10.09.2026 (78 регионов, 106 стран)</h3>
             <p style="font-size:13px;color:var(--ink2);margin-top:3px;" id="archCurrentDesc">3 325 организаций • 264 302 квоты • 1 138 специальностей. Перейдёт в Архив сразу после выхода нового приказа.</p>
           </div>
           <button id="btnOpenCurrentFromArch" type="button" class="btn btn-p btn-sm">Открыть каталог →</button>
@@ -1214,6 +1214,105 @@
         if (tOrd) { var oc = (document.getElementById('dqOrdersCnt')||{}).textContent || '0'; tOrd.innerHTML = (ru ? '🔓 Заказы и поступления (<span id="dqOrdersCnt">' : '🔓 Unlock Orders (<span id="dqOrdersCnt">') + oc + '</span>)'; }
         var tLd = document.querySelector('.dq-tab[data-dqtab="leads"]');
         if (tLd) { var lc = (document.getElementById('dqLeadsCnt')||{}).textContent || '0'; tLd.innerHTML = (ru ? '⚖️ Заявки на сопровождение (<span id="dqLeadsCnt">' : '⚖️ Hiring Support Leads (<span id="dqLeadsCnt">') + lc + '</span>)'; }
+
+        // Back home link, Archive Order 413 title, Upsell badge/desc, Payment Modal placeholder
+        setT('qBackHomeLink', ru ? '← На главную WorkMigraPro' : '← WorkMigraPro Home');
+        setT('archCurrentTitle', ru ? 'Приказ Минтруда РФ № 413 от 10.09.2026 (78 регионов, 106 стран)' : 'Order of the Ministry of Labor of Russia № 413 of 10.09.2026 (78 regions, 106 countries)');
+        setT('upsellBadge', ru ? 'MigraStaff • Юридическая поддержка' : 'MigraStaff • Legal Support');
+        setT('upsellDesc', ru ? 'Поможем с официальным оформлением рабочего приглашения, визы, документов МВД и юридической проверкой договора под ключ.' : 'We assist with official work invitations, visas, MVD documents, and turnkey legal contract verification.');
+        var ptx = document.getElementById('pmInputTx');
+        if (ptx) ptx.placeholder = ru ? 'TxID / Номер чека' : 'TxID / Receipt number';
+
+        // Director Quotas Manager full inner panels (DB, Pricing & Wallets, Orders & Country Revenue, Leads)
+        setT('dqSummarySub', ru ? 'Полная открытая база по 106 странам (3 325 организаций • 264 302 квоты), тарифы, таймер скидки, заказы и заявки на сопровождение.' : 'Full unblurred 106-country database (3,325 organizations • 264,302 workers), pricing & countdown timer, unlock orders, and Hiring Support leads.');
+        setT('dqSyncBtn', ru ? '🔄 Обновить' : '🔄 Sync Live');
+        setT('dqLoadMoreBtn', ru ? 'Показать ещё организации' : 'Load More Organizations');
+        var dqs = document.getElementById('dqSearchInp');
+        if (dqs) dqs.placeholder = ru ? 'Поиск по названию организации, ИНН, адресу, региону, профессии...' : 'Search Organization Name, INN, Address, Region, Profession...';
+
+        var prCards = document.querySelectorAll('#dqPanel_pricing .dq-card');
+        if (prCards[0]) {
+          var h3 = prCards[0].querySelector('h3'); if (h3) h3.textContent = ru ? 'Цена пакета специальности и таймер скидки' : 'Specialty Pack Price & Time-Limited Discount Timer';
+          var p0 = prCards[0].querySelector('p'); if (p0) p0.textContent = ru ? 'Изменения мгновенно синхронизируются с главной страницей и страницей квот.' : 'Changes sync immediately with the Homepage Step 1 banner and Quotas page.';
+          var lbls = prCards[0].querySelectorAll('label');
+          var lMap0 = ru ? ['Базовая цена (₽)','Базовая цена (USDT)','Таймер скидки','Промо-цена (₽)','Промо-цена (USDT)','Длительность (часы)'] : ['Standard Price (₽)','Standard Price (USDT)','Countdown Discount Timer','Promo Price (₽)','Promo Price (USDT)','Timer Duration (Hours)'];
+          lbls.forEach(function(l, i){ if (lMap0[i]) l.textContent = lMap0[i]; });
+          var opts = prCards[0].querySelectorAll('#dqmEnabled option');
+          if (opts[0]) opts[0].textContent = ru ? 'ВЫКЛ (Базовая цена)' : 'OFF (Standard Price)';
+          if (opts[1]) opts[1].textContent = ru ? 'ВКЛ (Акция активна)' : 'ON (Promo Active)';
+          var b0 = prCards[0].querySelector('button.dq-btn-primary'); if (b0) b0.textContent = ru ? 'Сохранить цены и таймер' : 'Save Pricing & Timer';
+        }
+        if (prCards[1]) {
+          var h3b = prCards[1].querySelector('h3'); if (h3b) h3b.textContent = ru ? '💳 Каналы оплаты и официальные кошельки (RUB + USDT)' : '💳 Payment Channels & Official Wallets (RUB + USDT)';
+          var p1 = prCards[1].querySelector('p'); if (p1) p1.textContent = ru ? 'Укажите официальные кошельки компании USDT (106 стран) и ссылку ЮKassa / СБП (по РФ). Если поля пусты, клиенты увидят аккуратное уведомление о настройке реквизитов.' : 'Enter official company USDT wallets (International / 106 countries) and YooKassa / SBP link (Inside Russia). Leave blank until ready — checkout automatically displays a clean "Pending Setup" notice without exposing any personal account.';
+          var lbls1 = prCards[1].querySelectorAll('label');
+          var lMap1 = ru ? ['Официальный кошелёк USDT (TRC-20)','Официальный кошелёк USDT (TON)','Ссылка ЮKassa / СБП (РФ)','Примечание СБП / Банк (РФ, опционально)'] : ['USDT (TRC-20) Official Wallet','USDT (TON) Official Wallet','YooKassa / SBP Payment URL (Russia)','SBP / Bank Note (Russia, optional)'];
+          lbls1.forEach(function(l, i){ if (lMap1[i]) l.textContent = lMap1[i]; });
+          var b1 = prCards[1].querySelector('button.dq-btn-primary'); if (b1) b1.textContent = ru ? 'Сохранить платёжные реквизиты' : 'Save Payment Settings';
+          var w1 = document.getElementById('dqmUsdtTrc20'); if (w1) w1.placeholder = ru ? 'T... (вставьте реквизиты от директора)' : 'T... (paste when provided by Director)';
+          var w2 = document.getElementById('dqmUsdtTon'); if (w2) w2.placeholder = ru ? 'UQ... / EQ... (опционально)' : 'UQ... / EQ... (optional)';
+          var w3 = document.getElementById('dqmYookassaUrl'); if (w3) w3.placeholder = ru ? 'https://yookassa.ru/... (опционально)' : 'https://yookassa.ru/... (optional)';
+          var w4 = document.getElementById('dqmSbpNote'); if (w4) w4.placeholder = ru ? 'Инструкция СБП / карты по РФ' : 'SBP / Card instructions for Russia';
+        }
+
+        var ordCards = document.querySelectorAll('#dqPanel_orders .dq-card');
+        if (ordCards[0]) {
+          var oh0 = ordCards[0].querySelector('h3'); if (oh0) oh0.textContent = ru ? '📊 Расчёт поступлений по странам' : '📊 Incoming Payments by Country';
+          var op0 = ordCards[0].querySelector('p'); if (op0) op0.textContent = ru ? 'Сводка подтверждённых оплат в RUB (РФ) и USDT (мир) в разрезе стран кандидатов.' : 'Live breakdown of RUB (Russia) and USDT (International) unlock orders grouped by worker country.';
+          var ob0 = ordCards[0].querySelector('button.dq-btn'); if (ob0) ob0.textContent = ru ? '↻ Обновить' : '↻ Refresh Live';
+          var ths0 = ordCards[0].querySelectorAll('thead th');
+          var tMap0 = ru ? ['Страна','Заказы','Подтв. RUB (₽)','Подтв. USDT','Ожидают'] : ['Country','Orders','Confirmed RUB (₽)','Confirmed USDT','Pending'];
+          ths0.forEach(function(th, i){ if (tMap0[i]) th.textContent = tMap0[i]; });
+        }
+        if (ordCards[1]) {
+          var oh1 = ordCards[1].querySelector('h3'); if (oh1) oh1.textContent = ru ? '🔓 Заказы на открытие пакетов и архива' : '🔓 Specialty Pack & Archive Unlock Orders';
+          var ths1 = ordCards[1].querySelectorAll('thead th');
+          var tMap1 = ru ? ['Дата','Страна','Специальность / Пакет','Канал и контакт / TxID','Сумма (вал.)','Статус','Действие'] : ['Date','Country','Specialty / Pack','Channel & Ref / Contact','Amount (Local)','Status','Action'];
+          ths1.forEach(function(th, i){ if (tMap1[i]) th.textContent = tMap1[i]; });
+        }
+
+        var ldCard = document.querySelector('#dqPanel_leads .dq-card');
+        if (ldCard) {
+          var lh = ldCard.querySelector('h3'); if (lh) lh.textContent = ru ? 'Заявки на сопровождение найма и юридическую помощь' : 'Hiring Support & Legal Assistance Leads';
+          var lb = ldCard.querySelector('button.dq-btn'); if (lb) lb.textContent = ru ? '↻ Обновить' : '↻ Refresh';
+          var ths2 = ldCard.querySelectorAll('thead th');
+          var tMap2 = ru ? ['Дата','Кандидат','Контакт','Организация / Пакет','Статус','Действие'] : ['Date','Candidate','Contact','Organization / Pack','Status','Action'];
+          ths2.forEach(function(th, i){ if (tMap2[i]) th.textContent = tMap2[i]; });
+        }
+
+        // Footer full EN/RU translation
+        var ft = document.querySelector('footer.ms-site-footer');
+        if (ft) {
+          var fp = ft.querySelector('.fgrid > div:first-child > p');
+          if (fp) fp.textContent = ru ? 'Партнёр по миграционному и юридическому оформлению иностранного персонала' : 'Migration & Foreign Workforce Legal Clearance Partner';
+          var fa = ft.querySelector('.faddr span');
+          if (fa) fa.innerHTML = ru ? '<b>Юридический адрес:</b> г. Москва, ул. Перерва, д. 16, пом. 16П' : '<b>Official Address:</b> Moscow, Pererva Street, House 16, Room 16P';
+          var h5s = ft.querySelectorAll('h5');
+          var h5Map = ru ? ['Контакты','Платформа','Поддержка','Правовая информация'] : ['Get In Touch','Platform','Support','Legal'];
+          h5s.forEach(function(h, i){ if (h5Map[i]) h.textContent = h5Map[i]; });
+          var aMap = {
+            '/contacts': ru ? '📍 Контакты и карта' : '📍 Contacts & Map',
+            'index.html#browse': ru ? 'Поиск кандидатов' : 'Browse Workers',
+            'index.html#register': ru ? 'Регистрация кандидата' : 'Register as Worker',
+            'index.html#employers': ru ? 'Работодателям' : 'For Employers',
+            'index.html#pricing': ru ? 'Тарифы' : 'Pricing',
+            'agencies.html': ru ? 'Агентства' : 'Agencies',
+            'team.html': ru ? 'Наша команда' : 'Our Team',
+            'crypto.html': ru ? 'Криптоплатежи' : 'Crypto Payments',
+            'jobs.html': ru ? 'Вакансии' : 'Job Listings',
+            '/faq': ru ? 'Центр помощи' : 'Help Center',
+            '/guides': ru ? 'Миграционный гид' : 'Migration Guide',
+            '/blog': ru ? 'Блог и статьи' : 'Blog & Articles',
+            '/about': ru ? 'О MigraStaff' : 'About MigraStaff',
+            '/privacy': ru ? 'Политика конфиденциальности' : 'Privacy Policy',
+            '/terms': ru ? 'Условия использования' : 'Terms of Service'
+          };
+          ft.querySelectorAll('a[href]').forEach(function(a){
+            var hr = a.getAttribute('href');
+            if (aMap[hr]) a.textContent = aMap[hr];
+          });
+          setT('footerSource', ru ? 'Приказ № 413 (10.09.2026)' : 'Order № 413 (10.09.2026)');
+        }
       })();
 
       document.getElementById('btnStepGuest').className = 'seg-btn' + (state.view === 'guest' ? ' active' : '');
@@ -2106,14 +2205,14 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const fbCfg = {
-  apiKey: "AIzaSyDDy_MrCLzwr2k9XCEP75Ja9SLAxEW_4Gk",
-  authDomain: "primal-future-wf900.firebaseapp.com",
-  projectId: "primal-future-wf900",
-  storageBucket: "primal-future-wf900.firebasestorage.app",
-  messagingSenderId: "261659639080",
-  appId: "1:261659639080:web:db946af4f50a6b6e69e41d"
+  apiKey: "AIzaSyCsfjToRhAD5FgDWSfhrdiDMysnPcNW1Cg",
+  authDomain: "workmigrapro-live.firebaseapp.com",
+  projectId: "workmigrapro-live",
+  storageBucket: "workmigrapro-live.firebasestorage.app",
+  messagingSenderId: "836764289095",
+  appId: "1:836764289095:web:faa6de1f007f5706d5c962"
 };
-const DB_ID = "ai-studio-2f4979af-3a7e-4055-b7fd-1742b177dd78";
+const DB_ID = "(default)";
 const app = initializeApp(fbCfg, "ms-quotas-sync");
 const auth = getAuth(app);
 const db = getFirestore(app, DB_ID);

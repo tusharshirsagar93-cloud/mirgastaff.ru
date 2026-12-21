@@ -2,9 +2,9 @@
 // Private data file ./_quotas_full_data.json is bundled server-side only (never publicly downloadable).
 const FULL_DATA = require('./_quotas_full_data.json');
 
-const FB_API_KEY = 'AIzaSyDDy_MrCLzwr2k9XCEP75Ja9SLAxEW_4Gk';
-const FB_PROJECT = 'primal-future-wf900';
-const FB_DB = 'ai-studio-2f4979af-3a7e-4055-b7fd-1742b177dd78';
+const FB_API_KEY = 'AIzaSyCsfjToRhAD5FgDWSfhrdiDMysnPcNW1Cg';
+const FB_PROJECT = 'workmigrapro-live';
+const FB_DB = '(default)';
 const DIRECTOR_EMAILS = new Set([
   'rajgaikwad9891@gmail.com',
   'migrapro@imap.mail.ru'

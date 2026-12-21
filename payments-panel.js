@@ -247,10 +247,10 @@
       <div class="msp-sec-title">⚙️ ${ru ? 'Официальные кошельки и платёжные реквизиты (RUB + USDT)' : 'Official Wallets & Payment Channels (RUB + USDT)'}</div>
       <p style="font-size:12px;color:#64748b;margin:0 0 8px">${ru ? 'Синхронизируется с quotas.html. Вставьте официальный кошелёк USDT или ссылку ЮKassa и нажмите «Сохранить».' : 'Live-synced with quotas.html. Paste official company USDT wallet or YooKassa/SBP link when ready and click Save.'}</p>
       <div class="msp-cfg-grid">
-        <div><label>USDT (TRC-20) Official Wallet</label><input id="mspCfgTrc20" type="text" value="${esc(pc.usdtTrc20 || '')}" placeholder="T..." /></div>
-        <div><label>USDT (TON) Official Wallet</label><input id="mspCfgTon" type="text" value="${esc(pc.usdtTon || '')}" placeholder="UQ... / EQ..." /></div>
-        <div><label>YooKassa / SBP Payment URL (Russia)</label><input id="mspCfgYoo" type="url" value="${esc(pc.yookassaUrl || '')}" placeholder="https://yookassa.ru/..." /></div>
-        <div><label>SBP / Bank Note (Russia, optional)</label><input id="mspCfgSbp" type="text" value="${esc(pc.sbpNote || '')}" placeholder="${ru ? 'Инструкция СБП / Мир' : 'SBP / Mir instructions'}" /></div>
+        <div><label>${ru ? 'Официальный кошелёк USDT (TRC-20)' : 'USDT (TRC-20) Official Wallet'}</label><input id="mspCfgTrc20" type="text" value="${esc(pc.usdtTrc20 || '')}" placeholder="T..." /></div>
+        <div><label>${ru ? 'Официальный кошелёк USDT (TON)' : 'USDT (TON) Official Wallet'}</label><input id="mspCfgTon" type="text" value="${esc(pc.usdtTon || '')}" placeholder="UQ... / EQ..." /></div>
+        <div><label>${ru ? 'Ссылка ЮKassa / СБП (РФ)' : 'YooKassa / SBP Payment URL (Russia)'}</label><input id="mspCfgYoo" type="url" value="${esc(pc.yookassaUrl || '')}" placeholder="https://yookassa.ru/..." /></div>
+        <div><label>${ru ? 'Примечание СБП / Банк (РФ, опционально)' : 'SBP / Bank Note (Russia, optional)'}</label><input id="mspCfgSbp" type="text" value="${esc(pc.sbpNote || '')}" placeholder="${ru ? 'Инструкция СБП / Мир' : 'SBP / Mir instructions'}" /></div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn btn-p" style="padding:9px 18px;font-size:13px;border-radius:9px" onclick="window.msDirSavePaySettings()">${ru ? 'Сохранить платёжные реквизиты' : 'Save Payment Settings'}</button>
