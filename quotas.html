@@ -1215,6 +1215,7 @@
         var tLd = document.querySelector('.dq-tab[data-dqtab="leads"]');
         if (tLd) { var lc = (document.getElementById('dqLeadsCnt')||{}).textContent || '0'; tLd.innerHTML = (ru ? '⚖️ Заявки на сопровождение (<span id="dqLeadsCnt">' : '⚖️ Hiring Support Leads (<span id="dqLeadsCnt">') + lc + '</span>)'; }
 
+        function setT(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
         // Back home link, Archive Order 413 title, Upsell badge/desc, Payment Modal placeholder
         setT('qBackHomeLink', ru ? '← На главную WorkMigraPro' : '← WorkMigraPro Home');
         setT('archCurrentTitle', ru ? 'Приказ Минтруда РФ № 413 от 10.09.2026 (78 регионов, 106 стран)' : 'Order of the Ministry of Labor of Russia № 413 of 10.09.2026 (78 regions, 106 countries)');
